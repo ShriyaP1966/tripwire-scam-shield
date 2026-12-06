@@ -285,3 +285,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-fam
 @media (min-width: 1000px) { #side { position: sticky; top: 84px; } }
 .res-list .res strong { display: inline; }
 .side-note { margin: 0 0 12px; }
+.logo .logo-shield { fill: var(--navy); }
+.logo .logo-wire { stroke: var(--amber); fill: none; }
+.logo .logo-knot { fill: var(--amber); }
