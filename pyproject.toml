@@ -22,3 +22,4 @@ ignore = ["S101"]
 testpaths = ["tests"]
 addopts = "-q"
 filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
+markers = ["e2e: browser tests with Playwright and axe-core (skipped when no browser is available)"]

@@ -1,0 +1,196 @@
+"""End-to-end browser tests with Playwright, plus axe-core accessibility scans.
+
+They start the real app on a free local port and drive a real browser. Browser choice:
+PW_CHANNEL (for example "msedge" or "chrome") if set, else Playwright's bundled Chromium, else the
+locally installed Edge. If no browser can be launched the tests are skipped, not failed, so the
+fast unit suite still runs anywhere. CI installs Chromium and runs them for real.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import socket
+import threading
+import time
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("playwright")
+pytest.importorskip("axe_playwright_python")
+
+import httpx  # noqa: E402
+import uvicorn  # noqa: E402
+from axe_playwright_python.sync_playwright import Axe  # noqa: E402
+from playwright.sync_api import Page, expect, sync_playwright  # noqa: E402
+
+pytestmark = pytest.mark.e2e
+
+ROOT = Path(__file__).resolve().parents[2]
+I18N = {lang: json.loads((ROOT / "i18n" / f"{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "hi", "mr")}
+SCAM = (
+    "Dear customer your SBI account KYC expires today. Update now at http://sbi-kyc-update.xyz/login "
+    "or account will be blocked. Share OTP received to verify."
+)
+GENUINE = "Your OTP for login to HDFC Bank NetBanking is 482913. Valid for 5 minutes. Do not share this OTP with anyone."
+
+
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+@pytest.fixture(scope="session")
+def base_url():
+    from app.main import create_app
+
+    port = _free_port()
+    server = uvicorn.Server(uvicorn.Config(create_app(), host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    url = f"http://127.0.0.1:{port}"
+    for _ in range(100):
+        try:
+            if httpx.get(f"{url}/api/health", timeout=1).status_code == 200:
+                break
+        except httpx.HTTPError:
+            time.sleep(0.1)
+    yield url
+    server.should_exit = True
+    thread.join(timeout=5)
+
+
+@pytest.fixture(scope="session")
+def browser():
+    with sync_playwright() as p:
+        tries = [os.environ.get("PW_CHANNEL") or None, None, "msedge"]
+        last = None
+        for channel in dict.fromkeys(tries):
+            try:
+                b = p.chromium.launch(channel=channel) if channel else p.chromium.launch()
+                break
+            except Exception as exc:  # noqa: BLE001 - any launch failure means "try the next browser"
+                last = exc
+        else:
+            pytest.skip(f"no browser available for Playwright: {last}")
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def page(browser, base_url):
+    context = browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-IN")
+    pg = context.new_page()
+    errors: list[str] = []
+    pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.goto(f"{base_url}/#/check")
+    expect(pg.locator("#examples li").first).to_be_visible()
+    yield pg
+    context.close()
+    assert not errors, f"browser console errors: {errors}"
+
+
+def analyse(page: Page, text: str) -> None:
+    page.fill("#msg", text)
+    page.click("#analyse-btn")
+    expect(page.locator("#result .verdict")).to_be_visible()
+    expect(page.locator("#result")).to_have_attribute("aria-busy", "false")
+
+
+# ---------------------------------------------------------------- flows
+
+
+def test_check_flow_flags_a_scam_and_clears_a_genuine_message(page: Page):
+    analyse(page, SCAM)
+    assert page.locator("#result .band").first.inner_text().strip() == I18N["en"]["band.likely_scam"]
+    score = int(page.locator("#result .gauge text.score").text_content())
+    assert score >= 70
+    assert page.locator("#result .message mark").count() >= 3
+    expect(page.locator("#result")).to_contain_text("KYC")
+    page.locator("#result .message mark").first.focus()
+    expect(page.locator("#result .flag-detail")).not_to_have_text(I18N["en"]["ui.result.tap_flag"])
+
+    page.click("#clear-btn")
+    analyse(page, GENUINE)
+    assert page.locator("#result .band").first.inner_text().strip() == I18N["en"]["band.no_strong_signs"]
+
+
+def test_language_switch_translates_ui_and_results(page: Page):
+    page.select_option("#lang-select", "hi")
+    expect(page.locator("html")).to_have_attribute("lang", "hi")
+    expect(page.locator("#check-title")).to_have_text(I18N["hi"]["ui.check.title"])
+    analyse(page, SCAM)
+    assert page.locator("#result .band").first.inner_text().strip() == I18N["hi"]["band.likely_scam"]
+    page.select_option("#lang-select", "mr")
+    expect(page.locator("#check-title")).to_have_text(I18N["mr"]["ui.check.title"])
+    page.reload()
+    expect(page.locator("#lang-select")).to_have_value("mr")
+
+
+def test_damage_control_tab_gives_a_checklist(page: Page):
+    page.click("a[data-route='help']")
+    expect(page.locator("#help-options button").first).to_be_visible()
+    page.locator("#help-options button", has_text=I18N["en"]["ui.ctx.already.paid"]).click()
+    plan = page.locator("#help-body section")
+    expect(plan.locator("h2")).to_be_focused()
+    boxes = plan.locator("input[type=checkbox]")
+    assert boxes.count() >= 3
+    boxes.first.check()
+    done = I18N["en"]["ui.help.progress"].format(done=1, total=boxes.count())
+    expect(plan.locator("p[aria-live]")).to_have_text(done)
+
+
+def test_already_paid_context_puts_damage_control_first(page: Page):
+    page.click("details summary")
+    page.select_option("select[data-ctx='already']", "paid")
+    analyse(page, "You have won Rs 25 lakh in KBC lottery. Pay Rs 8,500 processing fee to claim.")
+    first = page.locator("#result > section").first
+    expect(first).to_have_class(re.compile("alert-card"))
+    expect(first).to_contain_text("1930")
+
+
+def test_keyboard_only_navigation(page: Page):
+    page.keyboard.press("Tab")
+    expect(page.locator(".skip-link")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("#main")).to_be_focused()
+    for _ in range(40):
+        page.keyboard.press("Tab")
+        if page.evaluate("document.activeElement.id") == "msg":
+            break
+    else:
+        pytest.fail("could not reach the message box by keyboard")
+    page.keyboard.type("Your KYC expires today, share the OTP now or your account will be blocked.")
+    page.keyboard.press("Control+Enter")
+    expect(page.locator("#result-heading")).to_be_focused()
+    # every nav tab is reachable by keyboard and activates with Enter
+    page.locator("a[data-route='xray']").focus()
+    page.keyboard.press("Enter")
+    expect(page.locator("#view-xray")).to_be_visible()
+    expect(page.locator("#xray-body svg.waterfall")).to_be_visible()
+
+
+# ---------------------------------------------------------------- accessibility
+
+VIEWS = ["check", "xray", "playbooks", "help", "practice", "about"]
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_axe_finds_no_violations(page: Page, theme: str):
+    if page.evaluate("document.documentElement.dataset.theme") != theme:
+        page.click("#theme-btn")
+    analyse(page, SCAM)  # so result, X-Ray and family card are rendered too
+    axe = Axe()
+    failures = []
+    for view in VIEWS:
+        page.evaluate(f"location.hash = '#/{view}'")
+        expect(page.locator(f"#view-{view}")).to_be_visible()
+        page.wait_for_timeout(300)
+        results = axe.run(page)
+        if results.violations_count:
+            failures.append(f"--- {view} ({theme}) ---\n{results.generate_report()}")
+    assert not failures, "\n".join(failures)

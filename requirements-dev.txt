@@ -3,3 +3,5 @@ pytest==9.2.0
 hypothesis==6.170.29
 httpx==0.29.0
 ruff==0.17.6
+playwright==1.65.3
+axe-playwright-python==0.1.10
