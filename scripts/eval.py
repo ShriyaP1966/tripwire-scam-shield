@@ -39,16 +39,19 @@ PERF_CHARS = 2000
 
 
 def analyse(text: str):
+    """Analyse one corpus message with the default context."""
     kb = get_knowledge()
     req = AnalyzeRequest(text=text)
     return analyzer._analyse(kb, req, analyzer.resolve_context(kb, req.context.model_dump()))
 
 
 def load() -> list[dict]:
+    """Read the labelled corpus."""
     return [json.loads(line) for line in CORPUS.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def score(rows: list[dict]) -> dict:
+    """Precision, recall, false-alarm rate and accuracy for a set of rows."""
     tp = sum(r["label"] == "scam" and r["flagged"] for r in rows)
     fp = sum(r["label"] == "legit" and r["flagged"] for r in rows)
     fn = sum(r["label"] == "scam" and not r["flagged"] for r in rows)
@@ -80,6 +83,7 @@ def perf() -> tuple[float, float]:
 
 
 def main() -> int:
+    """Evaluate every split and optionally write data/evaluation.json."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--misses", action="store_true")
@@ -99,8 +103,10 @@ def main() -> int:
 
     for s in SPLITS:
         m = result[s]
-        print(f"{s:8} n={m['n']:3}  precision={m['precision']}  recall={m['recall']}  "
-              f"false_alarm={m['false_alarm_rate']}  accuracy={m['accuracy']}")
+        print(
+            f"{s:8} n={m['n']:3}  precision={m['precision']}  recall={m['recall']}  "
+            f"false_alarm={m['false_alarm_rate']}  accuracy={m['accuracy']}"
+        )
     for lang, m in by_lang.items():
         print(f"  heldout2/{lang:8} n={m['n']:2}  recall={m['recall']}  false_alarm={m['false_alarm_rate']}")
     print(f"latency  p50={p50} ms  p95={p95} ms  ({PERF_RUNS} runs, {PERF_CHARS} chars, see bench.py)")

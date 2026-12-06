@@ -1,5 +1,8 @@
-"""Serves the single-page app: index.html with versioned asset URLs, the UI string tables, the web app
-manifest and the share-target fallback."""
+"""Single-page app routes.
+
+Serves index.html with versioned asset URLs, the UI string tables, the web app manifest and the
+share-target fallback.
+"""
 
 from __future__ import annotations
 
@@ -31,6 +34,7 @@ def asset_version() -> str:
 
 @lru_cache(maxsize=1)
 def index_html() -> str:
+    """index.html with every asset URL stamped with the current asset version."""
     raw = (get_settings().web_dir / "index.html").read_text(encoding="utf-8")
     return raw.replace("__V__", asset_version())
 
@@ -38,11 +42,13 @@ def index_html() -> str:
 @router.get("/", include_in_schema=False)
 @router.get("/index.html", include_in_schema=False)
 def index() -> HTMLResponse:
+    """Serve the single-page app shell."""
     return HTMLResponse(index_html(), headers={"Cache-Control": "no-cache"})
 
 
 @router.get("/api/i18n/{lang}")
 def strings(lang: Literal["en", "hi", "mr"]) -> JSONResponse:
+    """Serve one language's UI string table."""
     kb = get_knowledge()
     return JSONResponse(kb.i18n[lang], headers={"Cache-Control": "public, max-age=300"})
 
@@ -52,14 +58,16 @@ THEME_COLOR = "#2b2b29"
 BACKGROUND_COLOR = "#f6f6f5"
 
 
+def _icon(name: str, size: str, purpose: str, version: str) -> dict[str, str]:
+    """One PNG icon entry for the manifest, with a versioned URL."""
+    return {"src": f"/assets/{name}?v={version}", "sizes": size, "type": "image/png", "purpose": purpose}
+
+
 @router.get("/manifest.webmanifest", include_in_schema=False)
 def manifest() -> JSONResponse:
     """Web app manifest. Names come from the English string table; icons use versioned URLs."""
     en = get_knowledge().i18n["en"]
     v = asset_version()
-    icon = lambda name, size, purpose: {  # noqa: E731
-        "src": f"/assets/{name}?v={v}", "sizes": size, "type": "image/png", "purpose": purpose,
-    }
     doc = {
         "id": "/",
         "name": f"{en['ui.app.name']}: {en['ui.tagline']}",
@@ -72,9 +80,9 @@ def manifest() -> JSONResponse:
         "theme_color": THEME_COLOR,
         "background_color": BACKGROUND_COLOR,
         "icons": [
-            icon("icon-192.png", "192x192", "any"),
-            icon("icon-512.png", "512x512", "any"),
-            icon("icon-maskable-512.png", "512x512", "maskable"),
+            _icon("icon-192.png", "192x192", "any", v),
+            _icon("icon-512.png", "512x512", "any", v),
+            _icon("icon-maskable-512.png", "512x512", "maskable", v),
             {"src": f"/assets/icon.svg?v={v}", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
         ],
         # Android share sheet: "Share -> Tripwire" opens the shared text in the Check tab.
@@ -97,11 +105,15 @@ async def share(request: Request) -> RedirectResponse:
     the server. Nothing is stored or logged; the body is read once and dropped.
     """
     fields = parse_qs((await request.body()).decode("utf-8", "replace"), max_num_fields=10)
-    pick = lambda k: (fields.get(k) or [""])[0].strip()  # noqa: E731
+
+    def pick(key: str) -> str:
+        return (fields.get(key) or [""])[0].strip()
+
     parts = [p for p in (pick("text"), pick("url")) if p]
     # Apps often repeat the link inside the text; keep each piece once (same rule as web/sw.js).
     unique = [
-        p for i, p in enumerate(parts)
+        p
+        for i, p in enumerate(parts)
         if not any(j != i and p in q and (q != p or j < i) for j, q in enumerate(parts))
     ]
     text = "\n".join(unique or [pick("title")])[: get_settings().max_input_chars]

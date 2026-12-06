@@ -13,15 +13,21 @@ log = logging.getLogger("tripwire")
 
 
 class ApiError(Exception):
+    """An error returned to the client as structured JSON, never with a stack trace."""
+
     def __init__(self, status: int, code: str, message: str, headers: dict[str, str] | None = None):
+        """Store the HTTP status, a stable error code, a safe message and extra headers."""
         self.status, self.code, self.message, self.headers = status, code, message, headers or {}
 
 
 def error_body(code: str, message: str, **extra: object) -> dict[str, object]:
+    """Build the JSON error envelope. It never contains user input."""
     return {"error": {"code": code, "message": message, **extra}}
 
 
 def install(app: FastAPI) -> None:
+    """Register handlers that turn every error into the JSON envelope."""
+
     @app.exception_handler(ApiError)
     async def _api_error(_: Request, exc: ApiError) -> JSONResponse:
         return JSONResponse(error_body(exc.code, exc.message), status_code=exc.status, headers=exc.headers)

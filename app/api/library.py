@@ -17,12 +17,14 @@ Lang = Literal["en", "hi", "mr"]
 
 @router.get("/api/playbooks")
 def playbooks(lang: Lang = "en") -> list[dict[str, Any]]:
+    """List every scam playbook in the requested language."""
     ex = bundle(get_knowledge())
     return [playbook_out(ex, pb, lang) for pb in ex.playbooks.values()]
 
 
 @router.get("/api/playbooks/{playbook_id}")
 def playbook(playbook_id: str, lang: Lang = "en") -> dict[str, Any]:
+    """Return one playbook by id, or 404."""
     ex = bundle(get_knowledge())
     pb = ex.playbooks.get(playbook_id)
     if pb is None:
@@ -32,18 +34,21 @@ def playbook(playbook_id: str, lang: Lang = "en") -> dict[str, Any]:
 
 @router.get("/api/plans")
 def plans(lang: Lang = "en") -> list[dict[str, Any]]:
+    """List every damage-control plan in the requested language."""
     ex = bundle(get_knowledge())
     return [plan_out(ex, pid, lang) for pid in ex.plans]
 
 
 @router.get("/api/resources")
 def resources(lang: Lang = "en") -> list[dict[str, Any]]:
+    """List the verified helplines and portals."""
     ex = bundle(get_knowledge())
     return [resource_out(r, lang) for r in ex.resources.values()]
 
 
 @router.get("/api/examples")
 def examples(lang: Lang = "en") -> dict[str, Any]:
+    """Return the labelled, synthetic example messages."""
     ex = bundle(get_knowledge())
     return {
         "note": ex.examples.note,

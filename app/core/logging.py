@@ -15,6 +15,7 @@ log = logging.getLogger("tripwire")
 
 
 def configure(level: str) -> None:
+    """Send the ``tripwire`` logger to stdout at the given level."""
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     log.handlers[:] = [handler]
@@ -23,7 +24,10 @@ def configure(level: str) -> None:
 
 
 class RequestLogMiddleware(BaseHTTPMiddleware):
+    """Logs one line per API request: id, method, path, status, time and band. Never the message."""
+
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
+        """Time the request and log its metadata."""
         rid = uuid.uuid4().hex[:12]
         request.state.rid = rid
         start = time.perf_counter()

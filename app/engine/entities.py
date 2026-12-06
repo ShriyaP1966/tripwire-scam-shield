@@ -11,6 +11,8 @@ from app.engine.redact import mask_any
 
 @dataclass(frozen=True)
 class Entity:
+    """A phone number, UPI id, email, amount or app name found in the message."""
+
     kind: str  # phone | upi | email | amount | app
     value: str  # normalised raw value (never logged, never returned unmasked for personal kinds)
     masked: str
@@ -22,40 +24,63 @@ def _overlaps(s: int, e: int, taken: list[tuple[int, int]]) -> bool:
     return any(s < te and ts < e for ts, te in taken)
 
 
-def extract(kb: Knowledge, text: str, public_numbers: frozenset[str]) -> list[Entity]:
-    out: list[Entity] = []
-    taken: list[tuple[int, int]] = []
-    rx = kb.entity_regex
-
-    for m in rx["email"].finditer(text):
+def _emails(kb: Knowledge, text: str, taken: list[tuple[int, int]]) -> list[Entity]:
+    """Email addresses, masked."""
+    out = []
+    for m in kb.entity_regex["email"].finditer(text):
         value = m.group(0).rstrip(".-")
-        e = m.start() + len(value)
-        out.append(Entity("email", value, mask_any("email", value), m.start(), e))
-        taken.append((m.start(), e))
+        end = m.start() + len(value)
+        out.append(Entity("email", value, mask_any("email", value), m.start(), end))
+        taken.append((m.start(), end))
+    return out
 
+
+def _upis(kb: Knowledge, text: str, taken: list[tuple[int, int]]) -> list[Entity]:
+    """UPI ids on a known UPI handle, masked."""
     handles = set(kb.entities.upi_handles)
-    for m in rx["upi"].finditer(text):
-        if _overlaps(m.start(), m.end(), taken):
-            continue
+    out = []
+    for m in kb.entity_regex["upi"].finditer(text):
         value = m.group(0)
-        if value.split("@", 1)[1] in handles:
+        if not _overlaps(m.start(), m.end(), taken) and value.split("@", 1)[1] in handles:
             out.append(Entity("upi", value, mask_any("upi", value), m.start(), m.end()))
             taken.append(m.span())
+    return out
 
-    for m in rx["phone"].finditer(text):
-        if _overlaps(m.start(), m.end(), taken):
-            continue
-        value = m.group(0).strip()
-        out.append(Entity("phone", value, mask_any("phone", value, public_numbers), m.start(), m.end()))
-        taken.append(m.span())
 
-    for m in rx["amount"].finditer(text):
+def _phones(kb: Knowledge, text: str, taken: list[tuple[int, int]], public: frozenset[str]) -> list[Entity]:
+    """Phone numbers, masked unless they are public helplines."""
+    out = []
+    for m in kb.entity_regex["phone"].finditer(text):
         if not _overlaps(m.start(), m.end(), taken):
-            out.append(Entity("amount", m.group(0).strip(), m.group(0).strip(), m.start(), m.end()))
+            value = m.group(0).strip()
+            out.append(Entity("phone", value, mask_any("phone", value, public), m.start(), m.end()))
+            taken.append(m.span())
+    return out
 
+
+def _amounts(kb: Knowledge, text: str, taken: list[tuple[int, int]]) -> list[Entity]:
+    """Money amounts. Not personal, so not masked."""
+    return [
+        Entity("amount", m.group(0).strip(), m.group(0).strip(), m.start(), m.end())
+        for m in kb.entity_regex["amount"].finditer(text)
+        if not _overlaps(m.start(), m.end(), taken)
+    ]
+
+
+def _apps(kb: Knowledge, text: str) -> list[Entity]:
+    """Remote-access apps scammers ask victims to install."""
+    out = []
     for app in kb.entities.remote_apps:
         needle = fold(app)
         start = text.find(needle)
         if start >= 0:
             out.append(Entity("app", app, app, start, start + len(needle)))
-    return sorted(out, key=lambda x: x.view_start)
+    return out
+
+
+def extract(kb: Knowledge, text: str, public_numbers: frozenset[str]) -> list[Entity]:
+    """Extract entities, masking personal values and keeping public helplines visible."""
+    taken: list[tuple[int, int]] = []  # emails win over UPI ids, which win over phone numbers
+    found = [*_emails(kb, text, taken), *_upis(kb, text, taken), *_phones(kb, text, taken, public_numbers)]
+    found += [*_amounts(kb, text, taken), *_apps(kb, text)]
+    return sorted(found, key=lambda x: x.view_start)

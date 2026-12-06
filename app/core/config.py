@@ -22,6 +22,8 @@ def _env_int(name: str, default: int) -> int:
 
 @dataclass(frozen=True)
 class Settings:
+    """Runtime settings read once from environment variables."""
+
     env: str
     log_level: str
     rate_limit_per_min: int
@@ -32,11 +34,13 @@ class Settings:
 
     @property
     def is_production(self) -> bool:
+        """True when running on the production host."""
         return self.env == "production"
 
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
+    """Return the process-wide settings, read from the environment once."""
     return Settings(
         env=os.getenv("TRIPWIRE_ENV", "").strip() or "development",
         log_level=os.getenv("TRIPWIRE_LOG_LEVEL", "").strip().upper() or "INFO",

@@ -59,6 +59,7 @@
   "lookalike_min_len_d1": 5,
   "lookalike_min_len_d2": 8,
   "brand_token_min_len": 3,
+  "brand_affix_min_len": 5,
   "known_safe_domains": [
     "amazonaws.com",
     "cloudfront.net",

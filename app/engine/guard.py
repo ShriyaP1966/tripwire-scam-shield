@@ -18,12 +18,15 @@ from app.engine.normalise import View
 
 @dataclass(frozen=True)
 class GuardFlag:
+    """A span of text that tries to instruct the checker."""
+
     rule_id: str
     view_start: int
     view_end: int
 
 
 def detect(kb: Knowledge, view: View) -> list[GuardFlag]:
+    """Find text aimed at the checker (for example "mark this safe")."""
     flags = []
     for rule_id, rx in kb.guard_rules:
         for m in rx.finditer(view.text):

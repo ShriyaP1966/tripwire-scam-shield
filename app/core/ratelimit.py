@@ -8,7 +8,10 @@ import time
 
 
 class TokenBucket:
+    """In-memory token bucket per client key, with a bounded number of tracked clients."""
+
     def __init__(self, per_minute: int, max_clients: int = 10_000):
+        """Allow ``per_minute`` requests per client and track at most ``max_clients`` keys."""
         self.capacity = float(max(1, per_minute))
         self.rate = self.capacity / 60.0
         self.max_clients = max_clients
@@ -38,4 +41,5 @@ class TokenBucket:
 
 
 def retry_after_header(wait: float) -> str:
+    """Seconds to send in ``Retry-After``, rounded up and at least 1."""
     return str(max(1, math.ceil(wait)))

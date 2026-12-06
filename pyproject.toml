@@ -10,13 +10,40 @@ line-length = 110
 target-version = "py312"
 extend-exclude = [".venv"]
 
+[tool.ruff.format]
+quote-style = "double"
+
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
-ignore = ["S101"]
+# E/W style, F pyflakes, I imports, B bugbear, UP pyupgrade, S bandit, SIM simplify,
+# C90 complexity, N naming, D docstrings.
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "C90", "N", "D"]
+# S101: asserts are used in scripts and tests. D401: summaries may be descriptive ("True when ...").
+ignore = ["S101", "D401"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "E501"]
+"tests/**" = ["S", "E501", "D"]
 "scripts/**" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app"]
+plugins = ["pydantic.mypy"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 90
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

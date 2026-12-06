@@ -34,11 +34,19 @@ jobs:
       - name: Install Chromium for browser tests
         run: python -m playwright install --with-deps chromium
 
-      - name: Ruff
-        run: python -m ruff check .
+      - name: Ruff (lint and format)
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+
+      - name: Mypy (strict, app/)
+        run: python -m mypy
+
+      - name: Dependency audit
+        run: python -m pip_audit -r requirements.txt
 
       - name: Pytest (unit, API, evaluation, browser and accessibility)
-        run: python -m pytest -q
+        run: python -m pytest -q --cov --cov-report=term
         env:
           REQUIRE_BROWSER: "1" # browser and axe tests must run in CI, never skip
 

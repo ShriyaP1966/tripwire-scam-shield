@@ -51,21 +51,30 @@ BASES = {
 
 
 def make(base: str, i: int) -> str:
+    """Repeat ``base`` to exactly CHARS characters, unique per run ``i``."""
     text = (base * (CHARS // len(base) + 2))[: CHARS - 6]
     return f"{text} #{i:04d}"[:CHARS]  # unique per run, exactly CHARS characters
 
 
 def summarise(ms: list[float]) -> dict[str, float]:
+    """Percentiles, max and mean of timings in milliseconds."""
     s = sorted(ms)
 
     def pct(p: float) -> float:
         return round(s[min(len(s) - 1, round(p * (len(s) - 1)))], 2)
 
-    return {"runs": len(s), "p50_ms": pct(0.50), "p95_ms": pct(0.95), "p99_ms": pct(0.99),
-            "max_ms": round(s[-1], 2), "mean_ms": round(statistics.fmean(s), 2)}
+    return {
+        "runs": len(s),
+        "p50_ms": pct(0.50),
+        "p95_ms": pct(0.95),
+        "p99_ms": pct(0.99),
+        "max_ms": round(s[-1], 2),
+        "mean_ms": round(statistics.fmean(s), 2),
+    }
 
 
 def bench_engine(runs: int) -> dict[str, float]:
+    """Time the engine directly over ``runs`` unique inputs."""
     kb = get_knowledge()
     texts = [make(BASES[k], i) for i in range(runs) for k in (list(BASES)[i % len(BASES)],)]
     analyzer._analyse(kb, AnalyzeRequest(text=texts[0]), analyzer.resolve_context(kb, {}))  # warm-up
@@ -79,6 +88,7 @@ def bench_engine(runs: int) -> dict[str, float]:
 
 
 def bench_api(runs: int) -> dict[str, float]:
+    """Time POST /api/analyze through the full ASGI app over ``runs`` unique inputs."""
     from fastapi.testclient import TestClient
 
     from app.main import create_app
@@ -98,6 +108,7 @@ def bench_api(runs: int) -> dict[str, float]:
 
 
 def main() -> int:
+    """Run both layers and print a table or JSON."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=300)
     ap.add_argument("--json", action="store_true")

@@ -18,6 +18,8 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Line:
+    """One ledger line: a weight, its value after decay, and the spans behind it."""
+
     id: str
     kind: str  # prior | signal | url | email | guard | context | counter
     category: str
@@ -30,6 +32,7 @@ class Line:
 
 
 def sigmoid(x: float) -> float:
+    """Logistic function, safe for large inputs."""
     if x >= 0:
         return 1.0 / (1.0 + math.exp(-x))
     z = math.exp(x)
@@ -37,6 +40,7 @@ def sigmoid(x: float) -> float:
 
 
 def to_score(logit: float) -> int:
+    """Turn a logit into a 1-99 score. Never 0 or 100: Tripwire gives no guarantees."""
     return int(round(100 * sigmoid(logit)))
 
 

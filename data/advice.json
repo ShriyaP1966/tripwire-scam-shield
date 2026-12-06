@@ -276,6 +276,16 @@
     }
   ],
   "max_items": 6,
+  "playbook_priority": 99,
+  "playbook_match": {
+    "min_stages_without_anchor": 2,
+    "base": 0.35,
+    "per_anchor": 0.2,
+    "per_stage": 0.15,
+    "max_confidence": 0.95,
+    "high_from": 0.75,
+    "medium_from": 0.5
+  },
   "verifier_default": {
     "questions": [
       {

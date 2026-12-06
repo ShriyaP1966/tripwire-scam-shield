@@ -14,6 +14,7 @@ PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 
 def main() -> int:
+    """Compare every language with English; exit 1 on any missing key or placeholder."""
     files = sorted((ROOT / "i18n").glob("*.json"))
     tables = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in files}
     base = tables["en"]

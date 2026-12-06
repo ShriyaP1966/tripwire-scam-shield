@@ -16,11 +16,13 @@ _bucket = TokenBucket(get_settings().rate_limit_per_min)
 
 
 def client_key(request: Request) -> str:
+    """Rate-limit key for a request: the client IP as seen through the proxy."""
     return request.client.host if request.client else "unknown"
 
 
 @router.post("/api/analyze", response_model=AnalyzeResponse)
 async def analyze(body: AnalyzeRequest, request: Request) -> AnalyzeResponse:
+    """Analyse one message and return the full explained verdict."""
     wait = _bucket.take(client_key(request))
     if wait:
         raise ApiError(

@@ -21,6 +21,8 @@ LETTER = re.compile(r"[^\W\d_]")
 
 @dataclass(frozen=True)
 class View:
+    """The folded, lower-cased view of the text, with a map back to original offsets."""
+
     text: str
     index: tuple[int, ...]
     original_length: int
@@ -34,6 +36,7 @@ class View:
 
 
 def fold_char(ch: str) -> str:
+    """Fold one character: NFKC, confusables, Devanagari digits, lower case."""
     if ch in ZERO_WIDTH:
         return ""
     if ch.isdecimal() and not ch.isascii():
@@ -47,6 +50,7 @@ def fold(text: str) -> str:
 
 
 def build_view(text: str) -> View:
+    """Build the matching view of ``text`` and its offset map."""
     chars: list[str] = []
     index: list[int] = []
     for i, ch in enumerate(text):
@@ -66,8 +70,10 @@ def build_view(text: str) -> View:
 
 
 def count_words(text: str) -> int:
+    """Count words, for the "not enough to judge" check."""
     return sum(1 for token in text.split() if LETTER.search(token) or token.isdigit())
 
 
 def count_letters(text: str) -> int:
+    """Count letters in any script."""
     return len(LETTER.findall(text))

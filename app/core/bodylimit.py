@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
-from starlette.types import ASGIApp, Receive, Scope, Send
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core.errors import error_body
 
 
 class BodyLimitMiddleware:
+    """ASGI middleware that rejects oversized request bodies before they are parsed."""
+
     def __init__(self, app: ASGIApp, max_bytes: int):
+        """Wrap ``app`` and cap POST, PUT and PATCH bodies at ``max_bytes``."""
         self.app, self.max_bytes = app, max_bytes
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Reject early on Content-Length, or while streaming if the body grows too large."""
         if scope["type"] != "http" or scope.get("method") not in ("POST", "PUT", "PATCH"):
             await self.app(scope, receive, send)
             return
@@ -22,18 +26,18 @@ class BodyLimitMiddleware:
             return
         received = 0
 
-        async def limited() -> dict:
+        async def limited() -> Message:
             nonlocal received
             message = await receive()
             if message["type"] == "http.request":
                 received += len(message.get("body", b""))
                 if received > self.max_bytes:
-                    raise _TooLarge
+                    raise _TooLargeError
             return message
 
         try:
             await self.app(scope, limited, send)
-        except _TooLarge:
+        except _TooLargeError:
             await self._reject(send)
 
     @staticmethod
@@ -54,5 +58,5 @@ class BodyLimitMiddleware:
         await send({"type": "http.response.body", "body": body})
 
 
-class _TooLarge(Exception):
+class _TooLargeError(Exception):
     pass

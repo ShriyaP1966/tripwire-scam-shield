@@ -6,8 +6,16 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+BandId = Literal["likely_scam", "suspicious", "no_strong_signs", "insufficient"]
+UncertaintyId = Literal["low", "medium", "high"]
+LangId = Literal["en", "hi", "mr", "hinglish"]
+UiLangId = Literal["en", "hi", "mr"]
+KindId = Literal["sms", "email", "chat", "url"]
+
 
 class Context(BaseModel):
+    """The user's answers to the optional context questions."""
+
     model_config = ConfigDict(extra="forbid")
 
     persona: str | None = Field(default=None, max_length=32)
@@ -17,6 +25,8 @@ class Context(BaseModel):
 
 
 class AnalyzeRequest(BaseModel):
+    """Body of POST /api/analyze."""
+
     model_config = ConfigDict(extra="forbid")
 
     text: str = Field(min_length=1)
@@ -35,11 +45,15 @@ class AnalyzeRequest(BaseModel):
 
 
 class Span(BaseModel):
+    """A start and end offset in the original text."""
+
     start: int
     end: int
 
 
 class LedgerItem(BaseModel):
+    """One line of the score ledger."""
+
     id: str
     kind: str
     category: str
@@ -51,6 +65,8 @@ class LedgerItem(BaseModel):
 
 
 class Evidence(BaseModel):
+    """A highlighted span and why it counted."""
+
     start: int
     end: int
     kind: str
@@ -59,6 +75,8 @@ class Evidence(BaseModel):
 
 
 class Tactic(BaseModel):
+    """A manipulation tactic and the signals that show it."""
+
     category: str
     label: str
     why: str
@@ -67,6 +85,8 @@ class Tactic(BaseModel):
 
 
 class EntityOut(BaseModel):
+    """A masked entity found in the message."""
+
     kind: str
     masked: str
     start: int
@@ -74,11 +94,15 @@ class EntityOut(BaseModel):
 
 
 class UrlFindingOut(BaseModel):
+    """One URL rule that fired, in the reader's language."""
+
     rule: str
     label: str
 
 
 class UrlOut(BaseModel):
+    """Everything found about one link."""
+
     host: str
     start: int
     end: int
@@ -87,6 +111,8 @@ class UrlOut(BaseModel):
 
 
 class CounterOut(BaseModel):
+    """A reason the message may be genuine."""
+
     id: str
     label: str
     why: str
@@ -95,6 +121,8 @@ class CounterOut(BaseModel):
 
 
 class GuardOut(BaseModel):
+    """Text aimed at the checker, flagged and masked."""
+
     flagged: bool
     rules: list[str]
     label: str | None = None
@@ -102,23 +130,29 @@ class GuardOut(BaseModel):
 
 
 class Verdict(BaseModel):
-    band: Literal["likely_scam", "suspicious", "no_strong_signs", "insufficient"]
+    """The headline result: score, band, label, summary and reason."""
+
+    band: BandId
     label: str
     summary: str
     score: int = Field(ge=0, le=100)
     logit: float
-    uncertainty: Literal["low", "medium", "high"]
+    uncertainty: UncertaintyId
     uncertainty_label: str
     reason: str
     what_would_change: str
 
 
 class LanguageOut(BaseModel):
-    detected: Literal["en", "hi", "mr", "hinglish"]
-    ui: Literal["en", "hi", "mr"]
+    """The detected language and how sure the detection is."""
+
+    detected: LangId
+    ui: UiLangId
 
 
 class AnalyzeResponse(BaseModel):
+    """Body of the POST /api/analyze response."""
+
     verdict: Verdict
     ledger: list[LedgerItem]
     evidence: list[Evidence]
@@ -128,7 +162,7 @@ class AnalyzeResponse(BaseModel):
     email_findings: list[UrlFindingOut]
     counter_evidence: list[CounterOut]
     guard: GuardOut
-    kind: Literal["sms", "email", "chat", "url"]
+    kind: KindId
     language: LanguageOut
     context: dict[str, str]
     playbook: dict[str, Any] | None = None

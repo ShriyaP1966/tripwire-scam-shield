@@ -12,6 +12,8 @@ MAX_SPANS_PER_SIGNAL = 6
 
 @dataclass
 class SignalHit:
+    """One matched signal and where it matched."""
+
     signal: CompiledSignal
     spans: list[tuple[int, int]] = field(default_factory=list)  # view spans
 
@@ -35,6 +37,7 @@ def _sentence(text: str, start: int, end: int) -> str:
 
 
 def is_negated(kb: Knowledge, text: str, start: int, end: int) -> bool:
+    """True when a negation word sits just before the match."""
     n = kb.negations
     before = _clause_before(text, start, n.window_before_chars, n.clause_breaks)
     if kb.negation_before and kb.negation_before.search(before):
@@ -46,6 +49,7 @@ def is_negated(kb: Knowledge, text: str, start: int, end: int) -> bool:
 
 
 def find_signals(kb: Knowledge, text: str) -> list[SignalHit]:
+    """Find every signal in the view, skipping negated matches."""
     hits = []
     for sig in kb.signals:
         hit = SignalHit(sig)

@@ -23,5 +23,6 @@
   "borderline_margin": 8,
   "ledger_decimals": 3,
   "score_floor": 1,
-  "score_ceiling": 99
+  "score_ceiling": 99,
+  "quiet_uncertainty_score": 25
 }

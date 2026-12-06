@@ -6,6 +6,7 @@ DOT = "•"
 
 
 def mask_phone(value: str, public: frozenset[str] = frozenset()) -> str:
+    """Mask a phone number unless it is a known public helpline."""
     digits = "".join(ch for ch in value if ch.isdigit())
     if digits in public:
         return digits
@@ -15,6 +16,7 @@ def mask_phone(value: str, public: frozenset[str] = frozenset()) -> str:
 
 
 def mask_handle(value: str) -> str:
+    """Mask a UPI id or email handle, keeping the provider."""
     if "@" not in value:
         return value[:2] + DOT * 3
     user, domain = value.split("@", 1)
@@ -23,6 +25,7 @@ def mask_handle(value: str) -> str:
 
 
 def mask_any(kind: str, value: str, public: frozenset[str] = frozenset()) -> str:
+    """Mask an entity value according to its kind."""
     if kind == "phone":
         return mask_phone(value, public)
     if kind in ("upi", "email"):

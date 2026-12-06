@@ -24,7 +24,9 @@ def test_corpus_shape():
 
 def test_published_numbers_match_a_fresh_run():
     published = json.loads((ROOT / "data" / "evaluation.json").read_text(encoding="utf-8"))
-    assert published["data_version"] == ev.get_knowledge().data_version, "re-run: python scripts/eval.py --write"
+    assert published["data_version"] == ev.get_knowledge().data_version, (
+        "re-run: python scripts/eval.py --write"
+    )
     rows = ev.load()
     for r in rows:
         r["flagged"] = ev.analyse(r["text"]).verdict.band in ev.FLAGGED

@@ -1,4 +1,4 @@
-"""Release gate. Run before every push: python scripts/preflight.py
+"""Release gate: run `python scripts/preflight.py` before every push.
 
 Fails (exit 1) if any of these is true:
   * tracked files exceed the size budget
@@ -6,7 +6,7 @@ Fails (exit 1) if any of these is true:
   * a secret, .env, database, node_modules, virtualenv or build folder is tracked
   * a commit is authored by anyone other than the project owner
   * a commit message carries co-author or tool attribution lines
-  * ruff or the test suite fails
+  * ruff, mypy (strict, app/) or the test suite fails
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ failures: list[str] = []
 
 
 def git(*args: str, check: bool = True) -> str:
+    """Run git in the repo and return stdout."""
     result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=60)
     if check and result.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed: {result.stderr.strip()}")
@@ -39,12 +40,14 @@ def git(*args: str, check: bool = True) -> str:
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
+    """Print a PASS/FAIL line and remember failures."""
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}{(': ' + detail) if detail and not ok else ''}")
     if not ok:
         failures.append(name)
 
 
 def has_commits() -> bool:
+    """True once the repo has at least one commit."""
     return (
         subprocess.run(
             ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, capture_output=True, timeout=30
@@ -54,6 +57,7 @@ def has_commits() -> bool:
 
 
 def main() -> int:
+    """Run every check and return the exit code."""
     print("Tripwire preflight")
 
     tracked = [p for p in git("ls-files", "-z").split("\0") if p]
@@ -104,6 +108,9 @@ def main() -> int:
         [sys.executable, "-m", "ruff", "check", "."], cwd=ROOT, capture_output=True, text=True
     )
     check("ruff clean", ruff.returncode == 0, ruff.stdout.strip()[-800:])
+
+    mypy = subprocess.run([sys.executable, "-m", "mypy"], cwd=ROOT, capture_output=True, text=True)
+    check("mypy --strict clean on app/", mypy.returncode == 0, mypy.stdout.strip()[-800:])
 
     tests = subprocess.run([sys.executable, "-m", "pytest"], cwd=ROOT, capture_output=True, text=True)
     summary = tests.stdout.strip().splitlines()[-1] if tests.stdout.strip() else tests.stderr.strip()[-400:]

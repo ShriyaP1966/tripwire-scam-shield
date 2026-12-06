@@ -15,6 +15,7 @@ router = APIRouter()
 
 @router.get("/api/meta")
 def meta() -> dict[str, Any]:
+    """Versions, context options and resource dates the front end needs at start-up."""
     kb = get_knowledge()
     s = get_settings()
     out: dict[str, Any] = {

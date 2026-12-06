@@ -17,6 +17,7 @@ from app.engine.knowledge import get_knowledge
 
 
 def create_app() -> FastAPI:
+    """Build the FastAPI app: middleware, routes and the static web app."""
     settings = get_settings()
     configure(settings.log_level)
     get_knowledge()  # validate and compile every data file now: a bad file stops the boot

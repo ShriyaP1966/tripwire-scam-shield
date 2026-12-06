@@ -11,4 +11,5 @@ router = APIRouter()
 
 @router.get("/api/health")
 def health() -> dict[str, str]:
+    """Liveness check used by Render and the uptime ping."""
     return {"status": "ok", "engine_version": ENGINE_VERSION}

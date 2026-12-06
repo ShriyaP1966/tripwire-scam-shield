@@ -1,31 +1,41 @@
-"""Loads and validates the knowledge that sits on top of the risk engine: scam playbooks, golden-hour
-damage-control plans, verified resources, context-aware advice rules and labelled examples."""
+"""Knowledge that sits on top of the risk engine.
+
+Loads and validates scam playbooks, golden-hour damage-control plans, verified resources,
+context-aware advice rules and labelled examples.
+"""
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal
+from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field
 
-if TYPE_CHECKING:
-    from app.engine.knowledge import Knowledge
+from app.engine.knowledge import DataError, Knowledge, read_json
+from app.schemas import BandId
 
 
 class Strict(BaseModel):
+    """Base model that rejects unknown fields, so typos in data files fail at start-up."""
+
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
 class LocalText(Strict):
+    """Text in English with optional Hindi and Marathi versions."""
+
     en: str = Field(min_length=1)
     hi: str = Field(min_length=1)
     mr: str = Field(min_length=1)
 
     def get(self, lang: str) -> str:
+        """Return the text in ``lang``, falling back to English."""
         return getattr(self, lang, None) or self.en
 
 
 class Stage(Strict):
+    """One stage of a scam script and the signals that reveal it."""
+
     id: str
     signals: list[str] = Field(min_length=1)
     title: LocalText
@@ -34,16 +44,22 @@ class Stage(Strict):
 
 
 class Breaker(Strict):
+    """The question that breaks a scam script, and the safe reply."""
+
     question: LocalText
     why: LocalText
 
 
 class Verifier(Strict):
+    """Ask-back questions a real sender can answer and a scammer cannot."""
+
     questions: list[LocalText] = Field(min_length=3, max_length=3)
     reply: LocalText
 
 
 class Playbook(Strict):
+    """A scam script: its ordered stages, red flags, breaker and verifier."""
+
     id: str = Field(pattern=r"^[a-z_]+$")
     anchors: list[str] = Field(min_length=1)
     name: LocalText
@@ -57,6 +73,8 @@ class Playbook(Strict):
 
 
 class Resource(Strict):
+    """A helpline or portal, with its source and last verification date."""
+
     id: str
     kind: Literal["phone", "url", "instruction", "info"]
     value: str
@@ -67,12 +85,16 @@ class Resource(Strict):
 
 
 class PlanStep(Strict):
+    """One damage-control step, time-boxed (now, within the hour, today, within 3 days)."""
+
     when: str
     text: LocalText
     resources: list[str] = []
 
 
 class Plan(Strict):
+    """A damage-control plan for something that already happened (paid, clicked, ...)."""
+
     id: str
     title: LocalText
     time_box: LocalText
@@ -80,6 +102,8 @@ class Plan(Strict):
 
 
 class RuleWhen(Strict):
+    """Conditions under which an advice rule applies."""
+
     band_in: list[str] | None = None
     signals_any: list[str] | None = None
     url_rules_any: list[str] | None = None
@@ -92,20 +116,40 @@ class RuleWhen(Strict):
 
 
 class AdviceRule(Strict):
+    """One piece of advice and the conditions that trigger it."""
+
     id: str
     priority: int
     when: RuleWhen
     text: LocalText
 
 
+class PlaybookMatch(Strict):
+    """How sure Tripwire is that a scam script is running, from anchors and matched stages."""
+
+    min_stages_without_anchor: int = Field(ge=1)
+    base: float = Field(ge=0, le=1)
+    per_anchor: float = Field(ge=0, le=1)
+    per_stage: float = Field(ge=0, le=1)
+    max_confidence: float = Field(gt=0, lt=1)  # never certain
+    high_from: float = Field(gt=0, le=1)
+    medium_from: float = Field(gt=0, le=1)
+
+
 class AdviceConfig(Strict):
+    """Advice rules, in display order."""
+
     rules: list[AdviceRule]
+    playbook_priority: int
+    playbook_match: PlaybookMatch
     max_items: int = Field(ge=1, le=12)
     verifier_default: Verifier
     brand_fallback: LocalText
 
 
 class Example(Strict):
+    """A labelled synthetic example message."""
+
     id: str
     label: Literal["scam", "legit"]
     kind: Literal["sms", "email", "chat", "url"]
@@ -115,15 +159,21 @@ class Example(Strict):
 
 
 class Examples(Strict):
+    """The example messages and the note shown with them."""
+
     note: str
     examples: list[Example] = Field(min_length=1)
 
 
 class PlanLabels(Strict):
+    """Display labels for damage-control time boxes."""
+
     labels: dict[str, LocalText]
 
 
 class Extras(Strict):
+    """Everything loaded on top of the risk engine: playbooks, plans, resources, advice, examples."""
+
     playbooks: dict[str, Playbook]
     plans: dict[str, Plan]
     plan_labels: dict[str, LocalText]
@@ -133,17 +183,65 @@ class Extras(Strict):
 
 
 def _load[T: BaseModel](cls: type[T], path: Path) -> T:
-    from app.engine.knowledge import DataError, _read
 
     try:
-        return cls.model_validate(_read(path))
+        return cls.model_validate(read_json(path))
     except ValueError as exc:
         raise DataError(f"{path.parent.name}/{path.name}: {exc}") from exc
 
 
-def load_into(kb: Knowledge, data_dir: Path) -> None:
-    from app.engine.knowledge import DataError
+def _need(cond: bool, msg: str) -> None:
+    """Fail start-up with ``msg`` when a cross-reference between data files is broken."""
+    if not cond:
+        raise DataError(msg)
 
+
+def _check_playbooks(
+    playbooks: dict[str, Playbook], valid_refs: set[str], resources: dict[str, Resource]
+) -> None:
+    """Every playbook anchor and stage signal exists, and every resource it cites exists."""
+    for pb in playbooks.values():
+        for a in pb.anchors:
+            _need(a in valid_refs, f"playbook {pb.id}: unknown anchor {a}")
+        for st in pb.stages:
+            for sig in st.signals:
+                _need(sig in valid_refs, f"playbook {pb.id} stage {st.id}: unknown signal {sig}")
+        for r in pb.resources:
+            _need(r in resources, f"playbook {pb.id}: unknown resource {r}")
+
+
+def _check_plans(
+    kb: Knowledge, plans: dict[str, Plan], labels: dict[str, LocalText], resources: dict[str, Resource]
+) -> None:
+    """There is exactly one plan per "already happened" answer, with valid time labels and resources."""
+    allowed_already = set(kb.context.fields["already"]) - {"nothing"}
+    _need(set(plans) == allowed_already, f"plans must exist exactly for: {sorted(allowed_already)}")
+    for plan in plans.values():
+        for step in plan.steps:
+            _need(step.when in labels, f"plan {plan.id}: unknown time label {step.when}")
+            for r in step.resources:
+                _need(r in resources, f"plan {plan.id}: unknown resource {r}")
+
+
+def _check_advice(kb: Knowledge, advice: AdviceConfig, signal_ids: set[str], playbook_ids: set[str]) -> None:
+    """Every advice condition names a real band, signal, URL rule, playbook and context answer."""
+    bands = set(get_args(BandId))
+    for rule in advice.rules:
+        w = rule.when
+        _need(not w.band_in or set(w.band_in) <= bands, f"advice {rule.id}: unknown band")
+        _need(not w.signals_any or set(w.signals_any) <= signal_ids, f"advice {rule.id}: unknown signal")
+        _need(
+            not w.url_rules_any or set(w.url_rules_any) <= set(kb.url_rules.rules),
+            f"advice {rule.id}: bad url rule",
+        )
+        _need(not w.playbook_in or set(w.playbook_in) <= playbook_ids, f"advice {rule.id}: unknown playbook")
+        for field_name, allowed in kb.context.fields.items():
+            value = getattr(w, field_name)
+            _need(value is None or value in allowed, f"advice {rule.id}: bad {field_name}")
+
+
+def load_into(kb: Knowledge, data_dir: Path) -> None:
+    """Load, validate and cross-check the extra knowledge, and attach it to ``kb``."""
     playbooks = {
         p.id: p for p in (_load(Playbook, f) for f in sorted((data_dir / "playbooks").glob("*.json")))
     }
@@ -155,42 +253,10 @@ def load_into(kb: Knowledge, data_dir: Path) -> None:
     examples = _load(Examples, data_dir / "examples" / "examples.json")
 
     signal_ids = {s.id for s in kb.signals}
-    url_refs = {f"url:{r}" for r in kb.url_rules.rules} | {"url:*"}
-    valid_refs = signal_ids | url_refs
-
-    def need(cond: bool, msg: str) -> None:
-        if not cond:
-            raise DataError(msg)
-
-    for pb in playbooks.values():
-        for a in pb.anchors:
-            need(a in valid_refs, f"playbook {pb.id}: unknown anchor {a}")
-        for st in pb.stages:
-            for s in st.signals:
-                need(s in valid_refs, f"playbook {pb.id} stage {st.id}: unknown signal {s}")
-        for r in pb.resources:
-            need(r in resources, f"playbook {pb.id}: unknown resource {r}")
-    allowed_already = set(kb.context.fields["already"]) - {"nothing"}
-    need(set(plans) == allowed_already, f"plans must exist exactly for: {sorted(allowed_already)}")
-    for plan in plans.values():
-        for step in plan.steps:
-            need(step.when in labels, f"plan {plan.id}: unknown time label {step.when}")
-            for r in step.resources:
-                need(r in resources, f"plan {plan.id}: unknown resource {r}")
-    bands = {"likely_scam", "suspicious", "no_strong_signs", "insufficient"}
-    for rule in advice.rules:
-        w = rule.when
-        need(not w.band_in or set(w.band_in) <= bands, f"advice {rule.id}: unknown band")
-        need(not w.signals_any or set(w.signals_any) <= signal_ids, f"advice {rule.id}: unknown signal")
-        need(
-            not w.url_rules_any or set(w.url_rules_any) <= set(kb.url_rules.rules),
-            f"advice {rule.id}: bad url rule",
-        )
-        need(not w.playbook_in or set(w.playbook_in) <= set(playbooks), f"advice {rule.id}: unknown playbook")
-        for field in ("persona", "expecting", "known_sender", "already"):
-            value = getattr(w, field)
-            need(value is None or value in kb.context.fields[field], f"advice {rule.id}: bad {field}")  # type: ignore[index]
-    need(len({e.id for e in examples.examples}) == len(examples.examples), "duplicate example ids")
+    _check_playbooks(playbooks, signal_ids | {f"url:{r}" for r in kb.url_rules.rules} | {"url:*"}, resources)
+    _check_plans(kb, plans, labels, resources)
+    _check_advice(kb, advice, signal_ids, set(playbooks))
+    _need(len({e.id for e in examples.examples}) == len(examples.examples), "duplicate example ids")
 
     kb.extras["bundle"] = Extras(
         playbooks=playbooks,
@@ -208,6 +274,8 @@ def load_into(kb: Knowledge, data_dir: Path) -> None:
 
 
 class SplitScore(Strict):
+    """Precision, recall and false-alarm rate for one corpus split."""
+
     n: int = Field(ge=1)
     scams: int = Field(ge=0)
     legit: int = Field(ge=0)
@@ -238,4 +306,7 @@ class _ResourceFile(Strict):
 
 
 def bundle(kb: Knowledge) -> Extras:
-    return kb.extras["bundle"]  # type: ignore[return-value]
+    """Return the extra knowledge attached to ``kb``."""
+    bundle_ = kb.extras["bundle"]
+    assert isinstance(bundle_, Extras)
+    return bundle_

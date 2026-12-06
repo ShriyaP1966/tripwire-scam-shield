@@ -6,6 +6,7 @@ import re
 from dataclasses import dataclass, field
 
 from app.engine.knowledge import Knowledge
+from app.engine.urls import is_under, registrable
 
 HEADER = re.compile(
     r"^(from|reply-to|return-path|authentication-results|sender)\s{0,3}:\s{0,3}(.{0,500})$", re.MULTILINE
@@ -16,6 +17,8 @@ AUTH_FAIL = re.compile(r"\b(?:spf|dkim|dmarc)\s{0,2}=\s{0,2}(?:fail|softfail|per
 
 @dataclass
 class EmailFinding:
+    """One email-header problem, with the header line's position in the view."""
+
     rule: str
     view_start: int
     view_end: int
@@ -27,43 +30,49 @@ def _domain(value: str) -> str | None:
     return m.group(1) if m else None
 
 
-def _base(kb: Knowledge, domain: str) -> str:
-    from app.engine.urls import registrable
+Header = tuple[str, int, int]  # value, start, end
+PAIRED = (("reply-to", "reply_to_mismatch"), ("return-path", "return_path_mismatch"))
 
-    return registrable(kb, domain)
+
+def _display_brand(kb: Knowledge, from_header: Header, from_domain: str) -> EmailFinding | None:
+    """A sender name that claims a brand ("HDFC Bank") on a domain the brand does not own."""
+    value, start, end = from_header
+    display = value.split("<", 1)[0]
+    brand = next((b for b in kb.brands if b.alias_regex and b.alias_regex.search(display)), None)
+    if brand is None or any(is_under(from_domain, d) for d in brand.official_domains):
+        return None
+    return EmailFinding(
+        "display_name_brand_mismatch", start, end, {"brand": brand.name, "domain": from_domain}
+    )
+
+
+def _paired_domains(kb: Knowledge, headers: dict[str, Header], from_domain: str) -> list[EmailFinding]:
+    """Reply-To or Return-Path on a different organisation's domain than From."""
+    out = []
+    for key, rule in PAIRED:
+        if key not in headers:
+            continue
+        value, start, end = headers[key]
+        other = _domain(value)
+        if other and registrable(kb, other) != registrable(kb, from_domain):
+            out.append(EmailFinding(rule, start, end, {"domain": other, "from": from_domain}))
+    return out
 
 
 def analyse(kb: Knowledge, text: str) -> list[EmailFinding]:
-    headers: dict[str, tuple[str, int, int]] = {}
+    """Check pasted From, Reply-To, Return-Path and Authentication-Results headers."""
+    headers: dict[str, Header] = {}
     for m in HEADER.finditer(text):
         headers.setdefault(m.group(1), (m.group(2), m.start(), m.end()))
     if "from" not in headers:
         return []
     out: list[EmailFinding] = []
-    from_value, fs, fe = headers["from"]
-    from_domain = _domain(from_value)
-
+    from_domain = _domain(headers["from"][0])
     if from_domain:
-        display = from_value.split("<", 1)[0]
-        for b in kb.brands:
-            if b.alias_regex and b.alias_regex.search(display):
-                if not any(from_domain == d or from_domain.endswith("." + d) for d in b.official_domains):
-                    out.append(
-                        EmailFinding(
-                            "display_name_brand_mismatch", fs, fe, {"brand": b.name, "domain": from_domain}
-                        )
-                    )
-                break
-
-    for key, rule in (("reply-to", "reply_to_mismatch"), ("return-path", "return_path_mismatch")):
-        if key in headers and from_domain:
-            other = _domain(headers[key][0])
-            if other and _base(kb, other) != _base(kb, from_domain):
-                _, s, e = headers[key]
-                out.append(EmailFinding(rule, s, e, {"domain": other, "from": from_domain}))
-
-    if "authentication-results" in headers:
-        value, s, e = headers["authentication-results"]
-        if AUTH_FAIL.search(value):
-            out.append(EmailFinding("auth_fail", s, e))
+        display = _display_brand(kb, headers["from"], from_domain)
+        out += [display] if display else []
+        out += _paired_domains(kb, headers, from_domain)
+    auth = headers.get("authentication-results")
+    if auth and AUTH_FAIL.search(auth[0]):
+        out.append(EmailFinding("auth_fail", auth[1], auth[2]))
     return out

@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-06",
   "engine_version": "0.1.0",
-  "data_version": "2026.12.06.3+bc79ac8e5d",
+  "data_version": "2026.12.06.3+20070b4002",
   "flagged_bands": [
     "suspicious",
     "likely_scam"
@@ -71,7 +71,7 @@
       "accuracy": 0.3333
     }
   },
-  "p95_ms": 29.73,
-  "p50_ms": 20.01,
+  "p95_ms": 35.66,
+  "p50_ms": 24.42,
   "perf_chars": 2000
 }

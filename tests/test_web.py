@@ -77,7 +77,9 @@ def test_dynamic_ui_keys_cover_data_values():
     needed += [f"ui.conf.{k}" for k in ("high", "medium", "low")]
     needed += [f"ui.lang.{k}" for k in ("en", "hi", "mr", "hinglish")]
     needed += [f"ui.result.suppressed.{k}" for k in ("guard", "hard_demand")]
-    needed += [f"ui.xray.kind.{k}" for k in ("prior", "signal", "url", "email", "guard", "context", "counter")]
+    needed += [
+        f"ui.xray.kind.{k}" for k in ("prior", "signal", "url", "email", "guard", "context", "counter")
+    ]
     needed += [f"ui.practice.{k}" for k in ("scam", "legit")]
     needed += [f"ui.tab.{k}" for k in ("check", "xray", "playbooks", "help", "practice", "about")]
     for lang in LANGS:
@@ -86,7 +88,10 @@ def test_dynamic_ui_keys_cover_data_values():
 
 
 def test_ledger_kinds_and_suppression_reasons_are_translated():
-    r = client.post("/api/analyze", json={"text": "Your KYC expires today. Share the OTP to avoid account block: http://sbi-kyc.xyz/u"}).json()
+    r = client.post(
+        "/api/analyze",
+        json={"text": "Your KYC expires today. Share the OTP to avoid account block: http://sbi-kyc.xyz/u"},
+    ).json()
     tables = _tables()
     for line in r["ledger"]:
         assert f"ui.xray.kind.{line['kind']}" in tables["en"]
