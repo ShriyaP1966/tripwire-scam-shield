@@ -115,18 +115,21 @@
           "(?:claim|receive|get|process|release)\\s+(?:your\\s+|the\\s+)?refund",
           "(?:wrongly|mistakenly|accidentally)\\s+(?:transferred|sent|credited|paid)",
           "(?:sent|transferred|credited)\\s+(?:you\\s+)?(?:the\\s+)?(?:money|amount)[^.\\n]{0,20}(?:by\\s+mistake|wrongly)",
-          "(?:please\\s+)?(?:return|send\\s+back)\\s+(?:the\\s+|my\\s+)?(?:money|amount)"
+          "(?:please\\s+)?(?:return|send\\s+back)\\s+(?:the\\s+|my\\s+)?(?:money|amount)",
+          "(?:sent|transferred|credited|paid)[^.\\n]{0,40}(?:by\\s+mistake|wrongly|accidentally)"
         ],
         "hi": [
           "रिफंड[^.\\n]{0,30}(?:क्लिक|लिंक)",
-          "गलती\\s+से\\s+(?:पैसे|भेज|ट्रांसफर)"
+          "गलती\\s+से\\s+(?:पैसे|भेज|ट्रांसफर)",
+          "गलती\\s+से[^.\\n।]{0,40}(?:पैसे|भेज|ट्रांसफर|रुपये)"
         ],
         "mr": [
           "परतावा[^.\\n]{0,30}(?:क्लिक|लिंक)",
           "चुकून\\s+(?:पैसे|पाठव|ट्रान्सफर)"
         ],
         "hinglish": [
-          "galti\\s+se\\s+(?:paise|bhej|transfer)"
+          "galti\\s+se\\s+(?:paise|bhej|transfer)",
+          "galti\\s+se[^.\\n]{0,30}(?:paise|bhej|transfer|rupay|rupees|rs)"
         ]
       }
     },

@@ -113,21 +113,25 @@
           "(?:pay|transfer|send|deposit)\\s+(?:the\\s+)?(?:amount|money|payment|fine|penalty)\\s+(?:to|on|via|immediately|now)",
           "(?:pay|send)\\s+(?:via|through|on)\\s+(?:upi|gpay|phonepe|paytm|google\\s+pay)",
           "(?:pay|clear)\\s+(?:the\\s+)?(?:fine|penalty)",
-          "(?:send|pay|transfer)\\s+(?:it\\s+|the\\s+money\\s+|money\\s+|the\\s+amount\\s+)?(?:to|on)\\s+[a-z0-9._-]{2,40}@[a-z][a-z0-9]{1,20}"
+          "(?:send|pay|transfer)\\s+(?:it\\s+|the\\s+money\\s+|money\\s+|the\\s+amount\\s+)?(?:to|on)\\s+(?:upi\\s+(?:id\\s+)?)?[a-z0-9._-]{2,40}@[a-z][a-z0-9]{1,20}",
+          "(?:please\\s+)?(?:return|send\\s+back|refund)\\s+(?:the\\s+|my\\s+|that\\s+)?(?:money|amount|payment)"
         ],
         "hi": [
           "(?:भुगतान|पेमेंट)\\s+करें",
           "पैसे\\s+भेजें",
           "₹\\s?[\\d,]{1,12}\\s+(?:भेजें|जमा\\s+करें)",
-          "जुर्माना\\s+(?:भरें|जमा)"
+          "जुर्माना\\s+(?:भरें|जमा)",
+          "(?:पैसे|रुपये|रकम)?\\s?वापस\\s+(?:भेज|कर)\\s?(?:दीजिए|दें|दो|दे|दीजिये)"
         ],
         "mr": [
           "(?:भरणा|पेमेंट)\\s+करा",
           "पैसे\\s+पाठवा",
-          "दंड\\s+भरा"
+          "दंड\\s+भरा",
+          "(?:पैसे|रक्कम)?\\s?परत\\s+(?:पाठवा|करा|पाठव)"
         ],
         "hinglish": [
-          "(?:paise|payment|amount)\\s+(?:bhejo|bhej\\s+do|transfer\\s+karo|kar\\s+do)"
+          "(?:paise|payment|amount)\\s+(?:bhejo|bhej\\s+do|transfer\\s+karo|kar\\s+do)",
+          "wapas\\s+(?:bhej|kar|transfer\\s+kar)\\s?(?:de|do|dijiye|dena)"
         ]
       }
     }

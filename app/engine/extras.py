@@ -202,6 +202,34 @@ def load_into(kb: Knowledge, data_dir: Path) -> None:
     )
     kb.extras["meta_resources_last_verified"] = max(r.last_verified for r in resources.values())
     kb.extras["meta_playbooks"] = len(playbooks)
+    eval_path = data_dir / "evaluation.json"
+    if eval_path.exists():
+        kb.extras["meta_evaluation"] = _load(Evaluation, eval_path).model_dump()
+
+
+class SplitScore(Strict):
+    n: int = Field(ge=1)
+    scams: int = Field(ge=0)
+    legit: int = Field(ge=0)
+    precision: float | None = Field(default=None, ge=0, le=1)
+    recall: float | None = Field(default=None, ge=0, le=1)
+    false_alarm_rate: float | None = Field(default=None, ge=0, le=1)
+    accuracy: float = Field(ge=0, le=1)
+
+
+class Evaluation(Strict):
+    """Written by scripts/eval.py from tests/fixtures/corpus.jsonl; shown on the About tab."""
+
+    generated: str
+    engine_version: str
+    data_version: str
+    flagged_bands: list[str]
+    heldout: SplitScore
+    tuning: SplitScore
+    by_language_heldout: dict[str, SplitScore]
+    p95_ms: float = Field(ge=0)
+    p50_ms: float = Field(ge=0)
+    perf_chars: int = Field(ge=1)
 
 
 class _ResourceFile(Strict):

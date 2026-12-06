@@ -9,7 +9,7 @@
     "mixed_script": 1.6,
     "lookalike": 2.0,
     "brand_mismatch": 1.8,
-    "ip_host": 1.6,
+    "ip_host": 2.2,
     "userinfo": 1.8,
     "many_subdomains": 0.7,
     "many_hyphens": 0.6,

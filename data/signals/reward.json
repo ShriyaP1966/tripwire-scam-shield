@@ -47,7 +47,9 @@
           "cashback\\s+of\\s+(?:rs\\.?|inr|₹)",
           "(?:free|bonus)\\s+(?:gift|recharge|cash|reward)",
           "congratulations?",
-          "you\\s+are\\s+(?:selected|eligible|shortlisted)\\s+for\\s+(?:a\\s+)?(?:reward|gift|prize|cashback|bonus|refund)"
+          "you\\s+are\\s+(?:selected|eligible|shortlisted)\\s+for\\s+(?:a\\s+)?(?:reward|gift|prize|cashback|bonus|refund)",
+          "free\\s+(?:laptop|smartphone|mobile|phone|scooty|tablet|ration)",
+          "(?:pm|pradhan\\s+mantri|government|sarkari)\\s+(?:yojana|scheme)[^.\\n]{0,40}(?:register|apply|link|free|claim)"
         ],
         "hi": [
           "बधाई\\s+हो",
@@ -77,7 +79,9 @@
           "ipo\\s+allot(?:ment)?\\s+guaranteed",
           "stock\\s+tips",
           "vip\\s+(?:trading\\s+|investment\\s+)?group",
-          "(?:trading|investment)\\s+(?:group|app|platform)\\s+(?:link|join)"
+          "(?:trading|investment)\\s+(?:group|app|platform)\\s+(?:link|join)",
+          "(?:make|turn|grow)\\s+(?:your\\s+)?(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}\\s+(?:into|to)\\s+(?:rs\\.?|inr|₹)",
+          "(?:trading|investment)\\s+app\\s+(?:from|via|through)\\s+(?:my|this|the)\\s+link"
         ],
         "hi": [
           "गारंटीड\\s+(?:रिटर्न|मुनाफा)",
@@ -107,11 +111,16 @@
           "(?:like|rate|review|subscribe)\\s+(?:youtube\\s+)?(?:videos?|hotels?|products?|reviews?|channels?)\\s+(?:and|&|to)\\s+earn",
           "simple\\s+(?:online\\s+)?tasks?\\s+(?:and|&|to)\\s+earn",
           "no\\s+(?:experience|interview|qualification)\\s+(?:needed|required)",
-          "(?:earn|income\\s+of|salary\\s+of)\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}\\s?(?:per|a|/)\\s?(?:day|daily)"
+          "(?:earn|income\\s+of|salary\\s+of)\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}\\s?(?:per|a|/)\\s?(?:day|daily)",
+          "prepaid\\s+tasks?",
+          "(?:unlock|higher|extra)\\s+commission",
+          "earn\\s+[\\d,]{3,7}\\s+(?:daily|per\\s+day|a\\s+day)"
         ],
         "hi": [
           "घर\\s+बैठे\\s+(?:कमाएं|कमाई)",
-          "पार्ट\\s+टाइम\\s+(?:जॉब|नौकरी)"
+          "पार्ट\\s+टाइम\\s+(?:जॉब|नौकरी)",
+          "घर\\s+बैठे[^.\\n।]{0,30}(?:कमाएं|कमाएँ|कमाई|कमाइए|कमाओ)",
+          "वीडियो\\s+लाइक"
         ],
         "mr": [
           "घरबसल्या\\s+(?:कमवा|कमाई)",

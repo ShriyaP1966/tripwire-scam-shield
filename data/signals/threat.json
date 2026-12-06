@@ -11,7 +11,7 @@
       "exclude": [],
       "patterns": {
         "en": [
-          "(?:account|a/c|card|wallet|upi|number|sim|service|connection)[^.\\n]{0,25}(?:will\\s+be|has\\s+been|is\\s+being|is|got)\\s+(?:temporarily\\s+)?(?:blocked|suspended|deactivated|frozen|closed|terminated|disabled|locked|barred)",
+          "(?:account|a/c|card|wallet|upi|number|sim|service|connection|whatsapp|profile)[^.\\n]{0,25}(?:will\\s+be|has\\s+been|is\\s+being|is|got)\\s+(?:temporarily\\s+|permanently\\s+)?(?:blocked|suspended|deactivated|frozen|closed|terminated|disabled|locked|barred|deleted)",
           "(?:block|suspend|deactivate|freeze|close)\\s+your\\s+(?:account|card|sim|number|upi|wallet)"
         ],
         "hi": [

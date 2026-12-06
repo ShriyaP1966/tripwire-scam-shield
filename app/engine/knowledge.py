@@ -494,7 +494,9 @@ def load_knowledge(data_dir: Path, i18n_dir: Path) -> Knowledge:
             raise DataError(f"i18n/{lang}.json must be a flat object of strings")
         i18n[lang] = doc
 
-    all_files = list(data_dir.rglob("*.json")) + list(i18n_dir.glob("*.json"))
+    # evaluation.json describes the data rather than being part of it, so it is left out of the hash.
+    knowledge_files = [p for p in data_dir.rglob("*.json") if p.name != "evaluation.json"]
+    all_files = knowledge_files + list(i18n_dir.glob("*.json"))
     kb = Knowledge(
         manifest=manifest,
         data_version=f"{manifest.data_version}+{_hash_files(all_files)}",
