@@ -28,7 +28,9 @@ def create_app() -> FastAPI:
         openapi_url=None if settings.is_production else "/api/openapi.json",
     )
     errors.install(app)
-    app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_input_chars * 4 + 4096)
+    # 9 bytes per character covers the worst encoding a full-length message can arrive in: UTF-8 that is
+    # percent-encoded (a shared Hindi text on /share). The character limit itself is enforced per route.
+    app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_input_chars * 9 + 4096)
     app.add_middleware(GZipMiddleware, minimum_size=1024)
     app.add_middleware(RequestLogMiddleware)
     app.add_middleware(SecurityHeadersMiddleware)

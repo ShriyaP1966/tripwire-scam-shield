@@ -343,5 +343,7 @@
   "url.shortener": "Link {host} is a shortener that hides the real address",
   "url.text_brand_mismatch": "The message mentions {brand}, but the link goes to {host}",
   "url.upi_pay": "A UPI payment link to {payee} for amount {amount}: opening it sends money, it does not receive it",
-  "url.userinfo": "Link hides its real destination after an @ sign ({host})"
+  "url.userinfo": "Link hides its real destination after an @ sign ({host})",
+  "ui.app.name": "Tripwire",
+  "ui.app.description": "Paste a suspicious message and see how risky it is, the exact words behind the verdict and what to do next."
 }

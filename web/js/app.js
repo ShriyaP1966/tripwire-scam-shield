@@ -148,6 +148,28 @@ function routeAndFocus() {
   });
 }
 
+// ---- installable app: service worker and share target ----------------------------------------------
+// Text shared from another app arrives as #/check?share=<text> (see web/sw.js). It is moved into the
+// message box and immediately removed from the address bar and history; it is never stored.
+function takeShared() {
+  const query = location.hash.split("?")[1];
+  if (!query) return false;
+  const text = new URLSearchParams(query).get("share");
+  if (text === null) return false;
+  history.replaceState(null, "", `${location.pathname}#/check`);
+  $("#msg").value = text.slice(0, $("#msg").maxLength);
+  updateCount();
+  return Boolean(text.trim());
+}
+
+function registerWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  const version = new URL(import.meta.url).searchParams.get("v") || "dev";
+  navigator.serviceWorker.register(`/sw.js?v=${encodeURIComponent(version)}`, { scope: "/" }).catch(() => {
+    /* the app works the same without it */
+  });
+}
+
 // ---- boot ----------------------------------------------------------------------------------------
 async function boot() {
   const initialLang = savedPref("tripwire.lang", (navigator.language || "en").slice(0, 2));
@@ -194,10 +216,16 @@ async function boot() {
     nav.classList.toggle("open", open);
     e.currentTarget.setAttribute("aria-expanded", String(open));
   });
-  window.addEventListener("hashchange", routeAndFocus);
+  window.addEventListener("hashchange", () => {
+    if (takeShared()) analyse();
+    routeAndFocus();
+  });
   applyStatic(document);
   updateCount();
+  const shared = takeShared();
   await route();
+  if (shared) await analyse();
+  registerWorker();
 }
 
 boot();

@@ -15,6 +15,7 @@ import socket
 import threading
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
@@ -174,6 +175,39 @@ def test_keyboard_only_navigation(page: Page):
     page.keyboard.press("Enter")
     expect(page.locator("#view-xray")).to_be_visible()
     expect(page.locator("#xray-body svg.waterfall")).to_be_visible()
+
+
+def test_shared_text_opens_in_check_tab_and_leaves_no_trace_in_url(page: Page, base_url: str):
+    page.goto(f"{base_url}/#/check?share={quote(SCAM)}")
+    expect(page.locator("#result .verdict")).to_be_visible()
+    expect(page.locator("#msg")).to_have_value(SCAM)
+    assert page.evaluate("location.hash") == "#/check"
+    assert "share" not in page.url
+
+
+def test_service_worker_handles_android_share_post(page: Page, base_url: str):
+    page.evaluate("navigator.serviceWorker.ready.then(() => true)")
+    page.reload()  # the worker controls the page from the next navigation
+    assert page.evaluate("Boolean(navigator.serviceWorker.controller)")
+    # What the Android share sheet does: a form POST to the manifest's share_target action.
+    page.evaluate(
+        """(text) => {
+            const f = Object.assign(document.createElement("form"), {method: "post", action: "/share"});
+            f.enctype = "application/x-www-form-urlencoded";
+            for (const [k, v] of [["title", "Messages"], ["text", text]]) {
+                f.append(Object.assign(document.createElement("input"), {type: "hidden", name: k, value: v}));
+            }
+            document.body.append(f);
+            f.submit();
+        }""",
+        SCAM,
+    )
+    expect(page.locator("#result .verdict")).to_be_visible()
+    expect(page.locator("#msg")).to_have_value(SCAM)
+    assert page.evaluate("location.hash") == "#/check"
+    cached = page.evaluate("caches.keys().then(ks => Promise.all(ks.map(k => caches.open(k)"
+                           ".then(c => c.keys())))).then(rs => rs.flat().map(r => r.url))")
+    assert cached and all(re.search(r"/(css|js|assets)/.+\?v=", u) for u in cached), cached
 
 
 # ---------------------------------------------------------------- accessibility

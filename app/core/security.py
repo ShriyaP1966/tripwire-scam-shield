@@ -14,6 +14,8 @@ CONTENT_SECURITY_POLICY = "; ".join(
         "img-src 'self' data: blob:",
         "font-src 'self'",
         "connect-src 'self'",
+        "manifest-src 'self'",
+        "worker-src 'self'",
         "object-src 'none'",
         "base-uri 'none'",
         "frame-ancestors 'none'",
@@ -41,6 +43,9 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         path = request.url.path
         if path.startswith("/api/"):
             response.headers.setdefault("Cache-Control", "no-store")
+        elif path in ("/sw.js", "/manifest.webmanifest"):
+            # The browser must see a new worker or manifest as soon as a deploy changes it.
+            response.headers["Cache-Control"] = "no-cache"
         elif path.startswith(("/css/", "/js/", "/assets/")):
             versioned = "v=" in request.url.query
             response.headers["Cache-Control"] = (
