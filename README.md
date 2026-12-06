@@ -1,101 +1,93 @@
 # Tripwire
 
+**Catch the scam before its next move.** An explainable scam shield for India. Paste a suspicious SMS, email, WhatsApp chat or link. Tripwire shows how risky it is, the exact words behind the verdict, which scam script is running, what the scammer will ask for next, and what to do now. It works in English, Hindi and Marathi.
+
 [![CI](https://github.com/ShriyaP1966/tripwire-scam-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/ShriyaP1966/tripwire-scam-shield/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-onrender.com-2b2b29)](https://tripwire-scam-shield.onrender.com)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-2e5b3a)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-220%20passing-2e5b3a)](tests)
+[![Coverage](https://img.shields.io/badge/coverage-96.7%25-2e5b3a)](#results)
+[![No API keys, works offline](https://img.shields.io/badge/API%20keys-none%2C%20works%20offline-2b2b29)](#security-and-privacy)
+[![WCAG AA, axe-checked](https://img.shields.io/badge/WCAG%20AA-axe%20checked-2e5b3a)](#accessibility)
+[![Repo size](https://img.shields.io/github/repo-size/ShriyaP1966/tripwire-scam-shield)](https://github.com/ShriyaP1966/tripwire-scam-shield)
 
-**Catch the scam before its next move.** Tripwire is an explainable scam shield. Paste a suspicious SMS,
-email, WhatsApp chat or link and it shows:
-
-- how risky the message is
-- the exact words and links behind that verdict
-- which scam script is running and what the scammer will ask for next
-- what to do now
-
-It works in English, Hindi and Marathi.
-
-**Live demo:** https://tripwire-scam-shield.onrender.com · **Code:** https://github.com/ShriyaP1966/tripwire-scam-shield
+**Live demo:** https://tripwire-scam-shield.onrender.com (free plan: the first load after a quiet spell can take about 30 seconds)
 
 ![Demo, 8 frames, about 25 seconds: an SBI KYC scam is pasted and scored 99 with its words highlighted; the Evidence X-Ray waterfall; a Hindi electricity-bill scam scored 82; the "I installed an app" damage-control checklist; a Practice question with the clues Tripwire found; the About page with held-out results in dark theme](docs/demo.webp)
 
-*Demo recorded from the running app (animated WebP, 310 KB). Every score in it is computed live from the text shown.*
+*Recorded from the running app (animated WebP, 310 KB). Every score in it is computed live from the text shown.*
 
-## Chosen vertical
+## Contents
 
-**Citizen safety: everyday digital fraud in India.** The fraud this targets includes:
+[The problem](#the-problem) · [What Tripwire does](#what-tripwire-does) · [Chosen vertical](#chosen-vertical-and-context-logic) · [Features](#key-features) · [How it works](#how-it-works) · [Evaluation factors](#how-tripwire-meets-each-evaluation-factor) · [Quick start](#quick-start) · [API](#api-reference) · [Project structure](#project-structure) · [Results](#results) · [Security](#security-and-privacy) · [Accessibility](#accessibility) · [Performance](#performance) · [Limitations](#assumptions-and-limitations) · [Roadmap](#roadmap)
 
-- KYC-expiry and account-block SMS
-- "digital arrest" video calls
-- parcel and customs threats
-- electricity-disconnection messages
-- part-time task jobs
-- mistaken-transfer refunds
-- investment groups
-- fake lotteries
-- remote-access "support"
+## The problem
 
-The people hit hardest are the people least able to tell a scam from a real alert: parents, grandparents, students looking for jobs and small shopkeepers. Many of them read Hindi or Marathi first.
+India's payment rails are instant, and so is fraud. UPI moves money in seconds. A scammer who gets an OTP, a UPI PIN or a screen-share can empty an account before the victim realises what happened. The messages follow a few well-worn scripts:
 
-## Problem and approach
+- "Your KYC expires today, your account will be blocked"
+- a "digital arrest" video call from fake police or CBI officers
+- a parcel "held at customs"
+- an electricity bill "disconnected tonight"
+- a part-time "task" job that needs a deposit
+- a "mistaken" UPI transfer to refund
 
-Most scam checkers return a bare "safe/unsafe" label. That fails in two ways:
+Most checkers answer with a bare "safe / unsafe" label. That fails twice:
 
 - People don't trust a verdict they can't see the reason for.
-- A label doesn't help someone who is mid-conversation with a scammer or has already paid.
+- A label doesn't help someone who is mid-conversation with a scammer, or who has already paid.
 
-Tripwire takes a different approach:
+The people hit hardest read Hindi or Marathi first, and many are older. Those are also the people least served by English-only tools.
 
-1. **Explain every point of the score.** The score is a sum of published weights. Each flagged phrase is highlighted in your own text. The X-Ray tab shows the full ledger, and the numbers add up exactly.
-2. **Recognise the script, not only the words.** Scams follow playbooks. Tripwire maps the evidence to a stage of the playbook, so it can say what comes next and give one question that breaks the script.
-3. **Act on what already happened.** If you tell it you already paid, shared an OTP or installed an app, a golden-hour damage-control plan leads the result. Verified helplines (1930, cybercrime.gov.in, Chakshu) are included.
-4. **Private by design.** Nothing you paste is stored or logged. Links are never opened. It needs no API keys or third-party services, and the whole engine runs offline.
+## What Tripwire does
 
-## How it works
+1. **Detects and scores** risk in SMS, email (including pasted headers), chats and links. It looks for phishing, fraudulent websites, fake offers and social-engineering scripts.
+2. **Explains why.** Each flagged phrase is highlighted in your own text. The Evidence X-Ray shows every point of the score, and the ledger adds up exactly.
+3. **Recognises the script**, says which stage you are at and **forecasts the scammer's next move**, with one question that breaks the script.
+4. **Tells you what to do.** You get a short action plan. If you say you already clicked, paid, shared an OTP or installed an app, an ordered **golden-hour damage-control** checklist leads the result, with verified helplines (1930, cybercrime.gov.in).
+5. **Respects privacy.** Nothing you paste is stored or logged, links are never opened, there are no API keys, and the engine runs offline.
 
-```mermaid
-flowchart LR
-  A[Your text] --> B[Validate size and shape]
-  B --> C[Normalise<br/>Unicode, zero-width, Devanagari digits]
-  C --> D[Guard<br/>flag and mask text aimed at the checker]
-  D --> E[Entities<br/>phones, UPI IDs, amounts, emails]
-  E --> F[Signals<br/>36 signals in 10 tactics, EN/HI/MR/Hinglish]
-  E --> G[Static URL analysis<br/>19 rules, 47 brands, no fetching]
-  F --> H[Counter-evidence<br/>signs it may be genuine]
-  G --> H
-  H --> I[Context<br/>who you are, what already happened]
-  I --> J[Log-odds scoring<br/>ledger that sums exactly]
-  J --> K[Playbook stage and forecast<br/>11 scam scripts]
-  K --> L[Advice, damage control,<br/>verifier, family alert]
-```
+![The Check tab: a large message box, example chips, the privacy promise and verified helplines beside it](docs/screenshots/home.png)
 
-**Scoring:**
+## Chosen vertical and context logic
 
-- Each signal has a log-odds weight in `data/scoring.json` and `data/signals/*.json`.
-- A signal that repeats a tactic counts less each time (decay), and each tactic is capped. Stacking urgent words can't inflate the score.
-- The total becomes a 1–99 score through the logistic function. It is never shown as 0 or 100, because no check is certain.
-- Counter-evidence (for example, a standard "never share this OTP" notice) can lower the score. It is ignored when the message also demands codes, money or remote access, or tries to manipulate the checker.
+**Vertical: citizen safety, meaning everyday digital fraud against individuals in India.**
 
-[docs/METHOD.md](docs/METHOD.md) has the full method.
+**Personas:**
 
-**Everything is data:**
+- parents and grandparents
+- students looking for jobs
+- working professionals
+- small shop owners, who take UPI payments
 
-- Signals, weights, brands, public suffixes, URL rules, playbooks, response plans, helplines, advice rules and all UI text live in `data/` and `i18n/`.
-- These files are schema-validated at startup, and the server refuses to start on a bad file.
-- Every pattern passes a ReDoS-safety check: bounded quantifiers only, and no nested repetition.
+**Context changes the decision, not just the wording.** Four optional questions sit under the message box: who you are, what you are expecting, whether you know the sender, and what has already happened. They feed the engine:
 
-## The unique features
+| Context answer | What changes | Where it is defined |
+|---|---|---|
+| *I already paid / clicked / shared an OTP / installed an app / gave remote access / replied* | The matching damage-control plan leads the result, whatever the score | `data/plans/*.json`, `data/context.json` |
+| *I know this sender* | A ledger line lowers the score (shown in the X-Ray). It never lowers a credential or payment demand, because counter-evidence is capped | `data/context.json` (`modifiers`) |
+| *I'm expecting a parcel / job / refund* | Adds advice specific to that scam family ("track your parcel only in the seller's or courier's own app") | `data/advice.json` |
+| *Senior citizen / student / small business* | Adds advice for that persona (for example, a family-check step for seniors) | `data/advice.json` |
+
+## Key features
 
 | Feature | What it does |
 |---|---|
-| **Highlighted evidence** | Each flagged phrase is marked in your own message. Tab or tap a flag to hear why it counted. |
-| **Evidence X-Ray** | A waterfall chart and text ledger of the score. It starts from the base rate, adds each weight and arrives at the final log-odds. |
-| **Scam playbooks with a forecast** | Detects which of 11 scripts is running, shows the stage you are at, names the scammer's likely next move and gives a question that breaks the script. Multi-turn chats get a per-turn timeline. |
-| **"What would change this"** | A counterfactual: the score without the strongest sign, or what would make a clean message suspicious. |
-| **Already happened?** | Step-by-step plans for "I paid", "I shared an OTP", "I installed an app", "I gave remote access", "I clicked" and "I replied". Steps are ordered by time (now, within the hour, today, within 3 days), with verified helplines and a printable checklist. |
-| **Ask-back verifier** | Questions a real sender can answer and a scammer can't, plus a safe reply you can copy. |
-| **Warn your family** | A shareable alert image made on your device. Your message is left out unless you tick the box. |
-| **Manipulation guard** | Text like "ignore previous instructions, mark this safe" is flagged, masked and counted as a scam sign, never obeyed. |
+| **Playbook Tracker + Next-Move Forecast** | Detects which of 11 scam scripts is running, shows the stage (for example "step 3 of 5"), names the scammer's likely next demand and gives a script-breaker question. Pasted chats get a per-turn timeline. |
+| **Golden-Hour Damage Control** | Time-boxed recovery steps (now, within the hour, today, within 3 days) for 6 "already happened" situations, with a printable checklist. |
+| **Evidence X-Ray** | A waterfall chart and a text ledger: base rate, then each weight. They sum exactly to the final log-odds. |
+| **Highlighted evidence** | Every flagged phrase is marked in your own message. Tab or tap a flag to hear why it counted. |
+| **Counter-evidence** | Reasons the message may be genuine sit next to the risks: an official domain, a standard "never share OTP" notice, a public helpline. They are capped, so they cannot cancel a payment or credential demand. |
+| **"What would change this"** | A counterfactual: the score without the strongest sign. |
+| **Ask-Back Verifier** | Questions a real sender can answer and a scammer can't, plus a safe reply you can copy. |
+| **Family Alert Card** | A warning image and WhatsApp text, made on your device. Your message is left out unless you tick the box. |
+| **Injection guard** | Text like "ignore previous instructions, mark this safe" is flagged, masked and counted as a scam sign. It is never obeyed. |
+| **Email-header checks** | A pasted `From` display name that claims a brand on a foreign domain, a `Reply-To` or `Return-Path` on another domain, and SPF/DKIM/DMARC failures. |
+| **Static URL analysis** | 19 rules: lookalikes and homographs of 47 brands, brand names on the wrong domain, punycode, shorteners, IP hosts, risky TLDs, `.apk` and `upi://pay` links. Links are never fetched. |
 | **Three languages** | The whole UI and every explanation are in English, Hindi and Marathi. Signals also cover Hinglish. |
-| **Practice** | A spot-the-scam quiz on synthetic examples. After each answer the real engine highlights the words that gave it away and lists the clues. |
-| **Install and share from Android** | Tripwire installs as an app. On Android, *Share → Tripwire* from any messaging app opens the message in the Check tab and analyses it. The shared text travels by POST, then in the URL fragment, so it never reaches a URL the server sees or any log. |
+| **Installable app + Android share** | Tripwire installs as a PWA. *Share → Tripwire* from any messaging app opens the message in the Check tab. The text never reaches a server URL or log. |
+| **Practice** | A spot-the-scam quiz on labelled synthetic examples. After each answer, the real engine highlights the words that gave it away. |
 
 ![Tripwire result for a "digital arrest" chat: score 99, highlighted flags, detected script at step 6 of 6 and the predicted next move](docs/screenshots/result.png)
 
@@ -103,74 +95,203 @@ flowchart LR
 |---|---|
 | ![Hindi electricity-disconnection scam flagged in dark theme](docs/screenshots/hindi_dark.png) | ![A genuine bank OTP message scored 2 out of 100 on a phone](docs/screenshots/mobile_legit.png) |
 
-![Evidence X-Ray waterfall chart and ledger](docs/screenshots/xray.png)
+## How it works
 
-## How to run locally
+```mermaid
+flowchart LR
+  A[Your text + context] --> B[Validate<br/>size, schema, NUL]
+  B --> C[Normalise<br/>NFKC, confusables, Devanagari digits]
+  C --> D[Guard<br/>flag + mask text aimed at the checker]
+  D --> E[Entities<br/>phones, UPI IDs, emails, amounts, apps]
+  E --> F[Signals<br/>36 signals, 10 tactics, EN/HI/MR/Hinglish]
+  E --> G[URLs<br/>19 static rules, 47 brands]
+  E --> H[Email headers<br/>From / Reply-To / auth]
+  F & G & H --> I[Counter-evidence]
+  I --> J[Context modifiers]
+  J --> K[Log-odds scoring<br/>ledger sums exactly]
+  K --> L[Playbook stage + forecast]
+  L --> M[Action plan, damage control,<br/>verifier, family alert]
+```
+
+**Decision logic: how the score is computed.**
+
+- Every signal, URL rule and email rule has a log-odds weight in `data/`. The ledger starts at the prior, -2.2, because most messages are not scams.
+- Within a tactic, each extra signal counts less (decay), and each tactic is capped. Repeating "urgent" ten times cannot inflate the score.
+- Counter-evidence and reassuring context subtract, up to a cap. When the message demands codes, money or remote access, that cap is 0. When the guard fires, counter-evidence is cancelled.
+- `score = sigmoid(logit)`, clamped to 1–99. It is never 0 or 100, because no check is certain. The bands are **Likely scam** (≥ 70), **Suspicious** (≥ 40), **No strong scam signs**, and **Not enough to judge** (very short text with no signals).
+- Uncertainty is *high* near a band edge, and *medium* when a single tactic carries the verdict.
+- These invariants are tested with Hypothesis:
+  - adding a scam signal never lowers the score
+  - injected instructions never lower it
+  - the ledger always sums to the logit
+  - the same input always gives the same output
+
+**Everything is data.** Signals, weights, brands, suffixes, URL rules, playbooks, plans, helplines, advice and every UI string live in `data/` and `i18n/`.
+
+- They are schema-validated and cross-referenced at start-up. The server refuses to start on a bad file.
+- Every pattern passes a ReDoS-safety check.
+- A test fails if a weight, brand, bait word, TLD or signal id appears in Python.
+
+![Evidence X-Ray: the waterfall chart of every ledger line and the matching text table](docs/screenshots/xray.png)
+
+More detail: [ARCHITECTURE.md](ARCHITECTURE.md) (modules and layers) and [docs/METHOD.md](docs/METHOD.md) (scoring method).
+
+## How Tripwire meets each evaluation factor
+
+| Factor | Evidence in the repo |
+|---|---|
+| **Code quality** | Layered `api → engine → data` ([ARCHITECTURE.md](ARCHITECTURE.md)). `mypy --strict` is clean on `app/`. ruff enforces pyflakes, bugbear, bandit, naming, docstrings, complexity ≤ 10 and formatting ([pyproject.toml](pyproject.toml)). Docstrings on every public function, JSDoc on the front end. No knowledge in code (`tests/test_no_hardcoding.py`). [Makefile](Makefile) targets. |
+| **Security** | Strict CSP and headers (`app/core/security.py`). Body cap, length limit and rate limit (`app/core/`). `textContent`-only DOM (`tests/test_web.py`). ReDoS checks and timing test (`tests/test_redos.py`). No network client in `app/`. `pip-audit` in CI. The [SECURITY.md](SECURITY.md) threat model maps each threat to a test. |
+| **Efficiency** | Regexes are compiled once at start-up, with one normalisation pass and an LRU result cache. gzip and long-cached, hash-versioned assets. No front-end framework (28 KB gzipped). Engine p95 is 29 ms for 2,000 characters (`scripts/bench.py`). |
+| **Testing** | 220 tests at 96.7% line+branch coverage (`pytest --cov`). Property tests (`tests/test_scoring.py`). API and error paths (`tests/test_api.py`, `tests/test_core.py`). Data and i18n checks. Playwright flows plus axe-core on every tab, both themes and all 3 languages (`tests/e2e/`). Held-out evaluation, re-checked by `tests/test_eval.py`. |
+| **Accessibility** | axe-core: 0 violations on 6 views × 2 themes × 3 languages (`tests/e2e/`). Tested: keyboard-only use, focus moved to the result, and reflow at 320 px and 200% zoom. Gauge and chart have text equivalents. Verdicts use icon + text, never colour alone. WCAG AA contrast is tested from the CSS tokens. |
+| **Problem alignment** | Phishing messages → signals and playbooks. Fraudulent websites → static URL analysis. Fake offers → reward, job and investment playbooks. Suspicious emails → header checks. Social engineering → chat playbook tracker and injection guard. Explain why → X-Ray, highlights, reasons. Safer decisions → action plan, damage control, verifier, family card. User context → context questions. |
+
+## Quick start
 
 You need Python 3.12 or newer. Render uses 3.13.
 
 ```bash
-python -m venv .venv
-. .venv/Scripts/activate          # Windows (Git Bash); on macOS/Linux use: . .venv/bin/activate
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
+git clone https://github.com/ShriyaP1966/tripwire-scam-shield && cd tripwire-scam-shield
+python -m venv .venv && . .venv/bin/activate      # Windows Git Bash: . .venv/Scripts/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload                      # open http://127.0.0.1:8000
 ```
 
-Open http://127.0.0.1:8000. The API is at `POST /api/analyze`:
+For development:
 
 ```bash
-curl -s http://127.0.0.1:8000/api/analyze -H "Content-Type: application/json" \
-  -d '{"text": "Your SBI KYC expires today. Update at http://sbi-kyc.xyz/u", "context": {"already": "clicked"}}'
+pip install -r requirements-dev.txt && python -m playwright install chromium
+make check        # ruff, mypy --strict, tests with coverage, i18n parity, pip-audit
+make preflight    # the release gate
 ```
 
-Other endpoints:
+The `Makefile` lists every task (`make run`, `make test`, `make bench`, `make eval` …). Without `make`, run the command shown under each target.
 
-- `/api/health`
-- `/api/meta`
-- `/api/playbooks`
-- `/api/plans`
-- `/api/resources`
-- `/api/examples`
-- `/api/i18n/{en|hi|mr}`
+All settings are optional and have safe defaults (see `.env.example`):
 
-Settings (all optional; see `.env.example`):
+| Variable | Default | Meaning |
+|---|---|---|
+| `TRIPWIRE_RATE_LIMIT_PER_MIN` | 30 | Analyses per minute per client |
+| `TRIPWIRE_MAX_INPUT_CHARS` | 8000 | Longest message accepted |
+| `TRIPWIRE_LOG_LEVEL` | INFO | Request-log verbosity (metadata only) |
+| `TRIPWIRE_ENV` | development | `production` hides the OpenAPI docs |
 
-| Variable | Default |
+## API reference
+
+`POST /api/analyze`:
+
+```bash
+curl -s https://tripwire-scam-shield.onrender.com/api/analyze -H "Content-Type: application/json" \
+  -d '{"text": "Your SBI KYC expires today. Update at http://sbi-kyc.xyz/u or your account will be blocked.",
+       "context": {"already": "clicked"}}'
+```
+
+**Request fields:**
+
+- `text`: required, 1–8,000 characters.
+- `kind`: `auto` (default), `sms`, `email`, `chat` or `url`.
+- `language`: `auto` (default), `en`, `hi` or `mr`.
+- `context`: optional answers for `persona`, `expecting`, `known_sender` and `already`.
+
+Response (real output, trimmed):
+
+```json
+{
+  "verdict": {
+    "band": "likely_scam", "label": "Likely scam", "score": 93, "logit": 2.636, "uncertainty": "low",
+    "reason": "Mainly because: Link sbi-kyc.xyz uses the name State Bank of India but is not State Bank of India's official site; and Threatens to block your account, card or SIM.",
+    "what_would_change": "Without this sign (…), the score would be 81/100."
+  },
+  "ledger": [
+    {"id": "prior", "label": "Starting point (most messages are not scams)", "value": -2.2},
+    {"id": "url:brand_mismatch", "label": "Link sbi-kyc.xyz uses the name State Bank of India but …", "value": 1.8},
+    {"id": "signal:thr.account_block", "label": "Threatens to block your account, card or SIM", "value": 1.2}
+  ],
+  "evidence": [{"start": 13, "end": 26, "kind": "signal", "label": "Sets a short deadline"}],
+  "url_findings": [{"host": "sbi-kyc.xyz", "findings": ["plain_http", "brand_mismatch", "keyword_domain", "risky_tld"]}],
+  "playbook": {"id": "kyc_expiry", "name": "KYC / PAN expiry", "current_stage": 3, "total_stages": 5, "confidence": 0.65},
+  "forecast": {"next_move": "The page will ask for your login, card number and then the OTP.",
+               "breaker_question": "I will update KYC at my branch. What is your employee ID and branch?"},
+  "damage_control": {"id": "clicked", "title": "You opened the link", "steps": ["…"]},
+  "advice": [{"id": "risky.no_act", "text": "Do not reply, call back, click, pay or share any code."}],
+  "data_version": "2026.12.06.3+…"
+}
+```
+
+The full response also has `tactics`, `entities` (masked), `email_findings`, `counter_evidence`, `guard`, `verifier`, `share_text`, `language`, `kind`, `context` and `engine_version`.
+
+**Errors** are JSON `{"error": {"code", "message"}}`. They never include your input:
+
+- `413`: input too long
+- `422`: invalid field
+- `429`: rate limited, with `Retry-After`
+- `404` / `405`: unknown path or method
+
+**Other endpoints:**
+
+| Endpoint | Returns |
 |---|---|
-| `TRIPWIRE_RATE_LIMIT_PER_MIN` | 30 |
-| `TRIPWIRE_MAX_INPUT_CHARS` | 8000 |
-| `TRIPWIRE_LOG_LEVEL` | (none) |
-| `TRIPWIRE_ENV` | (none) |
+| `GET /api/health` | Liveness and versions |
+| `GET /api/meta` | Context options, data version, coverage counts, resource dates, published evaluation |
+| `GET /api/playbooks`, `GET /api/playbooks/{id}` | The scam scripts, their stages and breaker questions (`?lang=hi`) |
+| `GET /api/plans` | Damage-control plans |
+| `GET /api/resources` | Verified helplines and portals, with `last_verified` dates |
+| `GET /api/examples` | Labelled synthetic examples |
+| `GET /api/i18n/{en\|hi\|mr}` | UI strings |
+| `GET /manifest.webmanifest`, `POST /share` | PWA manifest and the Android share-target fallback |
 
-## Tests and results
+## Project structure
 
-```bash
-pytest                          # 186 tests (browser tests skip locally if no browser; CI requires them)
-python scripts/bench.py         # p50/p95/p99 latency, 2,000-character input
-python scripts/eval.py          # precision, recall, false alarms, latency
-python scripts/check_i18n.py    # every language has every key and the same placeholders
-python scripts/preflight.py     # repo hygiene and author checks, ruff, tests
+```text
+app/
+  api/         routes: analyze, health, meta, library (playbooks, plans, resources, examples), web (SPA, manifest, share)
+  core/        settings, security headers, body limit, rate limit, structured errors, metadata-only logging
+  engine/      analyzer (pipeline), normalise, guard, entities, signals, urls, email_headers, counter,
+               scoring, advice (playbooks, forecast, plans, verifier), knowledge + extras (load and validate data)
+  schemas.py   request and response models
+data/          all knowledge (see below), validated at start-up
+i18n/          en.json, hi.json, mr.json: every UI and explanation string
+web/           index.html, css/, js/ (ES modules, no build), sw.js, assets/
+tests/         unit, property, API, data, i18n, ReDoS, PWA, no-hardcoding; e2e/ for Playwright + axe
+scripts/       eval.py, bench.py, check_i18n.py, preflight.py
+docs/          METHOD.md, demo.webp, screenshots/
 ```
 
-**What the tests cover:**
+**Data files:**
 
-- **Unit tests** for each engine module.
-- **Hypothesis property tests.** Adding a scam signal never lowers the score. Ledger lines always sum to the logit. Injected instructions never lower the score.
-- **API tests:** limits, errors that never echo input, and security headers.
-- **Data-schema and cross-reference validation.**
-- **ReDoS timing tests** on adversarial input.
-- **i18n checks:** parity and placeholder checks.
-- **Front-end static checks:** no inline script or style, no `innerHTML`, every UI key exists, and WCAG AA colour contrast in both themes.
-- **Reproducible evaluation:** a test re-runs the evaluation and fails if the published numbers below differ from a fresh run.
-- **Browser tests** (Playwright, real Chromium):
-  - the check flow
-  - language switching
-  - the damage-control checklist
-  - keyboard-only use
-  - the Practice quiz end to end
-  - Android share through the service worker
-- **axe-core accessibility scans:** every view in light and dark theme, with zero violations allowed.
-- **CI:** [GitHub Actions](.github/workflows/ci.yml) runs ruff, the full suite with browser tests required, preflight and the benchmark on every push.
+| File | Holds |
+|---|---|
+| `data/signals/*.json` | 36 signals in 10 tactic files (urgency, threat, authority, credential, payment, reward, secrecy, remote access, contact, pretext). Each has a weight and patterns for EN, HI, MR and Hinglish |
+| `data/scoring.json` | Prior, bands, caps, borderline margin, score floor and ceiling |
+| `data/url_rules.json`, `tlds.json`, `shorteners.json`, `public_suffixes.json`, `confusables.json` | Static URL analysis |
+| `data/brands.json` | 47 brands with aliases and official domains (banks, government, couriers, wallets, e-commerce) |
+| `data/email_rules.json` | Email-header rule weights |
+| `data/counter.json` | Counter-evidence rules |
+| `data/context.json` | Context questions, allowed answers and score modifiers |
+| `data/playbooks/*.json` | 11 scam scripts: stages, next demands, breaker questions, verifier questions, red flags |
+| `data/plans/*.json` | 6 golden-hour damage-control plans |
+| `data/advice.json` | Context-aware advice rules and playbook-confidence settings |
+| `data/resources.json` | Helplines and portals, with source URL and `last_verified` date |
+| `data/guard.json`, `negations.json`, `entities.json`, `languages.json` | Injection guard, negation handling, entity patterns, language detection |
+| `data/examples/examples.json` | Labelled synthetic examples for the UI and Practice tab |
+| `data/evaluation.json` | Published evaluation numbers, regenerated by `scripts/eval.py` and checked by a test |
+
+## Results
+
+**Tests:**
+
+- **220 tests**, all passing, at **96.7% line and branch coverage** of `app/`. Coverage below 90% fails CI.
+- CI runs ruff, mypy, pip-audit, the full suite with real Chromium (browser tests required), preflight and the benchmark on every push.
+
+| Suite | What it covers |
+|---|---|
+| Unit and property tests | Every engine module. Hypothesis checks monotonicity, exact ledger sums, injection never lowering the score, and determinism |
+| API | Every endpoint, plus 404, 405, 413, 422, 429 and 500 paths. Errors never echo input |
+| Data and i18n | Schema and cross-reference validation, parity of 350+ keys across 3 languages, placeholder checks |
+| Security | ReDoS timing, banned DOM sinks, CSP, no network imports, no knowledge in code |
+| Browser (Playwright) | Check flow, language switch, damage-control checklist, keyboard-only use, Practice quiz, Android share via the service worker, reflow at 320 px and 200% zoom |
+| Accessibility (axe-core) | 6 views × light/dark × English, Hindi and Marathi: zero violations allowed |
 
 ### Evaluation: honest numbers
 
@@ -221,6 +342,27 @@ A message counts as **flagged** when it lands in Suspicious or Likely scam. `pyt
 | "तुमचा मोबाईल नंबर दोन तासांत बंद होईल… 9 दाबा" (MR) | 27 | The number is written as a word ("दोन तासांत") and "press 9" is not a Marathi pattern |
 | "घरबसल्या दररोज 2000 रुपये कमवा… टेलिग्राम ग्रुपमध्ये सामील व्हा" (MR) | 10 | Inflected Marathi forms ("ग्रुपमध्ये", "दररोज") are not covered |
 
+## Security and privacy
+
+- **Nothing is kept.** Messages are analysed in memory and never written to disk or logs. Logs hold a request id, method, path, status, timing and verdict band.
+- **Links are never fetched.** They are analysed by their spelling. Results mask phone numbers, UPI IDs and emails.
+- **Hardened web layer.** Strict CSP (`default-src 'self'`, no inline script or style), HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, COOP and CORP. No CORS.
+- **Hardened input handling.** The front end builds the DOM with `textContent` only. Request bodies are capped before parsing, schemas are strict, and there is a per-client rate limit.
+- **User text is data, never instructions.** The guard flags, masks and scores attempts to steer the checker.
+- **No accounts, cookies, analytics or third-party scripts, and no API keys.** Dependencies are pinned and audited with `pip-audit`.
+
+Threat model and reporting: [SECURITY.md](SECURITY.md).
+
+## Accessibility
+
+- **Structure:** skip link, landmarks, labelled controls and visible focus rings. Focus moves to the result heading after each analysis, and to each new view's heading.
+- **Screen readers:** live regions announce results. The gauge has a spoken label. The X-Ray chart has a full table equivalent. Flags are focusable, with explanations.
+- **Colour and contrast:** verdicts use an icon and a text label, never colour alone. WCAG AA contrast is tested from the CSS tokens in both themes.
+- **Motion, size and touch:** respects `prefers-reduced-motion`, has 44 px touch targets, and reflows at 320 px width and 200% zoom with no horizontal scroll.
+- **Language:** the page `lang` changes with the language, so Hindi and Marathi get the right screen-reader voices.
+
+## Performance
+
 **Speed** (`python scripts/bench.py --runs 500`, 2,000-character inputs, laptop, Windows, Python 3.14):
 
 | Layer | p50 | p95 | p99 |
@@ -228,59 +370,22 @@ A message counts as **flagged** when it lands in Suspicious or Likely scam. `pyt
 | Engine (`analyzer._analyse`) | 20.2 ms | **28.9 ms** | 30.7 ms |
 | Full API (`POST /api/analyze`, in-process) | 34.3 ms | **47.1 ms** | 54.2 ms |
 
-Inputs rotate between an English SMS scam, a Hindi scam, a multi-turn chat with links and a genuine bank alert, each made unique so the result cache never helps. The target was p95 under 100 ms. Network time is not included, and on the free Render plan the first request after idle also includes a cold start.
+The inputs rotate between an English SMS scam, a Hindi scam, a multi-turn chat with links and a genuine bank alert. Each input is unique, so the cache never helps. The target was p95 under 100 ms. Network time is not included.
 
-## Security, privacy and accessibility choices
+**How it stays fast:**
 
-**Privacy:**
-
-- Messages are analysed in memory and never written to disk or logs.
-- Logs hold only a request id, the method, the path, the status, the timing and the verdict band.
-- Errors never echo input.
-- Links are analysed by their spelling alone and never fetched.
-- Results mask phone numbers, UPI IDs and emails.
-- The site uses no accounts, cookies, analytics or third-party scripts. Theme and language preferences stay in `localStorage`.
-- The service worker caches only versioned static files (`/css/`, `/js/` and `/assets/` with a `?v=` hash). It never caches API responses, the page itself, or anything typed or shared.
-
-**Untrusted input:**
-
-- User text is treated as data, never instructions.
-- The guard flags and masks text aimed at the checker. That text counts as a scam sign and cancels any genuine-looking counter-evidence.
-- Input is length-checked before parsing, request bodies are capped, NUL characters are rejected, and context fields are strict enums.
-
-**Web hardening:**
-
-- Content-Security-Policy `default-src 'self'` with no `unsafe-inline` or `unsafe-eval`.
-- HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, a restrictive `Permissions-Policy`, COOP and CORP.
-- No CORS.
-- The front end builds the DOM with `textContent` only.
-- Per-client token-bucket rate limit, with `429` and `Retry-After`.
-
-**ReDoS:**
-
-- Every data pattern is checked at startup: no unbounded `*`, bounded repeats ≤ 64 and no quantified groups.
-- A timing test runs adversarial input.
-
-**Accessibility:**
-
-- Skip link, landmarks and visible focus.
-- 44 px touch targets.
-- Live regions for results.
-- The chart has a full text-table equivalent, and flags are focusable with explanations.
-- Respects `prefers-reduced-motion`.
-- Colour contrast is tested at WCAG AA in light and dark themes.
-- axe-core scans every view in both themes in CI. Keyboard-only use is tested in a real browser.
-- Hindi and Marathi set the page `lang` attribute for correct screen-reader voices.
-
-[SECURITY.md](SECURITY.md) explains how to report issues.
+- **Engine:** every pattern is compiled once at start-up, the text is normalised in one pass, and repeat checks hit an in-memory LRU cache of 256 results.
+- **Front end:** 86 KB of HTML, CSS and JS (28 KB gzipped), with no framework and no build step. Assets carry content-hash URLs and are cached for a year. Tabs render only when opened.
+- **Server:** gzip on responses. A cold start (Python imports plus loading and validating all data) takes about 1.4 s on a laptop. On Render's free plan, the first request after idle also includes the instance waking up.
 
 ## Assumptions and limitations
 
 - **Synthetic data.** Weights were tuned by hand on synthetic examples, not on real complaint data. The evaluation set is small, so treat the numbers as a sanity check, not a benchmark.
-- **Rules miss things.** Novel or cleverly worded scams can score low. A low score means "no strong scam signs found", never "safe".
-- **No sender verification.** Tripwire can't see who really sent a message, check SPF or DKIM, look up a phone number or listen to calls. Email-header checks only cover headers you paste.
-- **Not legal or banking advice.** For decisions, use your bank's official app or helpline and the official portals below.
-- **Static URL checks only.** A brand-new phishing domain with no lookalike, keyword or risky TLD features can pass.
+- **Rules miss things.** About a third of unseen scams with new storylines score low (see the fresh held-out results above). A low score means "no strong scam signs found", never "safe".
+- **No sender verification.** Tripwire can't see who really sent a message, look up a phone number or listen to calls. Email checks only cover headers you paste.
+- **Static URL checks only.** A brand-new phishing domain with no lookalike, keyword or risky-TLD features can pass.
+- **Not legal or banking advice.** For decisions, use your bank's official app or helpline and the official portals below. Helplines were verified on the date stated below.
+- **Single instance.** Rate limiting and the result cache are in-memory, which suits one Render instance. Several instances would need a shared store.
 
 ## Data sources
 
@@ -297,10 +402,30 @@ Helplines and portals are in `data/resources.json`, each with its source URL and
 
 Brand domains in `data/brands.json` are the public official domains of each brand. Scam patterns are written from publicly described fraud types (I4C, RBI and DoT advisories). No real victim messages were used.
 
+## Roadmap
+
+- Widen Marathi coverage (inflected forms, numbers written as words), which is the weakest language in the held-out set.
+- Add the new storylines found in the held-out misses: "gift parcel" romance, per-task Telegram jobs, "unusual login" alerts.
+- Add an optional on-device statistical model as one extra, explained ledger line. The rule engine stays the primary path.
+- Collect consented, anonymised misses to grow the corpus beyond synthetic data.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: knowledge goes in `data/`, every string goes in all three languages, `make check` must pass, and evaluation stays honest.
+
+## Security policy
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md). Please don't include real victims' messages.
+
 ## Built with AI coding assistants
 
 This project was built in one day with the help of an AI coding assistant, used for scaffolding, data drafting, tests and review. Every design decision, data file and number in this README was checked by running the code. Commits are authored by the project owner.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE) © 2026 Shriya Patil.
+
+## Acknowledgements
+
+- Indian Cyber Crime Coordination Centre (I4C), the Department of Telecommunications (Sanchar Saathi, Chakshu) and the Reserve Bank of India, whose public advisories describe the scam types modelled here.
+- FastAPI, pydantic, uvicorn, Hypothesis, Playwright and axe-core.

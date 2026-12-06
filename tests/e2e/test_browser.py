@@ -267,8 +267,11 @@ def test_axe_finds_no_violations(page: Page, theme: str):
     assert not failures, "\n".join(failures)
 
 
+@pytest.mark.parametrize("theme", ["light", "dark"])
 @pytest.mark.parametrize("lang", ["hi", "mr"])
-def test_axe_finds_no_violations_in_hindi_and_marathi(page: Page, lang: str):
+def test_axe_finds_no_violations_in_hindi_and_marathi(page: Page, lang: str, theme: str):
+    if page.evaluate("document.documentElement.dataset.theme") != theme:
+        page.click("#theme-btn")
     page.select_option("#lang-select", lang)
     expect(page.locator("html")).to_have_attribute("lang", lang)
     analyse(page, SCAM)

@@ -56,6 +56,23 @@ def has_commits() -> bool:
     )
 
 
+def check_readme_badges(pytest_output: str) -> None:
+    """The README's test-count and coverage badges must match this run, so they can never drift."""
+    passed = re.search(r"(\d+) passed", pytest_output)
+    skipped = re.search(r"(\d+) skipped", pytest_output)
+    cov = re.search(r"Total coverage: (\d+\.\d+)%", pytest_output)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if skipped:
+        print("  [WARN] some tests were skipped; README badge counts not compared (install a browser)")
+        return
+    if passed:
+        n = passed.group(1)
+        check(f"README test count matches ({n})", f"tests-{n}%20passing" in readme and f"{n} tests" in readme)
+    if cov:
+        pct = f"{float(cov.group(1)):.1f}"
+        check(f"README coverage matches ({pct}%)", f"coverage-{pct}%25" in readme and f"{pct}%" in readme)
+
+
 def main() -> int:
     """Run every check and return the exit code."""
     print("Tripwire preflight")
@@ -112,10 +129,17 @@ def main() -> int:
     mypy = subprocess.run([sys.executable, "-m", "mypy"], cwd=ROOT, capture_output=True, text=True)
     check("mypy --strict clean on app/", mypy.returncode == 0, mypy.stdout.strip()[-800:])
 
-    tests = subprocess.run([sys.executable, "-m", "pytest"], cwd=ROOT, capture_output=True, text=True)
-    summary = tests.stdout.strip().splitlines()[-1] if tests.stdout.strip() else tests.stderr.strip()[-400:]
+    tests = subprocess.run(
+        [sys.executable, "-m", "pytest", "--cov", "--cov-report=term"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    out = tests.stdout.strip()
+    summary = out.splitlines()[-1] if out else tests.stderr.strip()[-400:]
     check("tests pass", tests.returncode == 0, summary)
     print(f"         pytest: {summary}")
+    check_readme_badges(out)
 
     if failures:
         print(f"\nPREFLIGHT FAILED ({len(failures)}): {', '.join(failures)}")
