@@ -7,7 +7,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app import ENGINE_VERSION
-from app.api import analyze, health, meta
+from app.api import analyze, health, library, meta
 from app.core import errors
 from app.core.bodylimit import BodyLimitMiddleware
 from app.core.config import get_settings
@@ -35,6 +35,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(meta.router)
     app.include_router(analyze.router)
+    app.include_router(library.router)
     app.mount("/", StaticFiles(directory=settings.web_dir, html=True), name="web")
     return app
 
