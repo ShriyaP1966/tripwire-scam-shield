@@ -32,13 +32,13 @@ function shield(ctx, x, y, size) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(k, k);
-  ctx.fillStyle = "#3a5577";
+  ctx.fillStyle = "#5a5a55";
   ctx.fill(new Path2D("M32 5 10 13v16c0 14.5 9.4 24.3 22 28.5C44.6 53.3 54 43.5 54 29V13L32 5Z"));
-  ctx.strokeStyle = "#e2ae55";
+  ctx.strokeStyle = "#c5e86c";
   ctx.lineWidth = 3;
   ctx.lineCap = "round";
   ctx.stroke(new Path2D("M4 33h56"));
-  ctx.fillStyle = "#e2ae55";
+  ctx.fillStyle = "#c5e86c";
   ctx.beginPath();
   ctx.arc(32, 33, 6, 0, Math.PI * 2);
   ctx.fill();
@@ -53,9 +53,9 @@ export async function buildFamilyCard(result, message) {
   const font = getComputedStyle(document.body).fontFamily;
   const pad = 80;
 
-  ctx.fillStyle = "#181d26";
+  ctx.fillStyle = "#1a1a19";
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "#e2ae55";
+  ctx.fillStyle = "#c5e86c";
   ctx.fillRect(0, 0, W, 18);
   shield(ctx, pad, 70, 120);
   ctx.fillStyle = "#ffffff";
@@ -63,20 +63,20 @@ export async function buildFamilyCard(result, message) {
   ctx.fillText(t("ui.fam.card_title"), pad + 150, 150);
 
   const pb = result.playbook;
-  ctx.fillStyle = "#e2ae55";
+  ctx.fillStyle = "#c5e86c";
   ctx.font = `700 54px ${font}`;
   let y = drawLines(ctx, wrap(ctx, pb ? pb.name : result.verdict.label, W - pad * 2), pad, 300, 68, 3) + 20;
 
-  ctx.fillStyle = "#e5e8ee";
+  ctx.fillStyle = "#ebebe7";
   ctx.font = `400 40px ${font}`;
   const flags = pb ? pb.red_flags : [result.verdict.reason];
   for (const f of flags.slice(0, 3)) y = drawLines(ctx, wrap(ctx, `• ${f}`, W - pad * 2), pad, y + 20, 54, 3);
 
   if (message) {
     y += 40;
-    ctx.fillStyle = "#232a36";
+    ctx.fillStyle = "#262624";
     ctx.fillRect(pad - 20, y - 10, W - pad * 2 + 40, 260);
-    ctx.fillStyle = "#a7afbc";
+    ctx.fillStyle = "#adada6";
     ctx.font = `italic 400 34px ${font}`;
     drawLines(ctx, wrap(ctx, `“${message.slice(0, 260)}”`, W - pad * 2), pad, y + 44, 46, 5);
     y += 270;
@@ -86,12 +86,12 @@ export async function buildFamilyCard(result, message) {
   ctx.font = `700 42px ${font}`;
   y = Math.max(y + 40, H - 380);
   drawLines(ctx, wrap(ctx, t("ui.fam.card_rule"), W - pad * 2), pad, y, 56, 3);
-  ctx.fillStyle = "#e2ae55";
+  ctx.fillStyle = "#c5e86c";
   ctx.fillRect(pad, H - 200, W - pad * 2, 110);
-  ctx.fillStyle = "#181d26";
+  ctx.fillStyle = "#1a1a19";
   ctx.font = `700 44px ${font}`;
   ctx.fillText(t("ui.fam.card_help"), pad + 30, H - 130);
-  ctx.fillStyle = "#a7afbc";
+  ctx.fillStyle = "#adada6";
   ctx.font = `400 28px ${font}`;
   ctx.fillText(t("ui.fam.card_footer"), pad, H - 40);
 
