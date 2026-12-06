@@ -297,15 +297,16 @@ docs/          METHOD.md, demo.webp, screenshots/
 
 The corpus is `tests/fixtures/corpus.jsonl`:
 
-- 180 labelled messages, all **synthetic**, with fictitious numbers and links.
+- 210 labelled messages, all **synthetic**, with fictitious numbers and links.
 - Languages: English, Hindi, Marathi, Hinglish and multi-turn chats.
 - Includes tricky genuine messages: bank OTPs, debit alerts, EMI reminders, planned power cuts and "don't tell Mom about the party".
 
-It has three splits:
+It has four splits:
 
 | Split | What it is |
 |---|---|
-| **Fresh held-out (30)** | Written in one go before the second tuning round. Its contents were never used to choose patterns or weights. **This is the headline number.** |
+| **Held-out 3 (30, 16 in Marathi)** | Written and measured on 6 December 2026 **before** the Marathi/Hinglish signal round, and never used for tuning. Includes tricky genuine Marathi messages (bank alerts, OTPs, a bill, a school fee, a job interview). **This is the headline number.** |
+| Held-out 2 (30) | Written before the second tuning round. Blind until the Marathi round, when its six published misses were used to add patterns, so it is **no longer blind** either. |
 | First held-out (30) | Written before the first evaluation run. Its three misses were later published and studied, so it is **no longer blind**, and its score now overstates real performance. |
 | Tuning (120) | Its mistakes guided every pattern fix. Expect near-perfect scores here. |
 
@@ -313,25 +314,37 @@ A message counts as **flagged** when it lands in Suspicious or Likely scam. `pyt
 
 | Split | n | Precision | Recall | False-alarm rate |
 |---|---|---|---|---|
-| **Fresh held-out** | 30 (18 scam, 12 genuine) | **100%** | **66.7%** | **0%** |
+| **Held-out 3 (blind)** | 30 (16 scam, 14 genuine) | **92.9%** | **81.3%** | **7.1%** |
+| Held-out 2 (no longer blind) | 30 (18 scam, 12 genuine) | 100% | 83.3% | 0% |
 | First held-out (no longer blind) | 30 (18 scam, 12 genuine) | 100% | 100% | 0% |
 | Tuning | 120 (75 scam, 45 genuine) | 100% | 100% | 0% |
 
 **How the numbers moved:**
 
-| Round | First held-out recall | Fresh held-out recall |
-|---|---|---|
-| Before any tuning | 83.3% | not yet written |
-| After round 1 (tuning-set fixes) | 83.3% | 61.1% (baseline, measured before round 2) |
-| After round 2 (the three published miss families, plus word-order variants) | 100% (contaminated) | **66.7%** |
+| Round | First held-out recall | Held-out 2 recall | Held-out 3 (recall / false alarms) |
+|---|---|---|---|
+| Before any tuning | 83.3% | not yet written | not yet written |
+| After round 1 (tuning-set fixes) | 83.3% | 61.1% (baseline, measured before round 2) | not yet written |
+| After round 2 (the three published miss families, plus word-order variants) | 100% (contaminated) | 66.7% | **81.3% / 7.1%** (baseline, measured before round 3) |
+| After round 3 (Marathi/Hindi patterns from the held-out 2 misses only) | 100% | 83.3% (contaminated) | **81.3% / 7.1%** (no change) |
 
 **What the numbers say:**
 
-- No genuine message has been flagged in any split. Tripwire stays quiet on real bank, OTP and delivery messages.
-- It misses about a third of unseen scams that use new storylines. Fixing the published failures generalised only a little (+5.6 points on the fresh set). That is the honest limit of a rule engine.
-- Fresh held-out recall by language: English 72.7% (n=11 scams), Hindi 66.7% (n=3), Hinglish 100% (n=2), Marathi 0% (n=2). The samples are tiny, but **Marathi coverage is clearly the weakest**.
+- **Round 3 did not improve the blind set.** The new Marathi and Hindi patterns fixed earlier misses but generalised to none of the held-out 3 messages. Results are published anyway.
+- Held-out 3 has the **first false alarm** in any split: a genuine Marathi job-interview invitation ("अभिनंदन! मुलाखतीसाठी तुमची निवड झाली आहे…") scored 48, Suspicious.
+- Held-out 3 by language: Marathi recall 77.8% (n=9 scams), false alarms 14.3% (n=7 genuine); Hindi 100% (n=2); Hinglish 100% (n=3); English 50% (n=2). The samples are tiny.
+- On held-out 2, it still misses about a sixth of scams, mostly new storylines. That is the honest limit of a rule engine.
 
-**The six fresh held-out scams it misses.** They are reported here and not patched:
+**Held-out 3 mistakes** (not patched, so the set stays blind):
+
+| Message | Label | Score | Gap |
+|---|---|---|---|
+| "मी तुमच्या मुलाच्या शाळेतून बोलतोय, त्याला अपघात झाला आहे… ₹20,000 या UPI वर पाठवा" (MR) | scam | 18 | Emergency-relative story in Marathi; no Marathi "send money" pattern |
+| "तुमचे केवायसी अपूर्ण आहे. AnyDesk ॲप इंस्टॉल करा आणि… कोड सांगा" (MR) | scam | 31 | Remote-access app plus KYC, but not enough weight together |
+| "Work from home part-time job. Earn 5000/day by rating hotels… deposit 1000 to activate your tasks" (EN) | scam | 20 | "5000/day" without a currency word, and "deposit to activate" are not covered |
+| "अभिनंदन! मुलाखतीसाठी तुमची निवड झाली आहे… कोणतेही शुल्क आकारले जात नाही" (MR) | genuine | 48 | False alarm: "congratulations" plus job wording; the "no fee is charged" negation is not recognised in Marathi |
+
+**The six held-out 2 scams missed before round 3.** Round 3 fixed three of them (Hindi "temporarily closed" and PAN, Marathi "press 9", English per-task pay); the UN gift parcel, the Facebook "unusual login" and the Marathi work-from-home message (now 35) are still missed:
 
 | Missed scam | Score | Gap |
 |---|---|---|
@@ -381,7 +394,7 @@ The inputs rotate between an English SMS scam, a Hindi scam, a multi-turn chat w
 ## Assumptions and limitations
 
 - **Synthetic data.** Weights were tuned by hand on synthetic examples, not on real complaint data. The evaluation set is small, so treat the numbers as a sanity check, not a benchmark.
-- **Rules miss things.** About a third of unseen scams with new storylines score low (see the fresh held-out results above). A low score means "no strong scam signs found", never "safe".
+- **Rules miss things.** About a fifth of unseen scams score low (see the held-out 3 results above), and one genuine Marathi message was flagged. A low score means "no strong scam signs found", never "safe".
 - **No sender verification.** Tripwire can't see who really sent a message, look up a phone number or listen to calls. Email checks only cover headers you paste.
 - **Static URL checks only.** A brand-new phishing domain with no lookalike, keyword or risky-TLD features can pass.
 - **Not legal or banking advice.** For decisions, use your bank's official app or helpline and the official portals below. Helplines were verified on the date stated below.

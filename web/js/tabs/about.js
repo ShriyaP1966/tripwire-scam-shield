@@ -36,7 +36,11 @@ export async function renderAbout(metaEl, evalEl) {
     }
     const pct = (v) => `${(v * 100).toFixed(1)}%`;
     evalEl.append(
-      h("p", { class: "muted" }, t("ui.about.eval_lede", { n: ev.heldout2.n, date: ev.generated })),
+      h(
+        "p",
+        { class: "muted" },
+        t("ui.about.eval_lede", { n: (ev.heldout3 || ev.heldout2).n, date: ev.generated }),
+      ),
       h(
         "div",
         { class: "table-wrap" },
@@ -59,7 +63,7 @@ export async function renderAbout(metaEl, evalEl) {
           h(
             "tbody",
             {},
-            ["heldout2", "heldout", "tuning"]
+            ["heldout3", "heldout2", "heldout", "tuning"]
               .filter((k) => ev[k])
               .map((k) =>
                 h(

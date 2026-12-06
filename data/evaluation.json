@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-06",
   "engine_version": "0.1.0",
-  "data_version": "2026.12.06.3+20070b4002",
+  "data_version": "2026.12.06.3+bf27477dad",
   "flagged_bands": [
     "suspicious",
     "likely_scam"
@@ -20,9 +20,9 @@
     "scams": 18,
     "legit": 12,
     "precision": 1.0,
-    "recall": 0.6667,
+    "recall": 0.8333,
     "false_alarm_rate": 0.0,
-    "accuracy": 0.8
+    "accuracy": 0.9
   },
   "heldout": {
     "n": 30,
@@ -86,18 +86,18 @@
       "scams": 11,
       "legit": 8,
       "precision": 1.0,
-      "recall": 0.7273,
+      "recall": 0.8182,
       "false_alarm_rate": 0.0,
-      "accuracy": 0.8421
+      "accuracy": 0.8947
     },
     "hi": {
       "n": 5,
       "scams": 3,
       "legit": 2,
       "precision": 1.0,
-      "recall": 0.6667,
+      "recall": 1.0,
       "false_alarm_rate": 0.0,
-      "accuracy": 0.8
+      "accuracy": 1.0
     },
     "hinglish": {
       "n": 3,
@@ -112,13 +112,13 @@
       "n": 3,
       "scams": 2,
       "legit": 1,
-      "precision": null,
-      "recall": 0.0,
+      "precision": 1.0,
+      "recall": 0.5,
       "false_alarm_rate": 0.0,
-      "accuracy": 0.3333
+      "accuracy": 0.6667
     }
   },
-  "p95_ms": 31.34,
-  "p50_ms": 20.68,
+  "p95_ms": 38.23,
+  "p50_ms": 24.66,
   "perf_chars": 2000
 }

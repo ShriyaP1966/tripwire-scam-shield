@@ -114,7 +114,9 @@
           "(?:earn|income\\s+of|salary\\s+of)\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}\\s?(?:per|a|/)\\s?(?:day|daily)",
           "prepaid\\s+tasks?",
           "(?:unlock|higher|extra)\\s+commission",
-          "earn\\s+[\\d,]{3,7}\\s+(?:daily|per\\s+day|a\\s+day)"
+          "earn\\s+[\\d,]{3,7}\\s+(?:daily|per\\s+day|a\\s+day)",
+          "earn\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}\\s?(?:per|a|/)\\s?task",
+          "rating\\s+(?:restaurants|hotels|products|apps)\\s+on\\s+google"
         ],
         "hi": [
           "घर\\s+बैठे\\s+(?:कमाएं|कमाई)",
@@ -124,7 +126,10 @@
         ],
         "mr": [
           "घरबसल्या\\s+(?:कमवा|कमाई)",
-          "पार्ट\\s+टाइम\\s+(?:जॉब|नोकरी)"
+          "पार्ट\\s+टाइम\\s+(?:जॉब|नोकरी)",
+          "घरबसल्या[^.\n।]{0,30}(?:कमवा|कमाई|कमवू)",
+          "दररोज\\s+(?:₹\\s?)?[\\d,]{1,7}\\s?(?:रुपये\\s+)?कमवा",
+          "व्हिडि?ओ\\s+(?:लाइक|लाईक)"
         ],
         "hinglish": [
           "ghar\\s+baithe\\s+(?:kamaye|kamao|kamai)",

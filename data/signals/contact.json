@@ -38,7 +38,8 @@
           "(?:whatsapp|telegram|message|contact|call)\\s+(?:me|us)\\s+(?:on|at|via)",
           "(?:join|add)\\s+(?:our\\s+|the\\s+|this\\s+)?(?:telegram|whatsapp)\\s+(?:group|channel)",
           "call\\s+(?:this|the\\s+below|our|the\\s+given)\\s+(?:number|helpline)\\s+(?:immediately|now|urgently)",
-          "(?:telegram|whatsapp)\\s+(?:group|channel)\\s+link"
+          "(?:telegram|whatsapp)\\s+(?:group|channel)\\s+link",
+          "contact\\s+(?:our\\s+)?(?:hr|team|agent|manager)\\s+on\\s+(?:telegram|whatsapp)"
         ],
         "hi": [
           "व्हाट्सएप\\s+(?:करें|पर\\s+संपर्क)",
