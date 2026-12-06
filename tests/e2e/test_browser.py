@@ -75,6 +75,8 @@ def browser():
             except Exception as exc:  # noqa: BLE001 - any launch failure means "try the next browser"
                 last = exc
         else:
+            if os.environ.get("REQUIRE_BROWSER"):
+                pytest.fail(f"REQUIRE_BROWSER is set but no browser could be launched: {last}")
             pytest.skip(f"no browser available for Playwright: {last}")
         yield b
         b.close()

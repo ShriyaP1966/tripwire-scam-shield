@@ -1,5 +1,7 @@
 # Tripwire
 
+[![CI](https://github.com/ShriyaP1966/tripwire-scam-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/ShriyaP1966/tripwire-scam-shield/actions/workflows/ci.yml)
+
 **Catch the scam before its next move.** Tripwire is an explainable scam shield. Paste a suspicious SMS,
 email, WhatsApp chat or link and it shows:
 

@@ -11,6 +11,7 @@ Fails (exit 1) if any of these is true:
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -90,10 +91,14 @@ def main() -> int:
         check("no attribution lines in commit messages", not hits, "; ".join(hits[:5]))
     else:
         print("  [INFO] no commits yet, history checks skipped")
-    name = git("config", "user.name", check=False).strip()
-    email = git("config", "user.email", check=False).strip()
-    configured = f"{name} <{email}>"
-    check("git identity configured as owner", configured == EXPECTED_AUTHOR, configured)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # CI runners make no commits and have no user config; the history checks above still apply.
+        print("  [INFO] CI run: local git identity check skipped")
+    else:
+        name = git("config", "user.name", check=False).strip()
+        email = git("config", "user.email", check=False).strip()
+        configured = f"{name} <{email}>"
+        check("git identity configured as owner", configured == EXPECTED_AUTHOR, configured)
 
     ruff = subprocess.run(
         [sys.executable, "-m", "ruff", "check", "."], cwd=ROOT, capture_output=True, text=True
