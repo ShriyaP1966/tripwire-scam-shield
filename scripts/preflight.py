@@ -1,0 +1,116 @@
+"""Release gate. Run before every push: python scripts/preflight.py
+
+Fails (exit 1) if any of these is true:
+  * tracked files exceed the size budget
+  * more than one branch exists (locally or on origin)
+  * a secret, .env, database, node_modules, virtualenv or build folder is tracked
+  * a commit is authored by anyone other than the project owner
+  * a commit message carries co-author or tool attribution lines
+  * ruff or the test suite fails
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAX_TRACKED_BYTES = 8 * 1024 * 1024
+EXPECTED_AUTHOR = "ShriyaP1966 <shriyapatil1966@gmail.com>"
+ALLOWED_REFS = {"refs/heads/main", "refs/remotes/origin/main", "refs/remotes/origin/HEAD"}
+FORBIDDEN_PATH = re.compile(
+    r"(^|/)(\.env(\.(?!example$)[^/]*)?|node_modules|\.venv|venv|dist|build|__pycache__)(/|$)"
+    r"|\.(db|sqlite3?|pem|key|p12|pkl|joblib)$",
+    re.IGNORECASE,
+)
+FORBIDDEN_MESSAGE = re.compile(r"co-authored|claude|generated with", re.IGNORECASE)
+
+failures: list[str] = []
+
+
+def git(*args: str, check: bool = True) -> str:
+    result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    if check and result.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} failed: {result.stderr.strip()}")
+    return result.stdout
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    print(f"  [{'PASS' if ok else 'FAIL'}] {name}{(': ' + detail) if detail and not ok else ''}")
+    if not ok:
+        failures.append(name)
+
+
+def has_commits() -> bool:
+    return (
+        subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, capture_output=True, timeout=30
+        ).returncode
+        == 0
+    )
+
+
+def main() -> int:
+    print("Tripwire preflight")
+
+    tracked = [p for p in git("ls-files", "-z").split("\0") if p]
+    total = sum((ROOT / p).stat().st_size for p in tracked if (ROOT / p).is_file())
+    check("tracked size under 8 MB", total <= MAX_TRACKED_BYTES, f"{total / 1e6:.2f} MB")
+    print(f"         tracked files: {len(tracked)}, {total / 1024:.0f} KB")
+
+    bad = [p for p in tracked if FORBIDDEN_PATH.search(p)]
+    check("no secrets, env, db, deps or build output tracked", not bad, ", ".join(bad[:10]))
+
+    refs = {r for r in git("for-each-ref", "--format=%(refname)").split() if r.startswith("refs/")}
+    refs = {r for r in refs if not r.startswith("refs/tags/")}
+    extra = sorted(refs - ALLOWED_REFS)
+    check("single local branch: main", not extra, ", ".join(extra))
+    current = git("symbolic-ref", "--short", "HEAD", check=False).strip()
+    check("on branch main", current == "main", current)
+
+    remote = subprocess.run(
+        ["git", "ls-remote", "--heads", "origin"], cwd=ROOT, capture_output=True, text=True, timeout=60
+    )
+    if remote.returncode == 0:
+        heads = [line.split("\t")[1] for line in remote.stdout.splitlines() if "\t" in line]
+        extra_remote = [h for h in heads if h != "refs/heads/main"]
+        check("single remote branch: main", not extra_remote, ", ".join(extra_remote))
+    else:
+        print("  [WARN] could not reach origin to list remote branches")
+
+    if has_commits():
+        authors = set(git("log", "--format=%an <%ae>").splitlines())
+        committers = set(git("log", "--format=%cn <%ce>").splitlines())
+        check("all commit authors are the owner", authors == {EXPECTED_AUTHOR}, ", ".join(sorted(authors)))
+        check("all committers are the owner", committers == {EXPECTED_AUTHOR}, ", ".join(sorted(committers)))
+        messages = git("log", "--format=%B")
+        hits = [line for line in messages.splitlines() if FORBIDDEN_MESSAGE.search(line)]
+        check("no attribution lines in commit messages", not hits, "; ".join(hits[:5]))
+    else:
+        print("  [INFO] no commits yet, history checks skipped")
+    name = git("config", "user.name", check=False).strip()
+    email = git("config", "user.email", check=False).strip()
+    configured = f"{name} <{email}>"
+    check("git identity configured as owner", configured == EXPECTED_AUTHOR, configured)
+
+    ruff = subprocess.run(
+        [sys.executable, "-m", "ruff", "check", "."], cwd=ROOT, capture_output=True, text=True
+    )
+    check("ruff clean", ruff.returncode == 0, ruff.stdout.strip()[-800:])
+
+    tests = subprocess.run([sys.executable, "-m", "pytest"], cwd=ROOT, capture_output=True, text=True)
+    summary = tests.stdout.strip().splitlines()[-1] if tests.stdout.strip() else tests.stderr.strip()[-400:]
+    check("tests pass", tests.returncode == 0, summary)
+    print(f"         pytest: {summary}")
+
+    if failures:
+        print(f"\nPREFLIGHT FAILED ({len(failures)}): {', '.join(failures)}")
+        return 1
+    print("\nPREFLIGHT PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

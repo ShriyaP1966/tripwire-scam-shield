@@ -1,0 +1,31 @@
+"""Application factory: API routes, middleware and the static web app."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.staticfiles import StaticFiles
+
+from app import ENGINE_VERSION
+from app.api import health
+from app.core.config import get_settings
+from app.core.security import SecurityHeadersMiddleware
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(
+        title="Tripwire",
+        version=ENGINE_VERSION,
+        docs_url=None if settings.is_production else "/api/docs",
+        redoc_url=None,
+        openapi_url=None if settings.is_production else "/api/openapi.json",
+    )
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
+    app.add_middleware(SecurityHeadersMiddleware)
+    app.include_router(health.router)
+    app.mount("/", StaticFiles(directory=settings.web_dir, html=True), name="web")
+    return app
+
+
+app = create_app()
