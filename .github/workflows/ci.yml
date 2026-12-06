@@ -66,3 +66,32 @@ jobs:
 
       - name: Latency benchmark (2,000-character input)
         run: python scripts/bench.py --runs 300
+
+  browsers:
+    # Cross-browser run of the Playwright and axe tests. Chromium is covered by the main job above.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Install ${{ matrix.browser }}
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Browser and accessibility tests in ${{ matrix.browser }}
+        run: python -m pytest tests/e2e -q -rs
+        env:
+          PW_BROWSER: ${{ matrix.browser }}
+          REQUIRE_BROWSER: "1"

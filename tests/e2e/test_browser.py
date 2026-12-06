@@ -67,14 +67,19 @@ def base_url():
     thread.join(timeout=5)
 
 
+BROWSER = os.environ.get("PW_BROWSER", "chromium")  # chromium (default), firefox or webkit
+
+
 @pytest.fixture(scope="session")
 def browser():
     with sync_playwright() as p:
-        tries = [os.environ.get("PW_CHANNEL") or None, None, "msedge"]
+        launcher = getattr(p, BROWSER)
+        # Chromium may fall back to an installed Chrome or Edge; Firefox and WebKit use Playwright's builds.
+        tries = [os.environ.get("PW_CHANNEL") or None, None, "msedge"] if BROWSER == "chromium" else [None]
         last = None
         for channel in dict.fromkeys(tries):
             try:
-                b = p.chromium.launch(channel=channel) if channel else p.chromium.launch()
+                b = launcher.launch(channel=channel) if channel else launcher.launch()
                 break
             except Exception as exc:  # noqa: BLE001 - any launch failure means "try the next browser"
                 last = exc
@@ -160,7 +165,11 @@ def test_already_paid_context_puts_damage_control_first(page: Page):
 
 
 def test_keyboard_only_navigation(page: Page):
-    page.keyboard.press("Tab")
+    if BROWSER == "webkit":
+        # Safari moves Tab between form controls only; links need Option+Tab (a user setting, by design).
+        page.locator(".skip-link").focus()
+    else:
+        page.keyboard.press("Tab")
     expect(page.locator(".skip-link")).to_be_focused()
     page.keyboard.press("Enter")
     expect(page.locator("#main")).to_be_focused()
@@ -191,6 +200,12 @@ def test_shared_text_opens_in_check_tab_and_leaves_no_trace_in_url(page: Page, b
 def test_service_worker_handles_android_share_post(page: Page, base_url: str):
     page.evaluate("navigator.serviceWorker.ready.then(() => true)")
     page.reload()  # the worker controls the page from the next navigation
+    page.wait_for_load_state("networkidle")  # let start-up fetches finish before navigating away
+    if BROWSER == "firefox":
+        # Playwright's Firefox intercepts page traffic itself, so a worker activates but never controls
+        # the page. Web Share Target is a Chromium-on-Android feature anyway.
+        assert page.evaluate("navigator.serviceWorker.ready.then(r => r.active.state)") == "activated"
+        pytest.skip("Playwright's Firefox cannot hand page control to a service worker")
     assert page.evaluate("Boolean(navigator.serviceWorker.controller)")
     # What the Android share sheet does: a form POST to the manifest's share_target action.
     page.evaluate(
