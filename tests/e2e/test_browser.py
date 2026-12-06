@@ -265,8 +265,16 @@ def test_practice_quiz_scores_answers_and_shows_clues(page: Page, base_url: str)
 VIEWS = ["check", "xray", "playbooks", "help", "practice", "about"]
 
 
+AXE_UNSUPPORTED = (
+    "axe-core crashes Playwright's Firefox page under pytest (not reproducible outside it); "
+    "accessibility scans run in Chromium and WebKit"
+)
+
+
 @pytest.mark.parametrize("theme", ["light", "dark"])
 def test_axe_finds_no_violations(page: Page, theme: str):
+    if BROWSER == "firefox":
+        pytest.skip(AXE_UNSUPPORTED)
     if page.evaluate("document.documentElement.dataset.theme") != theme:
         page.click("#theme-btn")
     analyse(page, SCAM)  # so result, X-Ray and family card are rendered too
@@ -285,6 +293,8 @@ def test_axe_finds_no_violations(page: Page, theme: str):
 @pytest.mark.parametrize("theme", ["light", "dark"])
 @pytest.mark.parametrize("lang", ["hi", "mr"])
 def test_axe_finds_no_violations_in_hindi_and_marathi(page: Page, lang: str, theme: str):
+    if BROWSER == "firefox":
+        pytest.skip(AXE_UNSUPPORTED)
     if page.evaluate("document.documentElement.dataset.theme") != theme:
         page.click("#theme-btn")
     page.select_option("#lang-select", lang)
