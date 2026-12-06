@@ -6,6 +6,15 @@
     "suspicious",
     "likely_scam"
   ],
+  "heldout3": {
+    "n": 30,
+    "scams": 16,
+    "legit": 14,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "false_alarm_rate": 0.0714,
+    "accuracy": 0.8667
+  },
   "heldout2": {
     "n": 30,
     "scams": 18,
@@ -32,6 +41,44 @@
     "recall": 1.0,
     "false_alarm_rate": 0.0,
     "accuracy": 1.0
+  },
+  "by_language_heldout3": {
+    "en": {
+      "n": 4,
+      "scams": 2,
+      "legit": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "false_alarm_rate": 0.0,
+      "accuracy": 0.75
+    },
+    "hi": {
+      "n": 4,
+      "scams": 2,
+      "legit": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "accuracy": 1.0
+    },
+    "hinglish": {
+      "n": 6,
+      "scams": 3,
+      "legit": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "accuracy": 1.0
+    },
+    "mr": {
+      "n": 16,
+      "scams": 9,
+      "legit": 7,
+      "precision": 0.875,
+      "recall": 0.7778,
+      "false_alarm_rate": 0.1429,
+      "accuracy": 0.8125
+    }
   },
   "by_language_heldout2": {
     "en": {
@@ -71,7 +118,7 @@
       "accuracy": 0.3333
     }
   },
-  "p95_ms": 35.66,
-  "p50_ms": 24.42,
+  "p95_ms": 30.81,
+  "p50_ms": 20.77,
   "perf_chars": 2000
 }

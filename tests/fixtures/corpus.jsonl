@@ -178,3 +178,33 @@
 {"id": "t118", "split": "tuning", "label": "legit", "lang": "hinglish", "text": "Bhai tera wallet mere ghar reh gaya, kal office me de dunga."}
 {"id": "t119", "split": "tuning", "label": "legit", "lang": "en", "text": "Your home loan application has been received. Our branch will contact you for document verification. No fee is payable online."}
 {"id": "t120", "split": "tuning", "label": "legit", "lang": "en", "text": "Reminder: please don't tell Mom about the surprise party on Sunday!"}
+{"id": "w001", "split": "heldout3", "label": "scam", "lang": "mr", "text": "प्रिय ग्राहक, तुमचे वीज बिल थकले आहे. आज रात्री 9:30 वाजता वीज पुरवठा खंडित केला जाईल. त्वरित या अधिकाऱ्याशी संपर्क साधा: 9000012345"}
+{"id": "w002", "split": "heldout3", "label": "scam", "lang": "mr", "text": "अभिनंदन! तुम्ही ₹25,00,000 ची लॉटरी जिंकली आहे. बक्षीस मिळवण्यासाठी ₹4,999 प्रोसेसिंग फी भरा: http://kbc-lucky-draw.top/claim"}
+{"id": "w003", "split": "heldout3", "label": "scam", "lang": "mr", "text": "तुमचे पॅन कार्ड बँक खात्याशी जोडलेले नाही, त्यामुळे खाते आज बंद होईल. लगेच अपडेट करा: http://pan-link-update.xyz"}
+{"id": "w004", "split": "heldout3", "label": "scam", "lang": "mr", "text": "मी तुमच्या मुलाच्या शाळेतून बोलतोय, त्याला अपघात झाला आहे. उपचारासाठी तातडीने ₹20,000 या UPI वर पाठवा: helpdesk.care@ybl"}
+{"id": "w005", "split": "heldout3", "label": "scam", "lang": "mr", "text": "घरबसल्या दररोज ₹3,000 कमवा! फक्त यूट्यूब व्हिडिओ लाईक करा. काम सुरू करण्यासाठी आधी ₹500 नोंदणी शुल्क भरा आणि टेलिग्रामवर संपर्क करा."}
+{"id": "w006", "split": "heldout3", "label": "scam", "lang": "mr", "text": "तुमच्या नावावर आलेल्या पार्सलमध्ये अमली पदार्थ सापडले आहेत. सायबर पोलीस तुम्हाला डिजिटल अटक करत आहेत. व्हिडिओ कॉल बंद करू नका आणि कोणालाही सांगू नका."}
+{"id": "w007", "split": "heldout3", "label": "scam", "lang": "mr", "text": "तुमच्या खात्यात चुकून ₹5,000 जमा झाले आहेत. कृपया तुम्हाला आलेला OTP सांगा म्हणजे आम्ही ते परत घेऊ."}
+{"id": "w008", "split": "heldout3", "label": "scam", "lang": "mr", "text": "SBI रिवॉर्ड पॉइंट्स आज संपत आहेत. रिडीम करण्यासाठी हे ॲप डाउनलोड करा: http://sbi-reward.link/SBI_Rewards.apk"}
+{"id": "w009", "split": "heldout3", "label": "scam", "lang": "mr", "text": "तुमचे केवायसी अपूर्ण आहे. AnyDesk ॲप इंस्टॉल करा आणि स्क्रीनवर दिसणारा कोड सांगा, आमचा प्रतिनिधी मदत करेल."}
+{"id": "w010", "split": "heldout3", "label": "legit", "lang": "mr", "text": "प्रिय ग्राहक, तुमच्या खात्यातून ₹1,250 डेबिट झाले. हा व्यवहार तुम्ही केला नसेल तर कार्डच्या मागील अधिकृत क्रमांकावर संपर्क साधा. बँक कधीही OTP किंवा पिन विचारत नाही."}
+{"id": "w011", "split": "heldout3", "label": "legit", "lang": "mr", "text": "482913 हा तुमचा OTP आहे. हा कोड कोणालाही सांगू नका. बँक कर्मचारी कधीही OTP मागत नाहीत."}
+{"id": "w012", "split": "heldout3", "label": "legit", "lang": "mr", "text": "आई, मी उद्या सकाळी ८ वाजता पुण्याला पोहोचेन. स्टेशनवर घ्यायला येशील का?"}
+{"id": "w013", "split": "heldout3", "label": "legit", "lang": "mr", "text": "तुमचे वीज बिल ₹1,430 आहे, देय तारीख 15 डिसेंबर. महावितरणच्या अधिकृत ॲप किंवा वेबसाइटवरून बिल भरा."}
+{"id": "w014", "split": "heldout3", "label": "legit", "lang": "mr", "text": "शाळेची सहल शुक्रवारी आहे. कृपया संमतीपत्र आणि ₹300 गुरुवारपर्यंत वर्गशिक्षकांकडे जमा करा."}
+{"id": "w015", "split": "heldout3", "label": "legit", "lang": "mr", "text": "तुमचे पार्सल आज डिलिव्हर झाले आहे. सेवेबद्दल अभिप्राय द्यायचा असल्यास ॲपमध्ये रेटिंग द्या."}
+{"id": "w016", "split": "heldout3", "label": "legit", "lang": "mr", "text": "अभिनंदन! मुलाखतीसाठी तुमची निवड झाली आहे. सोमवारी सकाळी 10 वाजता मूळ कागदपत्रांसह कार्यालयात या. यासाठी कोणतेही शुल्क आकारले जात नाही."}
+{"id": "w017", "split": "heldout3", "label": "scam", "lang": "hinglish", "text": "Hello sir, aapka electricity connection aaj raat cut ho jayega kyunki last month ka bill update nahi hua. Turant is number pe call karo 9000067890"}
+{"id": "w018", "split": "heldout3", "label": "scam", "lang": "hinglish", "text": "Bhai urgent hai, mera phone kharab ho gaya, naye number se msg kar raha hu. 15000 bhej do GPay pe, kal lauta dunga"}
+{"id": "w019", "split": "heldout3", "label": "scam", "lang": "hinglish", "text": "Congratulations! Aapko Amazon ka lucky customer chuna gaya hai. iPhone free mein paane ke liye sirf Rs 99 delivery charge pay karo: http://amzn-lucky.shop/win"}
+{"id": "w020", "split": "heldout3", "label": "legit", "lang": "hinglish", "text": "Kal meeting 11 baje hai, presentation ka final version bhej dena please"}
+{"id": "w021", "split": "heldout3", "label": "legit", "lang": "hinglish", "text": "Aapka Swiggy order deliver ho gaya. Refund ke liye sirf app ka Help section use karein, hum kabhi call karke OTP nahi maangte."}
+{"id": "w022", "split": "heldout3", "label": "legit", "lang": "hinglish", "text": "Rent ka 12000 transfer kar diya hai, check karke batana"}
+{"id": "w023", "split": "heldout3", "label": "scam", "lang": "hi", "text": "आपका बिजली कनेक्शन आज रात काट दिया जाएगा। तुरंत बिजली अधिकारी से संपर्क करें: 9000011223"}
+{"id": "w024", "split": "heldout3", "label": "scam", "lang": "hi", "text": "आपके आधार से जुड़ा सिम अवैध गतिविधि में पाया गया है। 2 घंटे में आपका नंबर बंद कर दिया जाएगा। सहायता के लिए 9 दबाएं।"}
+{"id": "w025", "split": "heldout3", "label": "legit", "lang": "hi", "text": "आपका LPG सिलेंडर बुक हो गया है। डिलीवरी 2 दिन में होगी। भुगतान केवल डिलीवरी के समय करें।"}
+{"id": "w026", "split": "heldout3", "label": "legit", "lang": "hi", "text": "बेटा, दवाई ले ली? शाम को फोन करना।"}
+{"id": "w027", "split": "heldout3", "label": "scam", "lang": "en", "text": "FedEx: Your international shipment is held at customs. Pay duty of Rs 1,299 within 6 hours to avoid return: https://fedex-customs-pay.icu"}
+{"id": "w028", "split": "heldout3", "label": "scam", "lang": "en", "text": "Work from home part-time job. Earn 5000/day by rating hotels. Join our Telegram group and deposit 1000 to activate your tasks."}
+{"id": "w029", "split": "heldout3", "label": "legit", "lang": "en", "text": "Your Airtel bill of Rs 499 is generated. Pay via the Airtel Thanks app by 12 Dec. Ignore if already paid."}
+{"id": "w030", "split": "heldout3", "label": "legit", "lang": "en", "text": "HR: Payroll for November has been credited. Please do not share your login details with anyone; IT will never ask for your password."}

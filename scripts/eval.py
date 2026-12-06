@@ -31,9 +31,12 @@ from app.schemas import AnalyzeRequest  # noqa: E402
 CORPUS = ROOT / "tests" / "fixtures" / "corpus.jsonl"
 OUT = ROOT / "data" / "evaluation.json"
 FLAGGED = ("suspicious", "likely_scam")
-# heldout2: fresh batch written before the latest tuning round (the honest headline number).
+# heldout3: 30 new messages (16 Marathi) written and measured before the Marathi/Hinglish signal round.
+#           Never used for tuning: the new signals came from misses on the earlier sets only.
+# heldout2: batch written before an earlier tuning round; its misses informed the Marathi round.
 # heldout:  first held-out batch; its three misses were later studied, so it is no longer blind.
-SPLITS = ("heldout2", "heldout", "tuning")
+SPLITS = ("heldout3", "heldout2", "heldout", "tuning")
+BY_LANGUAGE = ("heldout3", "heldout2")
 PERF_RUNS = 300
 PERF_CHARS = 2000
 
@@ -82,6 +85,11 @@ def perf() -> tuple[float, float]:
     return m["p95_ms"], m["p50_ms"]
 
 
+def by_language(rows: list[dict]) -> dict:
+    """Scores for each language in a split."""
+    return {lang: score([r for r in rows if r["lang"] == lang]) for lang in sorted({r["lang"] for r in rows})}
+
+
 def main() -> int:
     """Evaluate every split and optionally write data/evaluation.json."""
     ap = argparse.ArgumentParser()
@@ -97,8 +105,7 @@ def main() -> int:
 
     split = {s: [r for r in rows if r["split"] == s] for s in SPLITS}
     result = {s: score(rs) for s, rs in split.items()}
-    langs = sorted({r["lang"] for r in split["heldout2"]})
-    by_lang = {lang: score([r for r in split["heldout2"] if r["lang"] == lang]) for lang in langs}
+    by_lang = {s: by_language(split[s]) for s in BY_LANGUAGE}
     p95, p50 = perf()
 
     for s in SPLITS:
@@ -107,12 +114,13 @@ def main() -> int:
             f"{s:8} n={m['n']:3}  precision={m['precision']}  recall={m['recall']}  "
             f"false_alarm={m['false_alarm_rate']}  accuracy={m['accuracy']}"
         )
-    for lang, m in by_lang.items():
-        print(f"  heldout2/{lang:8} n={m['n']:2}  recall={m['recall']}  false_alarm={m['false_alarm_rate']}")
+    for s in BY_LANGUAGE:
+        for lang, m in by_lang[s].items():
+            print(f"  {s}/{lang:8} n={m['n']:2}  recall={m['recall']}  false_alarm={m['false_alarm_rate']}")
     print(f"latency  p50={p50} ms  p95={p95} ms  ({PERF_RUNS} runs, {PERF_CHARS} chars, see bench.py)")
 
     if args.misses:
-        for r in split["tuning"]:
+        for r in split["tuning"] + split["heldout"] + split["heldout2"]:  # never heldout3
             if r["flagged"] != (r["label"] == "scam"):
                 head = f"  MISS {r['id']} {r['label']:5} band={r['band']} score={r['score']}"
                 print(head, repr(r["text"][:90]))
@@ -124,10 +132,12 @@ def main() -> int:
             "engine_version": ENGINE_VERSION,
             "data_version": kb.data_version,
             "flagged_bands": list(FLAGGED),
+            "heldout3": result["heldout3"],
             "heldout2": result["heldout2"],
             "heldout": result["heldout"],
             "tuning": result["tuning"],
-            "by_language_heldout2": by_lang,
+            "by_language_heldout3": by_lang["heldout3"],
+            "by_language_heldout2": by_lang["heldout2"],
             "p95_ms": p95,
             "p50_ms": p50,
             "perf_chars": PERF_CHARS,
