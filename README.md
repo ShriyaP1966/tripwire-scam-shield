@@ -6,7 +6,7 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-onrender.com-2b2b29)](https://tripwire-scam-shield.onrender.com)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2e5b3a)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-220%20passing-2e5b3a)](tests)
+[![Tests](https://img.shields.io/badge/tests-221%20passing-2e5b3a)](tests)
 [![Coverage](https://img.shields.io/badge/coverage-96.7%25-2e5b3a)](#results)
 [![No API keys, works offline](https://img.shields.io/badge/API%20keys-none%2C%20works%20offline-2b2b29)](#security-and-privacy)
 [![WCAG AA, axe-checked](https://img.shields.io/badge/WCAG%20AA-axe%20checked-2e5b3a)](#accessibility)
@@ -143,7 +143,7 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md) (modules and layers) and [docs/M
 | **Code quality** | Layered `api → engine → data` ([ARCHITECTURE.md](ARCHITECTURE.md)). `mypy --strict` is clean on `app/`. ruff enforces pyflakes, bugbear, bandit, naming, docstrings, complexity ≤ 10 and formatting ([pyproject.toml](pyproject.toml)). Docstrings on every public function, JSDoc on the front end. No knowledge in code (`tests/test_no_hardcoding.py`). [Makefile](Makefile) targets. |
 | **Security** | Strict CSP and headers (`app/core/security.py`). Body cap, length limit and rate limit (`app/core/`). `textContent`-only DOM (`tests/test_web.py`). ReDoS checks and timing test (`tests/test_redos.py`). No network client in `app/`. `pip-audit` in CI. The [SECURITY.md](SECURITY.md) threat model maps each threat to a test. |
 | **Efficiency** | Regexes are compiled once at start-up, with one normalisation pass and an LRU result cache. gzip and long-cached, hash-versioned assets. No front-end framework (28 KB gzipped). Engine p95 is 29 ms for 2,000 characters (`scripts/bench.py`). |
-| **Testing** | 220 tests at 96.7% line+branch coverage (`pytest --cov`). Property tests (`tests/test_scoring.py`). API and error paths (`tests/test_api.py`, `tests/test_core.py`). Data and i18n checks. Playwright flows plus axe-core on every tab, both themes and all 3 languages (`tests/e2e/`). Held-out evaluation, re-checked by `tests/test_eval.py`. |
+| **Testing** | 221 tests at 96.7% line+branch coverage (`pytest --cov`). Property tests (`tests/test_scoring.py`). API and error paths (`tests/test_api.py`, `tests/test_core.py`). Data and i18n checks. Playwright flows plus axe-core on every tab, both themes and all 3 languages (`tests/e2e/`). Held-out evaluation, re-checked by `tests/test_eval.py`. |
 | **Accessibility** | axe-core: 0 violations on 6 views × 2 themes × 3 languages (`tests/e2e/`). Tested: keyboard-only use, focus moved to the result, and reflow at 320 px and 200% zoom. Gauge and chart have text equivalents. Verdicts use icon + text, never colour alone. WCAG AA contrast is tested from the CSS tokens. |
 | **Problem alignment** | Phishing messages → signals and playbooks. Fraudulent websites → static URL analysis. Fake offers → reward, job and investment playbooks. Suspicious emails → header checks. Social engineering → chat playbook tracker and injection guard. Explain why → X-Ray, highlights, reasons. Safer decisions → action plan, damage control, verifier, family card. User context → context questions. |
 
@@ -281,7 +281,7 @@ docs/          METHOD.md, demo.webp, screenshots/
 
 **Tests:**
 
-- **220 tests**, all passing, at **96.7% line and branch coverage** of `app/`. Coverage below 90% fails CI.
+- **221 tests**, all passing, at **96.7% line and branch coverage** of `app/`. Coverage below 90% fails CI.
 - CI runs ruff, mypy, pip-audit, the full suite with real Chromium (browser tests required), preflight and the benchmark on every push.
 
 | Suite | What it covers |

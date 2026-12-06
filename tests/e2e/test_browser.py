@@ -339,3 +339,26 @@ def test_gauge_and_chart_have_text_equivalents(page: Page):
     page.evaluate("location.hash = '#/check'")
     band = page.locator("#result .band").first
     assert band.locator("svg, .icon").count() >= 1 and band.inner_text().strip()
+
+
+def test_each_tab_script_loads_only_when_its_tab_first_opens(browser, base_url: str):
+    if BROWSER == "firefox":  # every tab still renders in Firefox (the axe/flow tests open them all)
+        pytest.skip("Playwright's Firefox does not report dynamically imported module requests to routes")
+    context = browser.new_context(service_workers="block")
+    fetched: list[str] = []
+
+    def record(route):
+        fetched.append(route.request.url)
+        route.continue_()
+
+    context.route("**/js/**", record)  # sees every script request, in every engine
+    pg = context.new_page()
+    pg.goto(f"{base_url}/#/check")
+    expect(pg.locator("#side .res-list")).to_be_visible()
+    assert not [u for u in fetched if "/js/tabs/" in u or "/js/xray.js" in u]  # nothing lazy at boot
+    for view, script in (("about", "tabs/about.js"), ("playbooks", "tabs/playbooks.js"), ("xray", "xray.js")):
+        pg.goto(f"{base_url}/#/{view}")
+        expect(pg.locator(f'[data-view="{view}"] h1')).to_be_visible()
+        hits = [u for u in fetched if f"/js/{script}" in u]
+        assert len(hits) == 1 and "?v=" in hits[0], (view, hits)
+    context.close()

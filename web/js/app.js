@@ -3,11 +3,29 @@ import { api, ApiError } from "./api.js";
 import { $, $$, h, clear } from "./dom.js";
 import { setLanguage, t, lang, applyStatic } from "./i18n.js";
 import { renderResult } from "./render.js";
-import { renderXray } from "./xray.js";
-import { renderPlaybooks, renderHelp, renderPractice, renderAbout, renderSide } from "./views.js";
+import { renderSide } from "./views.js";
 
 const ROUTES = ["check", "xray", "playbooks", "help", "practice", "about"];
 const state = { result: null, text: "", meta: null, busy: false };
+
+// ---- per-tab code, loaded on first open -----------------------------------------------------------
+// Each tab's script is fetched the first time the tab opens, with the same ?v= asset version as this
+// file, so the service worker caches it and a deploy never mixes old and new modules.
+const ASSET_V = new URL(import.meta.url).searchParams.get("v") || "dev";
+const TAB_MODULES = {
+  xray: "./xray.js",
+  playbooks: "./tabs/playbooks.js",
+  help: "./tabs/help.js",
+  practice: "./tabs/practice.js",
+  about: "./tabs/about.js",
+};
+const loadedTabs = new Map();
+/** The module for a tab, imported once. @param {keyof typeof TAB_MODULES} view */
+function tabModule(view) {
+  if (!loadedTabs.has(view))
+    loadedTabs.set(view, import(`${TAB_MODULES[view]}?v=${encodeURIComponent(ASSET_V)}`));
+  return loadedTabs.get(view);
+}
 
 // ---- theme & language (preferences only; never message content) --------------------------------
 /** Apply a theme ("light" | "dark") and relabel the toggle button. @param {string} theme */
@@ -159,16 +177,18 @@ async function route() {
   $("#site-nav").classList.remove("open");
   $(".menu-toggle").setAttribute("aria-expanded", "false");
   document.title = `${t(`ui.tab.${view}`)} · Tripwire`;
-  if (view === "xray") renderXray($("#xray-body"), state.result);
-  if (view === "playbooks") await renderPlaybooks($("#pb-body"));
+  if (!(view in TAB_MODULES)) return;
+  const mod = await tabModule(view);
+  if (view === "xray") mod.renderXray($("#xray-body"), state.result);
+  if (view === "playbooks") await mod.renderPlaybooks($("#pb-body"));
   if (view === "help")
-    await renderHelp(
+    await mod.renderHelp(
       $("#help-options"),
       $("#help-body"),
       state.result?.context?.already !== "nothing" ? state.result?.context?.already : null,
     );
-  if (view === "practice") await renderPractice($("#practice-body"));
-  if (view === "about") await renderAbout($("#about-meta"), $("#about-eval"));
+  if (view === "practice") await mod.renderPractice($("#practice-body"));
+  if (view === "about") await mod.renderAbout($("#about-meta"), $("#about-eval"));
 }
 
 /** Route, then move focus to the new view's heading for keyboard and screen-reader users. */
@@ -198,8 +218,7 @@ function takeShared() {
 
 function registerWorker() {
   if (!("serviceWorker" in navigator)) return;
-  const version = new URL(import.meta.url).searchParams.get("v") || "dev";
-  navigator.serviceWorker.register(`/sw.js?v=${encodeURIComponent(version)}`, { scope: "/" }).catch(() => {
+  navigator.serviceWorker.register(`/sw.js?v=${encodeURIComponent(ASSET_V)}`, { scope: "/" }).catch(() => {
     /* the app works the same without it */
   });
 }

@@ -6,7 +6,7 @@ All scam knowledge lives in versioned JSON files. Python holds logic only.
 ```mermaid
 flowchart LR
   subgraph Browser["Browser (vanilla ES modules, no build)"]
-    UI[web/js/app.js<br/>router, form, i18n] --> R[render.js / xray.js / views.js]
+    UI[web/js/app.js<br/>router, form, i18n] --> R[render.js, views.js<br/>tabs/*.js lazy via import()]
     SW[sw.js<br/>static cache + share target]
   end
   UI -- "POST /api/analyze" --> API
@@ -81,7 +81,8 @@ The data version shown in the UI is the manifest version plus a hash of every kn
 | `app.js` | Hash router, form, language and theme, share-target intake, service-worker registration |
 | `render.js` | Verdict, gauge, highlighted message, playbook stepper, plans, verifier, family card |
 | `xray.js` | Waterfall chart plus the same ledger as a table |
-| `views.js` | Playbooks, Already happened?, Practice, About, helplines panel |
+| `views.js` | Shared loading/error helpers and the helplines panel (loaded at boot) |
+| `tabs/*.js`, `xray.js` | One module per tab (Playbooks, Already happened?, Practice, About, X-ray), loaded with `import()` the first time that tab opens, with the same `?v=` version so the service worker caches them |
 | `share.js` | Family alert image, drawn on a canvas on the device |
 | `dom.js` | `h()` / `s()` element builders: text only, never HTML strings |
 | `i18n.js` | String tables and the `lang` attribute |
