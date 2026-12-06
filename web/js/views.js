@@ -2,7 +2,7 @@
 import { api } from "./api.js";
 import { h, clear } from "./dom.js";
 import { t, lang } from "./i18n.js";
-import { planCard, bandIcon, resourceLine } from "./render.js";
+import { planCard, bandIcon } from "./render.js";
 
 const loading = () => h("p", { class: "status" }, t("ui.loading"));
 const failed = () => h("p", { class: "status error", role: "alert" }, t("ui.error.load"));
@@ -136,12 +136,19 @@ export async function renderAbout(metaEl, evalEl) {
 export async function renderSide(root) {
   try {
     const list = await api.resources(lang());
-    const urgent = list.filter((r) => r.kind !== "instruction");
+    const urgent = list.filter((r) => r.kind === "phone" || r.kind === "url").slice(0, 4);
+    const checked = urgent.map((r) => r.last_verified).sort().pop();
+    const line = (r) => h("li", { class: "res" },
+      h("strong", {}, r.name), " ",
+      r.kind === "phone" ? h("a", { href: `tel:${r.value}` }, r.value)
+        : h("a", { href: r.value, target: "_blank", rel: "noopener noreferrer" }, r.value.replace(/^https:\/\//, "").replace(/\/$/, "")),
+      h("small", {}, r.description));
     clear(root).append(
       h("section", { class: "card", "aria-labelledby": "side-help-h" },
         h("p", { class: "eyebrow" }, t("ui.side.eyebrow")),
         h("h2", { id: "side-help-h" }, t("ui.side.title")),
-        h("ul", { class: "res-list" }, urgent.map((r) => h("li", {}, resourceLine(r)))),
+        h("ul", { class: "res-list" }, urgent.map(line)),
+        h("p", { class: "small muted side-note" }, t("ui.result.verified", { date: checked })),
         h("a", { class: "btn btn-quiet", href: "#/help" }, t("ui.side.plan"))),
       h("section", { class: "card", "aria-labelledby": "side-rules-h" },
         h("h2", { id: "side-rules-h" }, t("ui.side.rules_h")),
