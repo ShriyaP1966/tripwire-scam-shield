@@ -2,6 +2,9 @@
 
 **Catch the scam before its next move.** An explainable scam shield for India. Paste a suspicious SMS, email, WhatsApp chat or link. Tripwire shows how risky it is, the exact words behind the verdict, which scam script is running, what the scammer will ask for next, and what to do now. It works in English, Hindi and Marathi.
 
+> **Hackathon submission.** Tripwire is a submission for **PromptWars x Sphoorthy Engineering College**, a virtual AI hackathon powered by Hack2Skill. It was built solo on 6 December 2026 for the problem statement **"AI Scam Shield: Detect, Explain & Prevent Digital Scams"**. See [Hackathon submission](#hackathon-submission).
+
+[![PromptWars x Sphoorthy](https://img.shields.io/badge/PromptWars%20x%20Sphoorthy-2026-6b3fa0)](#hackathon-submission)
 [![CI](https://github.com/ShriyaP1966/tripwire-scam-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/ShriyaP1966/tripwire-scam-shield/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/live%20demo-onrender.com-2b2b29)](https://tripwire-scam-shield.onrender.com)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2e5b3a)](LICENSE)
@@ -20,7 +23,33 @@
 
 ## Contents
 
-[The problem](#the-problem) · [What Tripwire does](#what-tripwire-does) · [Chosen vertical](#chosen-vertical-and-context-logic) · [Features](#key-features) · [How it works](#how-it-works) · [Evaluation factors](#how-tripwire-meets-each-evaluation-factor) · [Quick start](#quick-start) · [API](#api-reference) · [Project structure](#project-structure) · [Results](#results) · [Security](#security-and-privacy) · [Accessibility](#accessibility) · [Performance](#performance) · [Limitations](#assumptions-and-limitations) · [Roadmap](#roadmap)
+[Hackathon submission](#hackathon-submission) · [The problem](#the-problem) · [What Tripwire does](#what-tripwire-does) · [Chosen vertical](#chosen-vertical-and-context-logic) · [Features](#key-features) · [How it works](#how-it-works) · [Evaluation factors](#how-tripwire-meets-each-evaluation-factor) · [Quick start](#quick-start) · [API](#api-reference) · [Project structure](#project-structure) · [Results](#results) · [Security](#security-and-privacy) · [Accessibility](#accessibility) · [Performance](#performance) · [Limitations](#assumptions-and-limitations) · [Roadmap](#roadmap)
+
+## Hackathon submission
+
+| | |
+|---|---|
+| **Event** | PromptWars x Sphoorthy Engineering College (virtual AI hackathon, powered by Hack2Skill) |
+| **Problem statement** | AI Scam Shield: Detect, Explain & Prevent Digital Scams |
+| **Built** | Solo, on 6 December 2026 |
+
+**Chosen vertical.** Citizen safety: everyday digital fraud against individuals in India (SMS, WhatsApp, email and links). The personas are parents and grandparents, students looking for jobs, working professionals and small shop owners who take UPI payments. Details: [Chosen vertical and context logic](#chosen-vertical-and-context-logic).
+
+**Approach and logic.**
+
+- **Detect** with a transparent rule engine, not a black box. Multilingual scam signals (English, Hindi, Marathi, Hinglish), offline link checks and pasted email headers each add a published weight in log-odds, giving a 1–99 score.
+- **Explain** every point of that score. The X-Ray shows the full ledger, the highlighted words behind each signal and a counterfactual ("without the strongest sign the score would be N").
+- **Prevent** by matching the message to a scam playbook, forecasting the scammer's next move and giving an action plan. The plan changes with context: who you are, what you expect, and what has already happened (damage control comes first if you already paid or shared an OTP).
+- All knowledge lives in versioned JSON under `data/` and `i18n/`, validated at start-up, so it can be reviewed and changed without touching code.
+
+**How the solution works.** Paste a message, optionally answer four context questions, and press Check. The FastAPI back end normalises the text, neutralises instructions aimed at the checker, finds signals and entities, checks links statically (it never fetches them), weighs counter-evidence and returns the verdict, ledger, playbook and plan. The vanilla-JS front end renders it in three languages. Full pipeline: [How it works](#how-it-works) and [ARCHITECTURE.md](ARCHITECTURE.md).
+
+**Assumptions.**
+
+- Users paste the text themselves. Tripwire cannot read their inbox, verify a sender or look up a phone number.
+- Scam patterns in India are stable enough for rules plus a playbook library to catch the common scripts. New storylines will be missed until added (see [Results](#results)).
+- No API keys, accounts or network calls at analysis time, so it can run offline and nothing the user pastes leaves the server or gets stored.
+- The evaluation uses synthetic messages written for this project, not real complaint data. Full list: [Assumptions and limitations](#assumptions-and-limitations).
 
 ## The problem
 

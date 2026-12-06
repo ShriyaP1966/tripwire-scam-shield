@@ -121,6 +121,7 @@
   "ui.about.method_p1": "Tripwire is a deterministic, explainable rule engine. It normalises the text (Unicode, hidden characters, Devanagari digits), blocks instructions aimed at the checker, then matches multilingual scam signals, checks every link offline and looks for reasons the message may be genuine.",
   "ui.about.method_p2": "Each signal adds a published weight in log-odds, with diminishing returns per tactic. The total becomes a 1–99 score. The X-Ray tab shows every line of that sum.",
   "ui.about.method_p3": "The same signals advance scam playbooks, which predict the scammer's next move and choose the advice, adjusted to who you are and what already happened.",
+  "ui.about.event": "Built solo on 6 December 2026 as a submission to PromptWars x Sphoorthy Engineering College, a virtual AI hackathon powered by Hack2Skill. Problem statement: AI Scam Shield: Detect, Explain & Prevent Digital Scams.",
   "ui.about.precision": "Precision",
   "ui.about.privacy1": "Your message is analysed in memory and never stored or logged.",
   "ui.about.privacy2": "Links are never opened or fetched; they are checked by their spelling alone.",
