@@ -10,7 +10,7 @@ email, WhatsApp chat or link and it shows:
 
 It works in English, Hindi and Marathi.
 
-**Live demo:** _link added after the Render deploy_ · **Code:** https://github.com/ShriyaP1966/tripwire-scam-shield
+**Live demo:** https://tripwire-scam-shield.onrender.com · **Code:** https://github.com/ShriyaP1966/tripwire-scam-shield
 
 ![Tripwire result for a "digital arrest" chat: score 99, highlighted flags, detected script at step 6 of 6 and the predicted next move](docs/screenshots/result.png)
 
