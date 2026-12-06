@@ -169,10 +169,10 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md) (modules and layers) and [docs/M
 
 | Factor | Evidence in the repo |
 |---|---|
-| **Code quality** | Layered `api → engine → data` ([ARCHITECTURE.md](ARCHITECTURE.md)). `mypy --strict` is clean on `app/`. ruff enforces pyflakes, bugbear, bandit, naming, docstrings, complexity ≤ 10 and formatting ([pyproject.toml](pyproject.toml)). Docstrings on every public function, JSDoc on the front end. No knowledge in code (`tests/test_no_hardcoding.py`). [Makefile](Makefile) targets. |
-| **Security** | Strict CSP and headers (`app/core/security.py`). Body cap, length limit and rate limit (`app/core/`). `textContent`-only DOM (`tests/test_web.py`). ReDoS checks and timing test (`tests/test_redos.py`). No network client in `app/`. `pip-audit` in CI. The [SECURITY.md](SECURITY.md) threat model maps each threat to a test. |
-| **Efficiency** | Regexes are compiled once at start-up, with one normalisation pass and an LRU result cache. gzip and long-cached, hash-versioned assets. No front-end framework (28 KB gzipped). Engine p95 is 29 ms for 2,000 characters (`scripts/bench.py`). |
-| **Testing** | 221 tests at 96.7% line+branch coverage (`pytest --cov`). Property tests (`tests/test_scoring.py`). API and error paths (`tests/test_api.py`, `tests/test_core.py`). Data and i18n checks. Playwright flows plus axe-core on every tab, both themes and all 3 languages (`tests/e2e/`). Held-out evaluation, re-checked by `tests/test_eval.py`. |
+| **Code quality** | Layered `api → engine → data` ([ARCHITECTURE.md](ARCHITECTURE.md)). `mypy --strict` is clean on `app/`. ruff enforces pyflakes, bugbear, bandit, naming, docstrings, complexity ≤ 10 and formatting ([pyproject.toml](pyproject.toml)). Docstrings on every public function, JSDoc on the front end. ESLint and Prettier check the front end (`make lint-js`, [eslint.config.js](eslint.config.js)), including bans on `eval` and `innerHTML`. No knowledge in code (`tests/test_no_hardcoding.py`). [Makefile](Makefile) targets. |
+| **Security** | Strict CSP and headers (`app/core/security.py`). Body cap, length limit and rate limit (`app/core/`). `textContent`-only DOM (`tests/test_web.py`). ReDoS checks and timing test (`tests/test_redos.py`). No network client in `app/`. `pip-audit` and a [gitleaks](https://github.com/gitleaks/gitleaks) secret scan of the full git history in CI, plus the preflight check. The [SECURITY.md](SECURITY.md) threat model maps each threat to a test. |
+| **Efficiency** | Regexes are compiled once at start-up, with one normalisation pass and an LRU result cache. gzip and long-cached, hash-versioned assets. No front-end framework (30 KB gzipped), and each tab's script loads only when that tab first opens (`import()`). Engine p95 is 32 ms for 2,000 characters (`scripts/bench.py`). |
+| **Testing** | 221 tests at 96.7% line+branch coverage (`pytest --cov`). Property tests (`tests/test_scoring.py`). API and error paths (`tests/test_api.py`, `tests/test_core.py`). Data and i18n checks. Playwright flows plus axe-core on every tab, both themes and all 3 languages (`tests/e2e/`), in Chromium and WebKit. Firefox runs the flows too, but its axe scans and the service-worker control check are skipped because they crash or are unsupported in Playwright's Firefox. Held-out evaluation, re-checked by `tests/test_eval.py`. |
 | **Accessibility** | axe-core: 0 violations on 6 views × 2 themes × 3 languages (`tests/e2e/`). Tested: keyboard-only use, focus moved to the result, and reflow at 320 px and 200% zoom. Gauge and chart have text equivalents. Verdicts use icon + text, never colour alone. WCAG AA contrast is tested from the CSS tokens. |
 | **Problem alignment** | Phishing messages → signals and playbooks. Fraudulent websites → static URL analysis. Fake offers → reward, job and investment playbooks. Suspicious emails → header checks. Social engineering → chat playbook tracker and injection guard. Explain why → X-Ray, highlights, reasons. Safer decisions → action plan, damage control, verifier, family card. User context → context questions. |
 
@@ -311,7 +311,7 @@ docs/          METHOD.md, demo.webp, screenshots/
 **Tests:**
 
 - **221 tests**, all passing, at **96.7% line and branch coverage** of `app/`. Coverage below 90% fails CI.
-- CI runs ruff, mypy, pip-audit, the full suite with real Chromium (browser tests required), preflight and the benchmark on every push.
+- CI runs ruff, ESLint, Prettier, mypy, gitleaks, pip-audit, the full suite with real Chromium (browser tests required), preflight and the benchmark on every push. A second job runs the browser tests in Firefox and WebKit (Firefox skips axe and the service-worker control check, as above).
 
 | Suite | What it covers |
 |---|---|
@@ -409,15 +409,15 @@ Threat model and reporting: [SECURITY.md](SECURITY.md).
 
 | Layer | p50 | p95 | p99 |
 |---|---|---|---|
-| Engine (`analyzer._analyse`) | 20.2 ms | **28.9 ms** | 30.7 ms |
-| Full API (`POST /api/analyze`, in-process) | 34.3 ms | **47.1 ms** | 54.2 ms |
+| Engine (`analyzer._analyse`) | 21.6 ms | **32.2 ms** | 37.4 ms |
+| Full API (`POST /api/analyze`, in-process) | 39.0 ms | **55.2 ms** | 61.6 ms |
 
 The inputs rotate between an English SMS scam, a Hindi scam, a multi-turn chat with links and a genuine bank alert. Each input is unique, so the cache never helps. The target was p95 under 100 ms. Network time is not included.
 
 **How it stays fast:**
 
 - **Engine:** every pattern is compiled once at start-up, the text is normalised in one pass, and repeat checks hit an in-memory LRU cache of 256 results.
-- **Front end:** 86 KB of HTML, CSS and JS (28 KB gzipped), with no framework and no build step. Assets carry content-hash URLs and are cached for a year. Tabs render only when opened.
+- **Front end:** 94 KB of HTML, CSS and JS (30 KB gzipped), with no framework and no build step. Assets carry content-hash URLs and are cached for a year. Each tab's script is fetched and rendered only when that tab first opens.
 - **Server:** gzip on responses. A cold start (Python imports plus loading and validating all data) takes about 1.4 s on a laptop. On Render's free plan, the first request after idle also includes the instance waking up.
 
 ## Assumptions and limitations
