@@ -125,10 +125,11 @@ main { padding: 24px 0 8px; min-height: 70vh; }
 .two-col { display: grid; gap: 16px; }
 @media (min-width: 900px) { .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.stack { min-width: 0; }
 .stack > * + * { margin-top: 16px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); min-width: 0; overflow-wrap: anywhere; }
 .card > :last-child { margin-bottom: 0; }
 .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
@@ -192,7 +193,7 @@ details.ctx > div { padding-bottom: 12px; }
 .meta-line { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: 0.88rem; color: var(--ink-muted); }
 
 /* highlighted message */
-.message { white-space: pre-wrap; word-break: break-word; background: var(--sunk); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 1rem; max-height: 420px; overflow: auto; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sunk); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 1rem; max-height: 420px; overflow: auto; }
 .message mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; box-shadow: inset 0 -2px 0 var(--accent-line); cursor: help; }
 .message mark[data-kind="url"], .message mark[data-strong="1"] { background: var(--mark-strong); box-shadow: inset 0 -2px 0 var(--scam); }
 .message mark[data-kind="counter"] { background: var(--mark-counter); box-shadow: inset 0 -2px 0 var(--ok); }

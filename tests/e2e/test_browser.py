@@ -30,7 +30,10 @@ from playwright.sync_api import Page, expect, sync_playwright  # noqa: E402
 pytestmark = pytest.mark.e2e
 
 ROOT = Path(__file__).resolve().parents[2]
-I18N = {lang: json.loads((ROOT / "i18n" / f"{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "hi", "mr")}
+I18N = {
+    lang: json.loads((ROOT / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
+    for lang in ("en", "hi", "mr")
+}
 SCAM = (
     "Dear customer your SBI account KYC expires today. Update now at http://sbi-kyc-update.xyz/login "
     "or account will be blocked. Share OTP received to verify."
@@ -205,8 +208,10 @@ def test_service_worker_handles_android_share_post(page: Page, base_url: str):
     expect(page.locator("#result .verdict")).to_be_visible()
     expect(page.locator("#msg")).to_have_value(SCAM)
     assert page.evaluate("location.hash") == "#/check"
-    cached = page.evaluate("caches.keys().then(ks => Promise.all(ks.map(k => caches.open(k)"
-                           ".then(c => c.keys())))).then(rs => rs.flat().map(r => r.url))")
+    cached = page.evaluate(
+        "caches.keys().then(ks => Promise.all(ks.map(k => caches.open(k)"
+        ".then(c => c.keys())))).then(rs => rs.flat().map(r => r.url))"
+    )
     assert cached and all(re.search(r"/(css|js|assets)/.+\?v=", u) for u in cached), cached
 
 
@@ -215,7 +220,9 @@ def test_practice_quiz_scores_answers_and_shows_clues(page: Page, base_url: str)
     page.click("a[data-route='practice']")
     card = page.locator("#practice-body section")
     for n, ex in enumerate(examples, start=1):
-        expect(card.locator("h2")).to_have_text(I18N["en"]["ui.practice.question"].format(n=n, total=len(examples)))
+        expect(card.locator("h2")).to_have_text(
+            I18N["en"]["ui.practice.question"].format(n=n, total=len(examples))
+        )
         if n > 1:
             expect(card.locator("h2")).to_be_focused()  # keyboard users land on the new question
         card.get_by_role("button", name=I18N["en"]["ui.practice.scam"], exact=True).click()
@@ -223,7 +230,9 @@ def test_practice_quiz_scores_answers_and_shows_clues(page: Page, base_url: str)
         if ex["label"] == "scam":
             expect(card.locator(".status")).to_have_text(I18N["en"]["ui.practice.correct"])
             right = sum(e["label"] == "scam" for e in examples[:n])
-            expect(card.locator(".card-head .muted")).to_have_text(I18N["en"]["ui.practice.score"].format(right=right))
+            expect(card.locator(".card-head .muted")).to_have_text(
+                I18N["en"]["ui.practice.score"].format(right=right)
+            )
             assert card.locator(".message mark").count() >= 1  # the exact words behind the verdict
             assert card.locator(".clue-list li").count() >= 1
         else:
@@ -256,3 +265,49 @@ def test_axe_finds_no_violations(page: Page, theme: str):
         if results.violations_count:
             failures.append(f"--- {view} ({theme}) ---\n{results.generate_report()}")
     assert not failures, "\n".join(failures)
+
+
+@pytest.mark.parametrize("lang", ["hi", "mr"])
+def test_axe_finds_no_violations_in_hindi_and_marathi(page: Page, lang: str):
+    page.select_option("#lang-select", lang)
+    expect(page.locator("html")).to_have_attribute("lang", lang)
+    analyse(page, SCAM)
+    axe = Axe()
+    failures = []
+    for view in VIEWS:
+        page.evaluate(f"location.hash = '#/{view}'")
+        expect(page.locator(f"#view-{view}")).to_be_visible()
+        page.wait_for_timeout(300)
+        results = axe.run(page)
+        if results.violations_count:
+            failures.append(f"--- {view} ({lang}) ---\n{results.generate_report()}")
+    assert not failures, "\n".join(failures)
+
+
+@pytest.mark.parametrize(("width", "zoom"), [(320, 1), (640, 2)])  # 1280 px at 200% zoom lays out like 640 px
+def test_reflows_without_horizontal_scroll(browser, base_url: str, width: int, zoom: int):
+    context = browser.new_context(viewport={"width": width, "height": 800}, device_scale_factor=zoom)
+    pg = context.new_page()
+    pg.goto(f"{base_url}/#/check")
+    expect(pg.locator("#examples li").first).to_be_visible()
+    analyse(pg, SCAM)
+    for view in VIEWS:
+        pg.evaluate(f"location.hash = '#/{view}'")
+        expect(pg.locator(f"#view-{view}")).to_be_visible()
+        overflow = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        assert overflow <= 0, f"{view} scrolls sideways by {overflow}px at {width}px"
+    context.close()
+
+
+def test_gauge_and_chart_have_text_equivalents(page: Page):
+    analyse(page, SCAM)
+    label = page.locator("#result .gauge").get_attribute("aria-label")
+    assert label and page.locator("#result .gauge text.score").text_content() in label
+    page.evaluate("location.hash = '#/xray'")
+    chart = page.locator("#xray-body svg.waterfall")
+    expect(chart).to_have_attribute("role", "img")
+    assert page.locator("#xray-body table tbody tr").count() >= 3  # the full ledger as a table
+    # Verdicts are never shown by colour alone: the band carries an icon and a text label.
+    page.evaluate("location.hash = '#/check'")
+    band = page.locator("#result .band").first
+    assert band.locator("svg, .icon").count() >= 1 and band.inner_text().strip()
