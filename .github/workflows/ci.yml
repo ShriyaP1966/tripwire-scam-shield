@@ -44,3 +44,6 @@ jobs:
 
       - name: Preflight
         run: python scripts/preflight.py
+
+      - name: Latency benchmark (2,000-character input)
+        run: python scripts/bench.py --runs 300

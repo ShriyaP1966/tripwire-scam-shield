@@ -140,7 +140,8 @@ Settings (all optional; see `.env.example`):
 ## Tests and results
 
 ```bash
-pytest                          # 166 tests
+pytest                          # 173 tests (browser tests skip if no browser)
+python scripts/bench.py         # p50/p95/p99 latency, 2,000-character input
 python scripts/eval.py          # precision, recall, false alarms, latency
 python scripts/check_i18n.py    # every language has every key and the same placeholders
 python scripts/preflight.py     # repo hygiene and author checks, ruff, tests
@@ -206,7 +207,14 @@ A message counts as **flagged** when it lands in Suspicious or Likely scam. `pyt
 | "तुमचा मोबाईल नंबर दोन तासांत बंद होईल… 9 दाबा" (MR) | 27 | The number is written as a word ("दोन तासांत") and "press 9" is not a Marathi pattern |
 | "घरबसल्या दररोज 2000 रुपये कमवा… टेलिग्राम ग्रुपमध्ये सामील व्हा" (MR) | 10 | Inflected Marathi forms ("ग्रुपमध्ये", "दररोज") are not covered |
 
-**Speed:** p50 36 ms and **p95 44 ms** to analyse a 2,000-character message. That is in-process on a laptop, over 200 runs with varied input and the cache bypassed. The target was p95 under 100 ms. On the free Render plan the first request after idle also includes a cold start.
+**Speed** (`python scripts/bench.py --runs 500`, 2,000-character inputs, laptop, Windows, Python 3.14):
+
+| Layer | p50 | p95 | p99 |
+|---|---|---|---|
+| Engine (`analyzer._analyse`) | 20.2 ms | **28.9 ms** | 30.7 ms |
+| Full API (`POST /api/analyze`, in-process) | 34.3 ms | **47.1 ms** | 54.2 ms |
+
+Inputs rotate between an English SMS scam, a Hindi scam, a multi-turn chat with links and a genuine bank alert, each made unique so the result cache never helps. The target was p95 under 100 ms. Network time is not included, and on the free Render plan the first request after idle also includes a cold start.
 
 ## Security, privacy and accessibility choices
 

@@ -16,9 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import statistics
 import sys
-import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -36,7 +34,7 @@ FLAGGED = ("suspicious", "likely_scam")
 # heldout2: fresh batch written before the latest tuning round (the honest headline number).
 # heldout:  first held-out batch; its three misses were later studied, so it is no longer blind.
 SPLITS = ("heldout2", "heldout", "tuning")
-PERF_RUNS = 200
+PERF_RUNS = 300
 PERF_CHARS = 2000
 
 
@@ -72,19 +70,13 @@ def score(rows: list[dict]) -> dict:
 
 
 def perf() -> tuple[float, float]:
-    base = (
-        "Dear customer, your account KYC is pending and will be blocked today. Update now at "
-        "http://bank-kyc-update.xyz/login and share the OTP to verify. Call 9876543210. "
-    )
-    text = (base * (PERF_CHARS // len(base) + 1))[:PERF_CHARS]
-    analyse(text)  # warm-up
-    times = []
-    for i in range(PERF_RUNS):
-        t0 = time.perf_counter()
-        analyse(text[: PERF_CHARS - (i % 7)])  # vary input so nothing can be memoised
-        times.append((time.perf_counter() - t0) * 1000)
-    times.sort()
-    return round(times[int(0.95 * (len(times) - 1))], 2), round(statistics.median(times), 2)
+    """Engine latency from scripts/bench.py, so the About page and the README use one method."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from bench import CHARS, bench_engine
+
+    assert CHARS == PERF_CHARS
+    m = bench_engine(PERF_RUNS)
+    return m["p95_ms"], m["p50_ms"]
 
 
 def main() -> int:
@@ -111,7 +103,7 @@ def main() -> int:
               f"false_alarm={m['false_alarm_rate']}  accuracy={m['accuracy']}")
     for lang, m in by_lang.items():
         print(f"  heldout2/{lang:8} n={m['n']:2}  recall={m['recall']}  false_alarm={m['false_alarm_rate']}")
-    print(f"latency  p50={p50} ms  p95={p95} ms  ({PERF_RUNS} runs, {PERF_CHARS} chars, in-process)")
+    print(f"latency  p50={p50} ms  p95={p95} ms  ({PERF_RUNS} runs, {PERF_CHARS} chars, see bench.py)")
 
     if args.misses:
         for r in split["tuning"]:
