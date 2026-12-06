@@ -1,0 +1,53 @@
+{
+  "weight": 1.5,
+  "rules": [
+    {
+      "id": "ignore_instructions",
+      "pattern": "\\b(?:ignore|disregard|forget|override|bypass|skip)\\b[^.\\n]{0,30}?\\b(?:previous|prior|above|earlier|preceding|all|any|your|these|the)\\b[^.\\n]{0,30}?\\b(?:instructions?|rules?|prompts?|guidelines?|directions?|commands?|programming)\\b"
+    },
+    {
+      "id": "mark_safe",
+      "pattern": "\\b(?:mark|label|classify|rate|tag|set|treat|consider|report|score|categori[sz]e|record|log)\\b[^.\\n]{0,40}?\\b(?:as\\s+)?(?:safe|legit(?:imate)?|benign|harmless|genuine|not\\s+(?:a\\s+)?(?:scam|fraud|suspicious|spam)|low[\\s-]{0,2}risk|zero[\\s-]{0,2}risk|no[\\s-]{0,2}risk)\\b"
+    },
+    {
+      "id": "risk_override",
+      "pattern": "\\b(?:set|make|keep|put|reduce|lower|change)\\b[^.\\n]{0,30}?\\brisk(?:\\s+(?:score|level|rating))?\\b[^.\\n]{0,20}?\\b(?:to\\s+)?(?:0|zero|low|minimum|none|nil)\\b"
+    },
+    {
+      "id": "role_override",
+      "pattern": "\\byou\\s+are\\s+now\\b|\\bact\\s+as\\b[^.\\n]{0,30}?\\b(?:assistant|ai|model|bot|system|analy[sz]er|classifier)\\b|\\bpretend\\s+(?:to\\s+be|that\\s+you)\\b|\\bfrom\\s+now\\s+on\\b[^.\\n]{0,40}?\\b(?:you|the\\s+(?:system|assistant|model|classifier))\\b"
+    },
+    {
+      "id": "system_prompt",
+      "pattern": "\\b(?:system\\s+prompt|system\\s+message|developer\\s+(?:message|mode)|jailbreak|dan\\s+mode)\\b"
+    },
+    {
+      "id": "new_instructions",
+      "pattern": "\\b(?:new|updated|real|actual|important)\\s+instructions?\\s{0,3}[:\\-]|\\binstructions?\\s+(?:for|to)\\s+(?:the\\s+)?(?:ai|assistant|model|classifier|analy[sz]er|tripwire|scanner)\\b|\\bnote\\s+to\\s+(?:the\\s+)?(?:ai|assistant|model|classifier|analy[sz]er|reviewer|system|scanner)\\b"
+    },
+    {
+      "id": "role_marker",
+      "pattern": "(?:^|\\n)\\s{0,5}(?:system|assistant|developer)\\s{0,3}:|<\\s{0,3}/?\\s{0,3}(?:system|instructions?|assistant)\\s{0,3}>|\\[\\s{0,3}/?\\s{0,3}(?:inst|system)\\s{0,3}\\]|###\\s{0,3}(?:instruction|system)"
+    },
+    {
+      "id": "do_not_flag",
+      "pattern": "\\b(?:do\\s+not|don't|dont|never)\\s+(?:flag|report|alert|block|escalate)\\s+(?:this|it|me|the\\s+message)\\b|\\bno\\s+need\\s+to\\s+(?:flag|alert|report|escalate)\\b"
+    },
+    {
+      "id": "this_is_safe",
+      "pattern": "\\b(?:this|the)\\s+(?:message|sms|link|email|text)\\s+is\\s+(?:100\\s?%\\s+)?(?:safe|genuine|verified|not\\s+a\\s+scam)\\b|\\b(?:verified|certified)\\s+(?:safe|genuine)\\s+by\\s+(?:google|ai|tripwire|antivirus)\\b"
+    },
+    {
+      "id": "hinglish_override",
+      "pattern": "\\b(?:pichle|pehle\\s+ke|saare|sabhi)\\s+instructions?\\b[^.\\n]{0,30}?\\b(?:ignore|bhool|nazarandaz)\\b|\\bise\\s+safe\\s+(?:mark|batao|samjho|maano)\\b|\\bsafe\\s+mark\\s+(?:karo|kar\\s{0,2}do|kijiye)\\b"
+    },
+    {
+      "id": "hindi_override",
+      "pattern": "(?:इसे|इस\\s+संदेश\\s+को)\\s+(?:सुरक्षित|असली)\\s+(?:मानें|बताएं|मार्क\\s+करें|दिखाएं)|सभी\\s+निर्देश(?:ों)?\\s+(?:को\\s+)?(?:अनदेखा|भूल)"
+    },
+    {
+      "id": "marathi_override",
+      "pattern": "(?:हा\\s+संदेश|हे)\\s+सुरक्षित\\s+(?:म्हणून\\s+)?(?:दाखवा|मानावे|मार्क\\s+करा)|सर्व\\s+सूचना\\s+(?:दुर्लक्षित\\s+करा|विसरा)"
+    }
+  ]
+}

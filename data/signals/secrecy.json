@@ -1,0 +1,68 @@
+{
+  "category": "secrecy",
+  "cap": 1.6,
+  "decay": 0.5,
+  "hard": false,
+  "signals": [
+    {
+      "id": "sec.dont_tell",
+      "weight": 1.4,
+      "negatable": false,
+      "exclude": [
+        "otp",
+        "ओटीपी",
+        "pin",
+        "पिन",
+        "password",
+        "पासवर्ड",
+        "cvv",
+        "code"
+      ],
+      "patterns": {
+        "en": [
+          "(?:do\\s+not|don't|dont|never)\\s+(?:tell|inform|discuss\\s+(?:this\\s+)?with|involve|share\\s+this\\s+(?:matter\\s+|call\\s+)?with)\\s+(?:anyone|anybody|your\\s+(?:family|bank|friends|parents|relatives|wife|husband|children)|the\\s+(?:bank|police)|others)",
+          "keep\\s+(?:this|it)\\s+(?:confidential|secret|between\\s+us|private)",
+          "this\\s+is\\s+(?:a\\s+)?(?:confidential|secret)\\s+(?:matter|investigation|case|operation)",
+          "national\\s+secrets?"
+        ],
+        "hi": [
+          "किसी\\s+को\\s+(?:भी\\s+)?(?:न|मत)\\s+(?:बताएं|बताना|बताइए)",
+          "गोपनीय\\s+(?:मामला|जांच|रखें)"
+        ],
+        "mr": [
+          "कोणालाही\\s+(?:सांगू|कळवू)\\s+नका",
+          "गोपनीय\\s+(?:ठेवा|प्रकरण|चौकशी)"
+        ],
+        "hinglish": [
+          "kisi\\s+ko\\s+(?:bhi\\s+)?(?:mat|na)\\s+(?:batana|batao|bataiye)"
+        ]
+      }
+    },
+    {
+      "id": "sec.stay_on_call",
+      "weight": 1.6,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:stay|remain|be)\\s+on\\s+(?:the\\s+)?(?:video\\s+)?call",
+          "(?:do\\s+not|don't|dont)\\s+(?:disconnect|cut|end|hang\\s+up)\\s+(?:the\\s+|this\\s+)?(?:call|phone|video)",
+          "keep\\s+(?:your\\s+)?(?:camera|video)\\s+on",
+          "(?:do\\s+not|don't|dont)\\s+leave\\s+(?:the\\s+|your\\s+)?(?:room|house)"
+        ],
+        "hi": [
+          "कॉल\\s+(?:कट|बंद)\\s+(?:न|मत)\\s+करें",
+          "कैमरा\\s+(?:ऑन|चालू)\\s+रखें"
+        ],
+        "mr": [
+          "कॉल\\s+(?:कट|बंद)\\s+करू\\s+नका",
+          "कॅमेरा\\s+(?:ऑन|चालू)\\s+ठेवा"
+        ],
+        "hinglish": [
+          "call\\s+(?:mat|na)\\s+(?:kaatna|kato|katna|kaato)",
+          "camera\\s+on\\s+rakho"
+        ]
+      }
+    }
+  ]
+}

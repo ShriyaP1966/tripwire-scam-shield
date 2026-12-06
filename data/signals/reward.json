@@ -1,0 +1,126 @@
+{
+  "category": "reward",
+  "cap": 2.0,
+  "decay": 0.5,
+  "hard": false,
+  "signals": [
+    {
+      "id": "rew.lottery",
+      "weight": 1.6,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:you\\s+have\\s+|you've\\s+)?won\\s+(?:a\\s+|the\\s+)?(?:lottery|lucky\\s+draw|prize|jackpot|bumper|cash\\s+prize|iphone|car)",
+          "lottery",
+          "lucky\\s+(?:draw|winner|customer)",
+          "kbc\\s+(?:lottery|winner|prize)",
+          "(?:prize|reward)\\s+(?:money|amount)\\s+of",
+          "claim\\s+(?:your\\s+)?(?:prize|reward|gift|cashback)"
+        ],
+        "hi": [
+          "लॉटरी",
+          "इनाम",
+          "लकी\\s+ड्रा",
+          "(?:आपने|आप)[^.\\n]{0,20}जीत(?:े|ा|ी)\\s+(?:है|हैं)"
+        ],
+        "mr": [
+          "लॉटरी",
+          "बक्षीस",
+          "लकी\\s+ड्रॉ",
+          "जिंकल"
+        ],
+        "hinglish": [
+          "lottery\\s+(?:lagi|jeeti|nikli)",
+          "inaam",
+          "jeet\\s+(?:gaye|liya|liye)"
+        ]
+      }
+    },
+    {
+      "id": "rew.cashback",
+      "weight": 0.9,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "cashback\\s+of\\s+(?:rs\\.?|inr|₹)",
+          "(?:free|bonus)\\s+(?:gift|recharge|cash|reward)",
+          "congratulations?",
+          "you\\s+are\\s+(?:selected|eligible|shortlisted)\\s+for\\s+(?:a\\s+)?(?:reward|gift|prize|cashback|bonus|refund)"
+        ],
+        "hi": [
+          "बधाई\\s+हो",
+          "कैशबैक"
+        ],
+        "mr": [
+          "अभिनंदन",
+          "कॅशबॅक"
+        ],
+        "hinglish": [
+          "badhai\\s+ho"
+        ]
+      }
+    },
+    {
+      "id": "rew.returns",
+      "weight": 1.8,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "guaranteed\\s+(?:returns?|profits?|income)",
+          "(?:double|triple)\\s+(?:your\\s+)?(?:money|investment|amount)",
+          "\\d{1,3}\\s?%\\s+(?:daily|weekly|monthly|per\\s+(?:day|week|month))\\s+(?:returns?|profit)",
+          "(?:daily|weekly)\\s+(?:returns?|profits?)\\s+of",
+          "risk[-\\s]free\\s+(?:returns?|investment|trading)",
+          "ipo\\s+allot(?:ment)?\\s+guaranteed",
+          "stock\\s+tips",
+          "vip\\s+(?:trading\\s+|investment\\s+)?group",
+          "(?:trading|investment)\\s+(?:group|app|platform)\\s+(?:link|join)"
+        ],
+        "hi": [
+          "गारंटीड\\s+(?:रिटर्न|मुनाफा)",
+          "पैसा\\s+डबल",
+          "पैसे\\s+दोगुने"
+        ],
+        "mr": [
+          "हमखास\\s+(?:परतावा|नफा)",
+          "पैसे\\s+दुप्पट"
+        ],
+        "hinglish": [
+          "paisa\\s+double",
+          "guaranteed\\s+(?:munafa|profit)"
+        ]
+      }
+    },
+    {
+      "id": "rew.easy_job",
+      "weight": 1.6,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:work|job)\\s+from\\s+home[^.\\n]{0,40}(?:earn|salary|income|daily|per\\s+day)",
+          "earn\\s+(?:up\\s+to\\s+)?(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}\\s?(?:per|a|/)\\s?(?:day|daily|hour|week)",
+          "part[-\\s]time\\s+(?:job|work)[^.\\n]{0,40}(?:earn|daily|per\\s+day|salary|whatsapp|telegram)",
+          "(?:like|rate|review|subscribe)\\s+(?:youtube\\s+)?(?:videos?|hotels?|products?|reviews?|channels?)\\s+(?:and|&|to)\\s+earn",
+          "simple\\s+(?:online\\s+)?tasks?\\s+(?:and|&|to)\\s+earn",
+          "no\\s+(?:experience|interview|qualification)\\s+(?:needed|required)"
+        ],
+        "hi": [
+          "घर\\s+बैठे\\s+(?:कमाएं|कमाई)",
+          "पार्ट\\s+टाइम\\s+(?:जॉब|नौकरी)"
+        ],
+        "mr": [
+          "घरबसल्या\\s+(?:कमवा|कमाई)",
+          "पार्ट\\s+टाइम\\s+(?:जॉब|नोकरी)"
+        ],
+        "hinglish": [
+          "ghar\\s+baithe\\s+(?:kamaye|kamao|kamai)",
+          "roz\\s+(?:ka\\s+)?[\\d,]{1,6}\\s+(?:kamaye|kamao)"
+        ]
+      }
+    }
+  ]
+}

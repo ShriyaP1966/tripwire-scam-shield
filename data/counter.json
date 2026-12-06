@@ -1,0 +1,72 @@
+{
+  "rules": [
+    {
+      "id": "ce.safety_notice",
+      "type": "pattern",
+      "weight": 0.9,
+      "patterns": {
+        "en": [
+          "(?:never|do\\s+not|don't|dont)\\s+(?:share|disclose|tell|give)[^.\\n]{0,30}(?:otp|pin|cvv|password|code)",
+          "(?:bank|we|sbi|hdfc|icici)\\s+(?:will\\s+)?never\\s+(?:ask|call|request)",
+          "not\\s+(?:you|done\\s+by\\s+you)\\s{0,2}\\??\\s{0,2}(?:call|report|sms|contact|block)"
+        ],
+        "hi": [
+          "(?:ओटीपी|otp|पिन|पासवर्ड)[^.\\n]{0,25}(?:न|मत)\\s+(?:बताएं|शेयर|दें|करें)",
+          "साझा\\s+न\\s+करें"
+        ],
+        "mr": [
+          "(?:ओटीपी|otp|पिन|पासवर्ड)[^.\\n]{0,25}(?:सांगू|शेअर\\s+करू|देऊ)\\s+नका"
+        ],
+        "hinglish": [
+          "otp\\s+kisi\\s+ko\\s+(?:bhi\\s+)?(?:mat|na)"
+        ]
+      }
+    },
+    {
+      "id": "ce.transaction_alert",
+      "type": "pattern",
+      "weight": 0.8,
+      "requires_no_urls": true,
+      "requires_no_hard": true,
+      "requires_no_risk_categories": [
+        "threat",
+        "reward",
+        "secrecy"
+      ],
+      "patterns": {
+        "en": [
+          "(?:rs\\.?|inr|₹)\\s?[\\d,.]{1,12}\\s+(?:has\\s+been\\s+|is\\s+|was\\s+)?(?:debited|credited|spent|withdrawn|received|paid)",
+          "(?:debited|credited|spent|withdrawn)\\s+(?:with\\s+|by\\s+|for\\s+)?(?:rs\\.?|inr|₹)",
+          "(?:a/c|acct|account|card)\\s+(?:no\\.?\\s+)?(?:x{1,8}|\\*{1,8})\\d{2,6}",
+          "avl\\.?\\s+bal",
+          "available\\s+balance",
+          "is\\s+(?:your\\s+)?(?:otp|one\\s+time\\s+password|verification\\s+code)",
+          "(?:otp|verification\\s+code)\\s+(?:for|to)\\s+(?:login|txn|transaction|verify)"
+        ],
+        "hi": [
+          "(?:खाते|खाता|कार्ड)[^.\\n]{0,30}(?:डेबिट|क्रेडिट|जमा)\\s+(?:किए|किया|हुए|हुआ)"
+        ],
+        "mr": [
+          "(?:खात्यातून|खात्यात|कार्ड)[^.\\n]{0,30}(?:डेबिट|क्रेडिट|जमा)\\s+(?:झाले|केले)"
+        ],
+        "hinglish": []
+      }
+    },
+    {
+      "id": "ce.official_domain",
+      "type": "official_urls",
+      "weight": 1.0
+    },
+    {
+      "id": "ce.public_helpline",
+      "type": "known_numbers",
+      "weight": 0.3,
+      "numbers": [
+        "1930",
+        "112",
+        "14422",
+        "155260"
+      ]
+    }
+  ]
+}

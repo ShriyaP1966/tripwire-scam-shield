@@ -1,0 +1,178 @@
+{
+  "category": "pretext",
+  "cap": 1.8,
+  "decay": 0.5,
+  "hard": false,
+  "signals": [
+    {
+      "id": "pre.kyc",
+      "weight": 1.4,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "kyc\\s+(?:is\\s+|has\\s+)?(?:expired|pending|incomplete|not\\s+updated|update|verification|suspended|blocked)",
+          "(?:update|complete|verify)\\s+(?:your\\s+)?(?:e-?kyc|kyc)",
+          "pan\\s+(?:card\\s+)?(?:is\\s+)?(?:not\\s+linked|not\\s+updated|expired)",
+          "(?:link|update)\\s+(?:your\\s+)?(?:pan|aadhaa?r)\\s+(?:to|with)\\s+(?:avoid|your\\s+account)"
+        ],
+        "hi": [
+          "केवाईसी",
+          "kyc\\s+(?:अपडेट|पूरा)"
+        ],
+        "mr": [
+          "केवायसी",
+          "kyc\\s+(?:अपडेट|पूर्ण)"
+        ],
+        "hinglish": [
+          "kyc\\s+(?:update|pending)\\s+(?:karo|kare|kijiye|hai)"
+        ]
+      }
+    },
+    {
+      "id": "pre.sim_block",
+      "weight": 1.4,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:sim|mobile\\s+(?:number|connection|service)s?)\\s+(?:card\\s+)?(?:will\\s+be|is\\s+being)\\s+(?:blocked|deactivated|disconnected|suspended)",
+          "(?:trai|dot|department\\s+of\\s+telecom(?:munications)?)[^.\\n]{0,40}(?:block|disconnect|suspend|deactivate)",
+          "press\\s+\\d\\s+to\\s+(?:speak|talk|connect)"
+        ],
+        "hi": [
+          "सिम\\s+(?:कार्ड\\s+)?(?:बंद|ब्लॉक)"
+        ],
+        "mr": [
+          "सिम\\s+(?:कार्ड\\s+)?(?:बंद|ब्लॉक)"
+        ],
+        "hinglish": [
+          "sim\\s+(?:band|block)\\s+ho"
+        ]
+      }
+    },
+    {
+      "id": "pre.parcel",
+      "weight": 1.3,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:parcel|package|shipment|courier|consignment)[^.\\n]{0,30}(?:on\\s+hold|held|could\\s+not\\s+be\\s+delivered|undelivered|failed|returned|seized|stuck)",
+          "(?:incomplete|invalid|incorrect|wrong)\\s+(?:address|house\\s+number|pin\\s?code)",
+          "(?:update|confirm|re-?enter)\\s+(?:your\\s+)?(?:delivery\\s+|shipping\\s+)?address",
+          "(?:illegal|prohibited|suspicious)\\s+(?:items?|goods|substances?)[^.\\n]{0,30}(?:parcel|package|shipment)",
+          "(?:parcel|package)[^.\\n]{0,40}(?:drugs|passports?|mdma|narcotics)"
+        ],
+        "hi": [
+          "पार्सल[^.\\n]{0,30}(?:रोका|रुका|होल्ड|जब्त)",
+          "पता\\s+(?:अधूरा|गलत)"
+        ],
+        "mr": [
+          "पार्सल[^.\\n]{0,30}(?:थांबव|अडक|होल्ड|जप्त)",
+          "पत्ता\\s+(?:अपूर्ण|चुकीचा)"
+        ],
+        "hinglish": [
+          "parcel[^.\\n]{0,20}(?:ruk|hold|atak)"
+        ]
+      }
+    },
+    {
+      "id": "pre.bill",
+      "weight": 1.3,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:electricity|power|light)\\s+bill[^.\\n]{0,40}(?:not\\s+(?:been\\s+)?(?:updated|paid|received)|pending|overdue|unpaid)",
+          "(?:previous|last)\\s+month(?:'s)?\\s+bill\\s+(?:was\\s+|is\\s+)?not\\s+updated",
+          "contact\\s+(?:the\\s+|our\\s+)?(?:electricity|power)\\s+(?:officer|office|department)"
+        ],
+        "hi": [
+          "बिजली\\s+बिल[^.\\n]{0,30}(?:अपडेट\\s+नहीं|बकाया|जमा\\s+नहीं)"
+        ],
+        "mr": [
+          "वीज\\s+बिल[^.\\n]{0,30}(?:अपडेट\\s+नाही|थकबाकी|भरले\\s+नाही|भरलेले\\s+नाही)"
+        ],
+        "hinglish": [
+          "bijli\\s+(?:ka\\s+)?bill[^.\\n]{0,20}(?:update\\s+nahi|pending|baki)"
+        ]
+      }
+    },
+    {
+      "id": "pre.refund",
+      "weight": 1.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:refund|tax\\s+refund|excess\\s+(?:payment|charge))[^.\\n]{0,30}(?:approved|initiated|pending|processed)[^.\\n]{0,40}(?:click|link|verify|submit|update|details)",
+          "(?:claim|receive|get|process|release)\\s+(?:your\\s+|the\\s+)?refund",
+          "(?:wrongly|mistakenly|accidentally)\\s+(?:transferred|sent|credited|paid)",
+          "(?:sent|transferred|credited)\\s+(?:you\\s+)?(?:the\\s+)?(?:money|amount)[^.\\n]{0,20}(?:by\\s+mistake|wrongly)",
+          "(?:please\\s+)?(?:return|send\\s+back)\\s+(?:the\\s+|my\\s+)?(?:money|amount)"
+        ],
+        "hi": [
+          "रिफंड[^.\\n]{0,30}(?:क्लिक|लिंक)",
+          "गलती\\s+से\\s+(?:पैसे|भेज|ट्रांसफर)"
+        ],
+        "mr": [
+          "परतावा[^.\\n]{0,30}(?:क्लिक|लिंक)",
+          "चुकून\\s+(?:पैसे|पाठव|ट्रान्सफर)"
+        ],
+        "hinglish": [
+          "galti\\s+se\\s+(?:paise|bhej|transfer)"
+        ]
+      }
+    },
+    {
+      "id": "pre.loan",
+      "weight": 1.3,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "instant\\s+(?:personal\\s+)?loan",
+          "loan\\s+(?:approved|sanctioned)\\s+(?:without|with\\s+no)\\s+(?:documents|cibil|credit\\s+check)",
+          "pre-?approved\\s+loan[^.\\n]{0,40}(?:click|link|fee|charge)",
+          "(?:morphed|edited|obscene)\\s+(?:photos?|pictures?|images?)",
+          "(?:send|share)\\s+(?:it\\s+)?(?:to|with)\\s+(?:all\\s+)?your\\s+contacts",
+          "(?:repay|pay)\\s+(?:now\\s+)?or\\s+(?:we\\s+will|your\\s+photos)"
+        ],
+        "hi": [
+          "तुरंत\\s+लोन",
+          "फोटो\\s+(?:वायरल|कॉन्टैक्ट)"
+        ],
+        "mr": [
+          "तात्काळ\\s+कर्ज",
+          "फोटो\\s+व्हायरल"
+        ],
+        "hinglish": [
+          "photo\\s+viral\\s+kar\\s+(?:denge|dunga|denge)",
+          "instant\\s+loan"
+        ]
+      }
+    },
+    {
+      "id": "pre.job_offer",
+      "weight": 1.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:you\\s+are|you've\\s+been|you\\s+have\\s+been)\\s+(?:selected|shortlisted|hired)\\s+(?:for|as)",
+          "(?:offer|appointment|joining)\\s+letter[^.\\n]{0,40}(?:fee|pay|deposit|charges?)"
+        ],
+        "hi": [
+          "आपका\\s+(?:चयन|सिलेक्शन)"
+        ],
+        "mr": [
+          "तुमची\\s+निवड"
+        ],
+        "hinglish": [
+          "aapka\\s+(?:selection|chayan)\\s+ho"
+        ]
+      }
+    }
+  ]
+}

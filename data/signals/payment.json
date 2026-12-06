@@ -1,0 +1,134 @@
+{
+  "category": "payment",
+  "cap": 3.0,
+  "decay": 0.5,
+  "hard": true,
+  "signals": [
+    {
+      "id": "pay.fee",
+      "weight": 2.0,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:pay|deposit|transfer|send)[^.\\n]{0,30}(?:processing|registration|clearance|customs|verification|security|activation|release|delivery|redelivery|re-delivery|insurance|stamp\\s+duty|file|documentation|joining|training|kit|onboarding|unlock|withdrawal)\\s+(?:fee|fees|charges?|amount|deposit)",
+          "(?:processing|registration|clearance|verification|activation|release|redelivery|joining|training|onboarding|withdrawal)\\s+(?:fee|fees|charges?)\\s+(?:of\\s+)?(?:rs\\.?|inr|₹)",
+          "refundable\\s+(?:deposit|amount|fee)",
+          "(?:security|token)\\s+(?:deposit|amount)\\s+(?:of\\s+)?(?:rs\\.?|inr|₹)"
+        ],
+        "hi": [
+          "(?:प्रोसेसिंग|रजिस्ट्रेशन|पंजीकरण|सत्यापन|डिलीवरी|कस्टम)\\s+(?:फीस|शुल्क|चार्ज)",
+          "रिफंडेबल"
+        ],
+        "mr": [
+          "(?:प्रोसेसिंग|नोंदणी|पडताळणी|डिलिव्हरी|कस्टम)\\s+(?:फी|शुल्क)"
+        ],
+        "hinglish": [
+          "(?:processing|registration|delivery|joining)\\s+(?:fee|charge)\\s+(?:bharo|bhejo|pay\\s+karo|dena\\s+hoga|dena\\s+padega)"
+        ]
+      }
+    },
+    {
+      "id": "pay.safe_account",
+      "weight": 2.4,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "safe\\s+(?:account|custody)",
+          "(?:rbi|government|secure|secret|verification)\\s+(?:account|wallet)\\s+(?:for\\s+)?(?:verification|safe\\s?keeping|checking)",
+          "transfer\\s+(?:all\\s+)?(?:your\\s+)?(?:money|funds|savings|balance)\\s+(?:to|into)",
+          "(?:funds?|money)\\s+(?:will\\s+be\\s+)?(?:returned|refunded)\\s+after\\s+(?:verification|investigation)"
+        ],
+        "hi": [
+          "सुरक्षित\\s+खाते",
+          "पैसे\\s+(?:ट्रांसफर|जमा)\\s+करें"
+        ],
+        "mr": [
+          "सुरक्षित\\s+खात्यात",
+          "पैसे\\s+(?:ट्रान्सफर|जमा)\\s+करा"
+        ],
+        "hinglish": [
+          "safe\\s+account\\s+(?:me|mein)",
+          "paise\\s+(?:transfer|jama)\\s+(?:karo|kar\\s+do)"
+        ]
+      }
+    },
+    {
+      "id": "pay.collect",
+      "weight": 2.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "scan\\s+(?:the\\s+|this\\s+)?(?:qr|code)[^.\\n]{0,20}(?:to\\s+)?(?:receive|get|claim|credit)",
+          "(?:enter|use)\\s+(?:your\\s+)?(?:upi\\s+)?pin\\s+to\\s+(?:receive|get|claim|accept)",
+          "(?:accept|approve)\\s+(?:the\\s+|my\\s+)?(?:collect|payment)\\s+request\\s+to\\s+(?:receive|get)"
+        ],
+        "hi": [
+          "पैसे\\s+(?:पाने|प्राप्त\\s+करने)\\s+के\\s+लिए[^.\\n]{0,20}(?:पिन|क्यूआर|स्कैन)"
+        ],
+        "mr": [
+          "पैसे\\s+(?:मिळवण्यासाठी|मिळण्यासाठी)[^.\\n]{0,20}(?:पिन|क्यूआर|स्कॅन)"
+        ],
+        "hinglish": [
+          "paise\\s+(?:paane|lene)\\s+ke\\s+liye[^.\\n]{0,15}(?:pin|scan|qr)"
+        ]
+      }
+    },
+    {
+      "id": "pay.giftcard_crypto",
+      "weight": 1.4,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "gift\\s+cards?",
+          "google\\s+play\\s+(?:card|code|voucher|recharge)",
+          "itunes\\s+card",
+          "(?:bitcoin|btc|usdt|crypto(?:currency)?|tether)\\s+(?:wallet|address|payment|transfer|deposit)",
+          "(?:pay|send|deposit)\\s+(?:in|via|through)\\s+(?:bitcoin|btc|usdt|crypto)"
+        ],
+        "hi": [
+          "गिफ्ट\\s+कार्ड",
+          "क्रिप्टो"
+        ],
+        "mr": [
+          "गिफ्ट\\s+कार्ड",
+          "क्रिप्टो"
+        ],
+        "hinglish": [
+          "gift\\s+card\\s+(?:bhejo|kharido)"
+        ]
+      }
+    },
+    {
+      "id": "pay.transfer_demand",
+      "weight": 1.5,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:pay|transfer|send|deposit)\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,12}",
+          "(?:pay|transfer|send|deposit)\\s+(?:the\\s+)?(?:amount|money|payment|fine|penalty)\\s+(?:to|on|via|immediately|now)",
+          "(?:pay|send)\\s+(?:via|through|on)\\s+(?:upi|gpay|phonepe|paytm|google\\s+pay)",
+          "(?:pay|clear)\\s+(?:the\\s+)?(?:fine|penalty)"
+        ],
+        "hi": [
+          "(?:भुगतान|पेमेंट)\\s+करें",
+          "पैसे\\s+भेजें",
+          "₹\\s?[\\d,]{1,12}\\s+(?:भेजें|जमा\\s+करें)",
+          "जुर्माना\\s+(?:भरें|जमा)"
+        ],
+        "mr": [
+          "(?:भरणा|पेमेंट)\\s+करा",
+          "पैसे\\s+पाठवा",
+          "दंड\\s+भरा"
+        ],
+        "hinglish": [
+          "(?:paise|payment|amount)\\s+(?:bhejo|bhej\\s+do|transfer\\s+karo|kar\\s+do)"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "category": "urgency",
+  "cap": 1.4,
+  "decay": 0.5,
+  "hard": false,
+  "signals": [
+    {
+      "id": "urg.deadline",
+      "weight": 0.9,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "within\\s+\\d{1,3}\\s+(?:hours?|hrs?|minutes?|mins?|days?)",
+          "in\\s+the\\s+next\\s+\\d{1,3}\\s+(?:hours?|hrs?|minutes?|mins?)",
+          "before\\s+(?:midnight|tonight|\\d{1,2}(?::\\d{2})?\\s?(?:am|pm))",
+          "by\\s+(?:today|tonight|end\\s+of\\s+(?:the\\s+)?day)",
+          "expires?\\s+(?:today|tonight|soon|in\\s+\\d{1,3})"
+        ],
+        "hi": [
+          "\\d{1,3}\\s+(?:घंटे|घंटों|मिनट)\\s+(?:में|के\\s+अंदर|के\\s+भीतर)",
+          "आज\\s+ही",
+          "आज\\s+रात\\s+तक"
+        ],
+        "mr": [
+          "\\d{1,3}\\s+(?:तासांत|तासात|तासांच्या\\s+आत|मिनिटांत|मिनिटात)",
+          "आजच",
+          "आज\\s+रात्रीपर्यंत"
+        ],
+        "hinglish": [
+          "\\d{1,3}\\s+(?:ghante|ghanto|minute|min)\\s+(?:me|mein|ke\\s+andar)",
+          "aaj\\s+hi"
+        ]
+      }
+    },
+    {
+      "id": "urg.immediate",
+      "weight": 0.7,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "immediately",
+          "urgent(?:ly)?",
+          "right\\s+now",
+          "asap",
+          "act\\s+now",
+          "last\\s+(?:chance|warning|reminder|date)",
+          "final\\s+(?:notice|warning|reminder)"
+        ],
+        "hi": [
+          "तुरंत",
+          "तत्काल",
+          "फ़ौरन",
+          "फौरन",
+          "अंतिम\\s+(?:चेतावनी|मौका|सूचना)",
+          "जल्दी\\s+करें"
+        ],
+        "mr": [
+          "ताबडतोब",
+          "लगेच",
+          "त्वरित",
+          "तातडीने",
+          "शेवटची\\s+(?:संधी|सूचना)"
+        ],
+        "hinglish": [
+          "turant",
+          "jaldi\\s+(?:karo|kare|kijiye)",
+          "fauran",
+          "abhi\\s+ke\\s+abhi"
+        ]
+      }
+    }
+  ]
+}

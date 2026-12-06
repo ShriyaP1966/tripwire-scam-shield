@@ -1,0 +1,52 @@
+{
+  "fields": {
+    "persona": [
+      "general",
+      "student",
+      "professional",
+      "senior",
+      "business"
+    ],
+    "expecting": [
+      "none",
+      "parcel",
+      "job",
+      "refund",
+      "payment"
+    ],
+    "known_sender": [
+      "unsure",
+      "yes",
+      "no"
+    ],
+    "already": [
+      "nothing",
+      "clicked",
+      "replied",
+      "shared_otp",
+      "installed_app",
+      "paid",
+      "remote_access"
+    ]
+  },
+  "defaults": {
+    "persona": "general",
+    "expecting": "none",
+    "known_sender": "unsure",
+    "already": "nothing"
+  },
+  "modifiers": [
+    {
+      "id": "ctx.unknown_sender",
+      "field": "known_sender",
+      "value": "no",
+      "weight": 0.3
+    },
+    {
+      "id": "ctx.known_sender",
+      "field": "known_sender",
+      "value": "yes",
+      "weight": -0.4
+    }
+  ]
+}

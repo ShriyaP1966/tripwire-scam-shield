@@ -1,0 +1,96 @@
+{
+  "category": "remote_access",
+  "cap": 2.5,
+  "decay": 0.5,
+  "hard": true,
+  "signals": [
+    {
+      "id": "ra.app",
+      "weight": 2.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:download|install|open|use)\\s+(?:the\\s+)?(?:anydesk|any\\s+desk|teamviewer|team\\s+viewer|quick\\s?support|rustdesk|airdroid|ultraviewer|zoho\\s+assist)",
+          "(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid|ultraviewer)\\s+(?:app|code|id|number)"
+        ],
+        "hi": [
+          "एनीडेस्क",
+          "टीमव्यूअर"
+        ],
+        "mr": [
+          "एनीडेस्क",
+          "टीमव्ह्यूअर"
+        ],
+        "hinglish": [
+          "(?:anydesk|teamviewer)[^.\\n]{0,15}(?:download|install)\\s+(?:karo|kijiye|kar\\s+lo)"
+        ]
+      }
+    },
+    {
+      "id": "ra.screen_share",
+      "weight": 1.6,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "share\\s+(?:your\\s+)?screen",
+          "screen[-\\s]shar(?:e|ing)",
+          "remote\\s+(?:access|control)"
+        ],
+        "hi": [
+          "स्क्रीन\\s+शेयर"
+        ],
+        "mr": [
+          "स्क्रीन\\s+शेअर"
+        ],
+        "hinglish": [
+          "screen\\s+share\\s+(?:karo|kijiye|kar\\s+do)"
+        ]
+      }
+    },
+    {
+      "id": "ra.apk",
+      "weight": 2.0,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:download|install)\\s+(?:this\\s+|the\\s+|our\\s+)?(?:apk|app\\s+file)",
+          "[a-z0-9_-]{1,40}\\.apk"
+        ],
+        "hi": [
+          "एपीके"
+        ],
+        "mr": [
+          "एपीके"
+        ],
+        "hinglish": [
+          "apk\\s+(?:download|install)\\s+(?:karo|kare|kijiye)"
+        ]
+      }
+    },
+    {
+      "id": "ra.install_app",
+      "weight": 0.8,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "install\\s+(?:this|the|our|below)\\s+app",
+          "download\\s+(?:this|the)\\s+app\\s+(?:from\\s+(?:this|the)\\s+link|now)"
+        ],
+        "hi": [
+          "ऐप\\s+(?:डाउनलोड|इंस्टॉल)\\s+करें"
+        ],
+        "mr": [
+          "ॲप\\s+(?:डाउनलोड|इन्स्टॉल)\\s+करा",
+          "अ‍ॅप\\s+(?:डाउनलोड|इन्स्टॉल)\\s+करा"
+        ],
+        "hinglish": [
+          "app\\s+(?:download|install)\\s+(?:karo|kijiye|kar\\s+lo)"
+        ]
+      }
+    }
+  ]
+}

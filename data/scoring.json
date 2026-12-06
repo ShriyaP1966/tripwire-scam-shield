@@ -1,0 +1,27 @@
+{
+  "prior": -2.2,
+  "bands": [
+    {
+      "id": "likely_scam",
+      "min_score": 70
+    },
+    {
+      "id": "suspicious",
+      "min_score": 40
+    },
+    {
+      "id": "no_strong_signs",
+      "min_score": 0
+    }
+  ],
+  "insufficient": {
+    "min_words": 6,
+    "min_letters": 12
+  },
+  "counter_cap": 1.6,
+  "hard_demand_counter_cap": 0.0,
+  "borderline_margin": 8,
+  "ledger_decimals": 3,
+  "score_floor": 1,
+  "score_ceiling": 99
+}

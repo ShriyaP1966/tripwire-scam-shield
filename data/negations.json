@@ -1,0 +1,56 @@
+{
+  "before": {
+    "en": [
+      "never",
+      "do\\s+not",
+      "don't",
+      "dont",
+      "not\\s+to",
+      "nobody",
+      "no\\s+one",
+      "will\\s+not",
+      "won't",
+      "doesn't",
+      "does\\s+not",
+      "refuse\\s+to",
+      "avoid"
+    ],
+    "hi": [
+      "कभी\\s+(?:भी\\s+)?(?:न|नहीं)",
+      "मत"
+    ],
+    "mr": [
+      "कधीही",
+      "कधीच"
+    ],
+    "hinglish": [
+      "kabhi\\s+(?:bhi\\s+)?(?:mat|na|nahi)"
+    ]
+  },
+  "within": {
+    "hi": [
+      "न",
+      "मत",
+      "नहीं"
+    ],
+    "hinglish": [
+      "mat",
+      "na",
+      "nahi"
+    ]
+  },
+  "after": {
+    "hi": [
+      "^\\s{0,2}(?:न|नहीं)(?!\\s{0,2}तो)"
+    ],
+    "mr": [
+      "^\\s{0,2}(?:नका|नये|नाही)"
+    ],
+    "hinglish": [
+      "^\\s{0,2}(?:mat|nahi)(?!\\s{0,2}to)"
+    ]
+  },
+  "window_before_chars": 45,
+  "window_after_chars": 15,
+  "clause_breaks": ".!?\n।,;:"
+}

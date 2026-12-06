@@ -1,0 +1,27 @@
+{
+  "category": "email",
+  "cap": 2.2,
+  "decay": 0.6,
+  "rules": {
+    "reply_to_mismatch": 1.0,
+    "return_path_mismatch": 0.5,
+    "auth_fail": 1.4,
+    "display_name_brand_mismatch": 1.6
+  },
+  "free_mail_domains": [
+    "gmail.com",
+    "yahoo.com",
+    "yahoo.co.in",
+    "outlook.com",
+    "hotmail.com",
+    "rediffmail.com",
+    "proton.me",
+    "protonmail.com",
+    "aol.com",
+    "icloud.com",
+    "zoho.com",
+    "mail.com",
+    "gmx.com",
+    "yandex.com"
+  ]
+}

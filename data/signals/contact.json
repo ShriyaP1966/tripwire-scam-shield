@@ -1,0 +1,82 @@
+{
+  "category": "contact",
+  "cap": 1.2,
+  "decay": 0.5,
+  "hard": false,
+  "signals": [
+    {
+      "id": "con.click_link",
+      "weight": 0.7,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "click\\s+(?:on\\s+)?(?:the\\s+|this\\s+|below\\s+)?(?:link|here|url|button)",
+          "(?:visit|open|tap)\\s+(?:on\\s+)?(?:the\\s+|this\\s+|below\\s+)?(?:link|url)",
+          "(?:log\\s?in|sign\\s?in|verify)\\s+(?:here|now|via\\s+(?:the\\s+)?link|using\\s+(?:the\\s+)?link)"
+        ],
+        "hi": [
+          "लिंक\\s+पर\\s+क्लिक",
+          "नीचे\\s+दिए\\s+(?:गए\\s+)?लिंक"
+        ],
+        "mr": [
+          "लिंकवर\\s+क्लिक",
+          "खालील\\s+लिंक"
+        ],
+        "hinglish": [
+          "link\\s+(?:pe|par)\\s+click"
+        ]
+      }
+    },
+    {
+      "id": "con.move_channel",
+      "weight": 0.8,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:whatsapp|telegram|message|contact|call)\\s+(?:me|us)\\s+(?:on|at|via)",
+          "(?:join|add)\\s+(?:our\\s+|the\\s+|this\\s+)?(?:telegram|whatsapp)\\s+(?:group|channel)",
+          "call\\s+(?:this|the\\s+below|our|the\\s+given)\\s+(?:number|helpline)\\s+(?:immediately|now|urgently)"
+        ],
+        "hi": [
+          "व्हाट्सएप\\s+(?:करें|पर\\s+संपर्क)",
+          "टेलीग्राम\\s+(?:ग्रुप|चैनल)"
+        ],
+        "mr": [
+          "व्हॉट्सॲप\\s+(?:करा|वर\\s+संपर्क)",
+          "टेलिग्राम\\s+(?:ग्रुप|चॅनेल)"
+        ],
+        "hinglish": [
+          "whatsapp\\s+(?:karo|kijiye)"
+        ]
+      }
+    },
+    {
+      "id": "con.new_number",
+      "weight": 1.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:this\\s+is\\s+)?my\\s+new\\s+number",
+          "(?:lost|broke|changed)\\s+my\\s+(?:phone|number)",
+          "(?:mum|mom|dad|papa|mummy|beta|son|daughter|uncle|aunty)[^.\\n]{0,20}(?:accident|hospital|police\\s+station|in\\s+trouble|stuck)",
+          "need\\s+(?:money|(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}|\\d{3,6})\\s+(?:urgently|immediately|right\\s+now|asap)"
+        ],
+        "hi": [
+          "मेरा\\s+नया\\s+नंबर",
+          "(?:एक्सीडेंट|दुर्घटना|अस्पताल)[^.\\n]{0,20}(?:पैसे|तुरंत)"
+        ],
+        "mr": [
+          "माझा\\s+नवीन\\s+नंबर",
+          "(?:अपघात|हॉस्पिटल|दवाखान)[^.\\n]{0,20}(?:पैसे|लगेच)"
+        ],
+        "hinglish": [
+          "mera\\s+naya\\s+number",
+          "paise\\s+(?:chahiye|bhejo)\\s+(?:urgent|jaldi|abhi)"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "devanagari_ratio": 0.25,
+  "markers": {
+    "mr": [
+      "आहे",
+      "आहेत",
+      "नाही",
+      "किंवा",
+      "तुमचे",
+      "तुमच्या",
+      "तुमचा",
+      "करा",
+      "होईल",
+      "झाले",
+      "आपले",
+      "आणि",
+      "खाते",
+      "नका",
+      "मध्ये",
+      "साठी"
+    ],
+    "hi": [
+      "है",
+      "हैं",
+      "नहीं",
+      "और",
+      "आपका",
+      "आपके",
+      "आपकी",
+      "करें",
+      "होगा",
+      "जाएगा",
+      "किया",
+      "में",
+      "के",
+      "लिए",
+      "खाता"
+    ],
+    "hinglish": [
+      "aapka",
+      "aapke",
+      "aapki",
+      "karo",
+      "kijiye",
+      "paisa",
+      "paise",
+      "bhejo",
+      "hai",
+      "nahi",
+      "turant",
+      "kisi",
+      "mat",
+      "batana",
+      "khata",
+      "jayega",
+      "hoga",
+      "abhi",
+      "jaldi",
+      "aap",
+      "kar",
+      "ke",
+      "liye",
+      "mein"
+    ]
+  },
+  "hinglish_min_markers": 3,
+  "ui_language_for": {
+    "en": "en",
+    "hi": "hi",
+    "mr": "mr",
+    "hinglish": "hi"
+  }
+}

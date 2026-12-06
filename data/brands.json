@@ -1,0 +1,625 @@
+{
+  "brands": [
+    {
+      "id": "sbi",
+      "name": "State Bank of India",
+      "kind": "bank",
+      "official_domains": [
+        "sbi.co.in",
+        "onlinesbi.sbi",
+        "sbi.bank.in",
+        "onlinesbi.com",
+        "sbicard.com",
+        "yonosbi.com"
+      ],
+      "aliases": [
+        "sbi",
+        "state\\s+bank(?:\\s+of\\s+india)?",
+        "yono",
+        "एसबीआई",
+        "स्टेट\\s+बैंक"
+      ]
+    },
+    {
+      "id": "hdfc",
+      "name": "HDFC Bank",
+      "kind": "bank",
+      "official_domains": [
+        "hdfcbank.com",
+        "hdfc.bank.in",
+        "hdfcbank.bank.in",
+        "hdfc.com"
+      ],
+      "aliases": [
+        "hdfc",
+        "एचडीएफसी"
+      ]
+    },
+    {
+      "id": "icici",
+      "name": "ICICI Bank",
+      "kind": "bank",
+      "official_domains": [
+        "icicibank.com",
+        "icici.bank.in",
+        "icicibank.bank.in",
+        "icicidirect.com"
+      ],
+      "aliases": [
+        "icici",
+        "आईसीआईसीआई"
+      ]
+    },
+    {
+      "id": "axis",
+      "name": "Axis Bank",
+      "kind": "bank",
+      "official_domains": [
+        "axisbank.com",
+        "axis.bank.in",
+        "axisbank.bank.in"
+      ],
+      "aliases": [
+        "axis\\s+bank",
+        "एक्सिस\\s+बैंक"
+      ]
+    },
+    {
+      "id": "kotak",
+      "name": "Kotak Mahindra Bank",
+      "kind": "bank",
+      "official_domains": [
+        "kotak.com",
+        "kotak.bank.in",
+        "kotakbank.bank.in"
+      ],
+      "aliases": [
+        "kotak",
+        "कोटक"
+      ]
+    },
+    {
+      "id": "pnb",
+      "name": "Punjab National Bank",
+      "kind": "bank",
+      "official_domains": [
+        "pnbindia.in",
+        "pnb.bank.in",
+        "pnb.co.in"
+      ],
+      "aliases": [
+        "pnb",
+        "punjab\\s+national\\s+bank",
+        "पंजाब\\s+नेशनल"
+      ]
+    },
+    {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "official_domains": [
+        "bankofbaroda.in",
+        "bankofbaroda.com",
+        "bankofbaroda.bank.in",
+        "bob.bank.in"
+      ],
+      "aliases": [
+        "bank\\s+of\\s+baroda",
+        "बैंक\\s+ऑफ\\s+बड़ौदा"
+      ]
+    },
+    {
+      "id": "canara",
+      "name": "Canara Bank",
+      "kind": "bank",
+      "official_domains": [
+        "canarabank.com",
+        "canarabank.bank.in",
+        "canarabank.in"
+      ],
+      "aliases": [
+        "canara\\s+bank",
+        "केनरा"
+      ]
+    },
+    {
+      "id": "union",
+      "name": "Union Bank of India",
+      "kind": "bank",
+      "official_domains": [
+        "unionbankofindia.co.in",
+        "unionbankofindia.bank.in"
+      ],
+      "aliases": [
+        "union\\s+bank"
+      ]
+    },
+    {
+      "id": "boi",
+      "name": "Bank of India",
+      "kind": "bank",
+      "official_domains": [
+        "bankofindia.co.in",
+        "bankofindia.bank.in",
+        "boi.bank.in"
+      ],
+      "aliases": [
+        "bank\\s+of\\s+india"
+      ]
+    },
+    {
+      "id": "idfc",
+      "name": "IDFC FIRST Bank",
+      "kind": "bank",
+      "official_domains": [
+        "idfcfirstbank.com",
+        "idfcfirst.bank.in"
+      ],
+      "aliases": [
+        "idfc"
+      ]
+    },
+    {
+      "id": "yesbank",
+      "name": "Yes Bank",
+      "kind": "bank",
+      "official_domains": [
+        "yesbank.in",
+        "yesbank.bank.in"
+      ],
+      "aliases": [
+        "yes\\s+bank"
+      ]
+    },
+    {
+      "id": "indusind",
+      "name": "IndusInd Bank",
+      "kind": "bank",
+      "official_domains": [
+        "indusind.com",
+        "indusind.bank.in"
+      ],
+      "aliases": [
+        "indusind"
+      ]
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "kind": "wallet",
+      "official_domains": [
+        "paytm.com",
+        "paytm.in",
+        "paytmbank.com",
+        "paytmmoney.com"
+      ],
+      "aliases": [
+        "paytm",
+        "पेटीएम"
+      ]
+    },
+    {
+      "id": "phonepe",
+      "name": "PhonePe",
+      "kind": "wallet",
+      "official_domains": [
+        "phonepe.com"
+      ],
+      "aliases": [
+        "phone\\s?pe",
+        "फोनपे"
+      ]
+    },
+    {
+      "id": "gpay",
+      "name": "Google Pay",
+      "kind": "wallet",
+      "official_domains": [
+        "pay.google.com",
+        "google.com",
+        "gpay.app.goo.gl"
+      ],
+      "aliases": [
+        "google\\s+pay",
+        "gpay",
+        "गूगल\\s+पे"
+      ]
+    },
+    {
+      "id": "bhim",
+      "name": "BHIM / NPCI",
+      "kind": "wallet",
+      "official_domains": [
+        "npci.org.in",
+        "bhimupi.org.in"
+      ],
+      "aliases": [
+        "bhim",
+        "npci"
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "kind": "ecommerce",
+      "official_domains": [
+        "amazon.in",
+        "amazon.com",
+        "amazonpay.in",
+        "amzn.in",
+        "amzn.to"
+      ],
+      "aliases": [
+        "amazon",
+        "अमेज़न",
+        "अमेजन"
+      ]
+    },
+    {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "kind": "ecommerce",
+      "official_domains": [
+        "flipkart.com",
+        "fkrt.it",
+        "fkrt.co"
+      ],
+      "aliases": [
+        "flipkart",
+        "फ्लिपकार्ट"
+      ]
+    },
+    {
+      "id": "myntra",
+      "name": "Myntra",
+      "kind": "ecommerce",
+      "official_domains": [
+        "myntra.com"
+      ],
+      "aliases": [
+        "myntra"
+      ]
+    },
+    {
+      "id": "meesho",
+      "name": "Meesho",
+      "kind": "ecommerce",
+      "official_domains": [
+        "meesho.com"
+      ],
+      "aliases": [
+        "meesho"
+      ]
+    },
+    {
+      "id": "indiapost",
+      "name": "India Post",
+      "kind": "courier",
+      "official_domains": [
+        "indiapost.gov.in",
+        "dopagent.indiapost.gov.in"
+      ],
+      "aliases": [
+        "india\\s+post",
+        "indiapost",
+        "speed\\s+post",
+        "इंडिया\\s+पोस्ट",
+        "भारतीय\\s+डाक"
+      ]
+    },
+    {
+      "id": "bluedart",
+      "name": "Blue Dart",
+      "kind": "courier",
+      "official_domains": [
+        "bluedart.com"
+      ],
+      "aliases": [
+        "blue\\s?dart"
+      ]
+    },
+    {
+      "id": "dhl",
+      "name": "DHL",
+      "kind": "courier",
+      "official_domains": [
+        "dhl.com",
+        "dhl.co.in"
+      ],
+      "aliases": [
+        "dhl"
+      ]
+    },
+    {
+      "id": "fedex",
+      "name": "FedEx",
+      "kind": "courier",
+      "official_domains": [
+        "fedex.com"
+      ],
+      "aliases": [
+        "fedex"
+      ]
+    },
+    {
+      "id": "delhivery",
+      "name": "Delhivery",
+      "kind": "courier",
+      "official_domains": [
+        "delhivery.com"
+      ],
+      "aliases": [
+        "delhivery"
+      ]
+    },
+    {
+      "id": "dtdc",
+      "name": "DTDC",
+      "kind": "courier",
+      "official_domains": [
+        "dtdc.in",
+        "dtdc.com"
+      ],
+      "aliases": [
+        "dtdc"
+      ]
+    },
+    {
+      "id": "incometax",
+      "name": "Income Tax Department",
+      "kind": "government",
+      "official_domains": [
+        "incometax.gov.in",
+        "incometaxindia.gov.in"
+      ],
+      "aliases": [
+        "income\\s+tax",
+        "आयकर"
+      ]
+    },
+    {
+      "id": "uidai",
+      "name": "UIDAI (Aadhaar)",
+      "kind": "government",
+      "official_domains": [
+        "uidai.gov.in",
+        "myaadhaar.uidai.gov.in"
+      ],
+      "aliases": [
+        "uidai",
+        "aadhaa?r",
+        "आधार"
+      ]
+    },
+    {
+      "id": "rbi",
+      "name": "Reserve Bank of India",
+      "kind": "government",
+      "official_domains": [
+        "rbi.org.in"
+      ],
+      "aliases": [
+        "rbi",
+        "reserve\\s+bank",
+        "आरबीआई",
+        "आरबीआय"
+      ]
+    },
+    {
+      "id": "trai",
+      "name": "TRAI",
+      "kind": "government",
+      "official_domains": [
+        "trai.gov.in"
+      ],
+      "aliases": [
+        "trai",
+        "ट्राई",
+        "ट्राय"
+      ]
+    },
+    {
+      "id": "dot",
+      "name": "Department of Telecommunications",
+      "kind": "government",
+      "official_domains": [
+        "dot.gov.in",
+        "sancharsaathi.gov.in"
+      ],
+      "aliases": [
+        "department\\s+of\\s+telecom(?:munications)?",
+        "sanchar\\s+saathi"
+      ]
+    },
+    {
+      "id": "epfo",
+      "name": "EPFO",
+      "kind": "government",
+      "official_domains": [
+        "epfindia.gov.in",
+        "unifiedportal-mem.epfindia.gov.in"
+      ],
+      "aliases": [
+        "epfo",
+        "epf",
+        "provident\\s+fund"
+      ]
+    },
+    {
+      "id": "cybercrime",
+      "name": "National Cybercrime Reporting Portal",
+      "kind": "government",
+      "official_domains": [
+        "cybercrime.gov.in"
+      ],
+      "aliases": [
+        "cybercrime\\.gov\\.in",
+        "cyber\\s+crime\\s+portal"
+      ]
+    },
+    {
+      "id": "parivahan",
+      "name": "Parivahan / e-Challan",
+      "kind": "government",
+      "official_domains": [
+        "parivahan.gov.in",
+        "echallan.parivahan.gov.in"
+      ],
+      "aliases": [
+        "parivahan",
+        "e-?challan"
+      ]
+    },
+    {
+      "id": "msedcl",
+      "name": "MSEDCL (Mahavitaran)",
+      "kind": "utility",
+      "official_domains": [
+        "mahadiscom.in",
+        "wss.mahadiscom.in"
+      ],
+      "aliases": [
+        "msedcl",
+        "mahavitaran",
+        "mahadiscom",
+        "महावितरण"
+      ]
+    },
+    {
+      "id": "airtel",
+      "name": "Airtel",
+      "kind": "telecom",
+      "official_domains": [
+        "airtel.in",
+        "airtel.com"
+      ],
+      "aliases": [
+        "airtel",
+        "एयरटेल"
+      ]
+    },
+    {
+      "id": "jio",
+      "name": "Jio",
+      "kind": "telecom",
+      "official_domains": [
+        "jio.com"
+      ],
+      "aliases": [
+        "jio",
+        "जियो"
+      ]
+    },
+    {
+      "id": "vi",
+      "name": "Vi (Vodafone Idea)",
+      "kind": "telecom",
+      "official_domains": [
+        "myvi.in"
+      ],
+      "aliases": [
+        "vodafone",
+        "vodafone\\s+idea"
+      ]
+    },
+    {
+      "id": "bsnl",
+      "name": "BSNL",
+      "kind": "telecom",
+      "official_domains": [
+        "bsnl.co.in",
+        "bsnl.in"
+      ],
+      "aliases": [
+        "bsnl",
+        "बीएसएनएल"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "kind": "platform",
+      "official_domains": [
+        "whatsapp.com",
+        "wa.me"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "kind": "platform",
+      "official_domains": [
+        "google.com",
+        "google.co.in",
+        "goo.gl",
+        "g.co",
+        "youtube.com",
+        "youtu.be"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "kind": "platform",
+      "official_domains": [
+        "microsoft.com",
+        "live.com",
+        "office.com",
+        "outlook.com"
+      ],
+      "aliases": [
+        "microsoft",
+        "windows\\s+support"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "kind": "platform",
+      "official_domains": [
+        "apple.com",
+        "icloud.com"
+      ],
+      "aliases": [
+        "apple\\s+(?:id|support)",
+        "icloud"
+      ]
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "kind": "platform",
+      "official_domains": [
+        "netflix.com"
+      ],
+      "aliases": [
+        "netflix"
+      ]
+    },
+    {
+      "id": "irctc",
+      "name": "IRCTC",
+      "kind": "government",
+      "official_domains": [
+        "irctc.co.in"
+      ],
+      "aliases": [
+        "irctc"
+      ]
+    },
+    {
+      "id": "lic",
+      "name": "LIC",
+      "kind": "insurance",
+      "official_domains": [
+        "licindia.in"
+      ],
+      "aliases": [
+        "lic",
+        "life\\s+insurance\\s+corporation"
+      ]
+    }
+  ]
+}

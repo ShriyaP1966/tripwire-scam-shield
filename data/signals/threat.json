@@ -1,0 +1,112 @@
+{
+  "category": "threat",
+  "cap": 2.4,
+  "decay": 0.5,
+  "hard": false,
+  "signals": [
+    {
+      "id": "thr.account_block",
+      "weight": 1.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:account|a/c|card|wallet|upi|number|sim|service|connection)[^.\\n]{0,25}(?:will\\s+be|has\\s+been|is\\s+being|is|got)\\s+(?:temporarily\\s+)?(?:blocked|suspended|deactivated|frozen|closed|terminated|disabled|locked|barred)",
+          "(?:block|suspend|deactivate|freeze|close)\\s+your\\s+(?:account|card|sim|number|upi|wallet)"
+        ],
+        "hi": [
+          "(?:खाता|अकाउंट|कार्ड|सिम|नंबर|कनेक्शन)[^.\\n]{0,25}(?:बंद|ब्लॉक|निलंबित|फ्रीज)\\s+(?:हो\\s+जाएगा|कर\\s+दिया\\s+जाएगा|हो\\s+गया\\s+है|किया\\s+जाएगा)"
+        ],
+        "mr": [
+          "(?:खाते|खाता|अकाउंट|कार्ड|सिम|नंबर|कनेक्शन)[^.\\n]{0,25}(?:बंद|ब्लॉक|गोठव)\\s?(?:होईल|केले\\s+जाईल|करण्यात\\s+येईल|झाले\\s+आहे)"
+        ],
+        "hinglish": [
+          "(?:account|khata|sim|card)[^.\\n]{0,20}(?:band|block)\\s+(?:ho\\s+jayega|kar\\s+diya\\s+jayega|hoga)"
+        ]
+      }
+    },
+    {
+      "id": "thr.legal",
+      "weight": 1.3,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "arrest(?:ed)?",
+          "arrest\\s+warrant",
+          "(?:legal|police|strict|criminal)\\s+action",
+          "fir\\s+(?:has\\s+been\\s+|is\\s+|was\\s+)?(?:registered|filed|lodged)",
+          "case\\s+(?:has\\s+been\\s+|is\\s+)?(?:registered|filed|booked)\\s+against\\s+you",
+          "court\\s+(?:summons|notice|order|warrant)",
+          "non[-\\s]bailable",
+          "money\\s+laundering",
+          "(?:drugs|narcotics|mdma|fake\\s+passports?)\\s+(?:were\\s+|have\\s+been\\s+)?(?:found|seized)"
+        ],
+        "hi": [
+          "गिरफ्तार(?:ी)?",
+          "वारंट",
+          "कानूनी\\s+कार्रवाई",
+          "एफआईआर",
+          "केस\\s+दर्ज",
+          "मनी\\s+लॉन्ड्रिंग"
+        ],
+        "mr": [
+          "अटक",
+          "कायदेशीर\\s+कारवाई",
+          "गुन्हा\\s+दाखल",
+          "वॉरंट",
+          "मनी\\s+लाँड्रिंग"
+        ],
+        "hinglish": [
+          "giraftaa?r(?:i)?",
+          "kanooni\\s+(?:karyavahi|karwai)",
+          "case\\s+darj",
+          "warrant\\s+(?:nikla|jari)"
+        ]
+      }
+    },
+    {
+      "id": "thr.digital_arrest",
+      "weight": 2.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "digital(?:ly)?\\s+arrest(?:ed)?",
+          "(?:video|skype|online)\\s+(?:call\\s+)?(?:interrogation|statement|investigation|custody)",
+          "online\\s+(?:house\\s+)?arrest"
+        ],
+        "hi": [
+          "डिजिटल\\s+(?:अरेस्ट|गिरफ्तारी)"
+        ],
+        "mr": [
+          "डिजिटल\\s+(?:अरेस्ट|अटक)"
+        ],
+        "hinglish": [
+          "digital\\s+arrest"
+        ]
+      }
+    },
+    {
+      "id": "thr.disconnect",
+      "weight": 1.2,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "(?:electricity|power|electric|gas|light)\\s+(?:connection\\s+|supply\\s+)?(?:will\\s+be\\s+)?(?:disconnected|cut\\s+off|discontinued)",
+          "power\\s+(?:will\\s+be\\s+)?(?:cut|disconnected)\\s+(?:tonight|today|at)"
+        ],
+        "hi": [
+          "बिजली\\s+(?:का\\s+)?(?:कनेक्शन\\s+)?(?:काट|कट|बंद)\\s?(?:दी|दिया|हो)"
+        ],
+        "mr": [
+          "(?:वीज|लाईट)\\s+(?:पुरवठा|कनेक्शन)?\\s?(?:खंडित|बंद|कट)"
+        ],
+        "hinglish": [
+          "bijli\\s+(?:ka\\s+)?(?:connection\\s+)?(?:kat|cut|band)\\s+(?:ho|kar|kiya|jayega)"
+        ]
+      }
+    }
+  ]
+}

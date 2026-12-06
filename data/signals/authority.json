@@ -1,0 +1,83 @@
+{
+  "category": "authority",
+  "cap": 1.6,
+  "decay": 0.5,
+  "hard": false,
+  "signals": [
+    {
+      "id": "auth.police",
+      "weight": 0.9,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "cyber\\s+(?:crime\\s+)?(?:cell|police|branch|department)",
+          "crime\\s+branch",
+          "police\\s+(?:station|officer|department|headquarters|inspector)",
+          "(?:mumbai|delhi|bengaluru|bangalore|hyderabad|pune|kolkata|chennai)\\s+police",
+          "(?:sub[-\\s])?inspector"
+        ],
+        "hi": [
+          "पुलिस",
+          "साइबर\\s+(?:सेल|क्राइम)",
+          "क्राइम\\s+ब्रांच",
+          "इंस्पेक्टर"
+        ],
+        "mr": [
+          "पोलीस",
+          "पोलिस",
+          "सायबर\\s+(?:सेल|पोलीस|गुन्हे)",
+          "इन्स्पेक्टर"
+        ],
+        "hinglish": [
+          "police\\s+(?:wala|wale|se\\s+bol|station\\s+se)"
+        ]
+      }
+    },
+    {
+      "id": "auth.agency",
+      "weight": 1.0,
+      "negatable": false,
+      "exclude": [],
+      "patterns": {
+        "en": [
+          "cbi",
+          "central\\s+bureau\\s+of\\s+investigation",
+          "enforcement\\s+directorate",
+          "ed\\s+(?:officer|office|department|case|notice)",
+          "ncb",
+          "narcotics\\s+(?:control\\s+)?bureau",
+          "customs\\s+(?:officer|department|clearance|authorities)",
+          "income\\s+tax\\s+(?:department|officer|raid)",
+          "interpol",
+          "(?:rbi|trai|sebi|uidai|dot)\\s+(?:officer|official|department|notice|order|team|rules)",
+          "reserve\\s+bank\\s+(?:officer|official|department)",
+          "telecom\\s+regulatory\\s+authority",
+          "department\\s+of\\s+telecom(?:munications)?",
+          "(?:supreme|high)\\s+court\\s+(?:order|judge|notice)"
+        ],
+        "hi": [
+          "सीबीआई",
+          "ईडी",
+          "प्रवर्तन\\s+निदेशालय",
+          "कस्टम\\s+(?:विभाग|अधिकारी)",
+          "आयकर\\s+विभाग",
+          "ट्राई",
+          "आरबीआई\\s+(?:अधिकारी|विभाग)"
+        ],
+        "mr": [
+          "सीबीआय",
+          "ईडी",
+          "सीमाशुल्क",
+          "कस्टम\\s+(?:विभाग|अधिकारी)",
+          "आयकर\\s+विभाग",
+          "ट्राय",
+          "आरबीआय\\s+(?:अधिकारी|विभाग)"
+        ],
+        "hinglish": [
+          "cbi\\s+(?:se|wale|officer)"
+        ]
+      }
+    }
+  ]
+}
