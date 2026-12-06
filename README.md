@@ -159,31 +159,50 @@ python scripts/preflight.py     # repo hygiene and author checks, ruff, tests
 
 The corpus is `tests/fixtures/corpus.jsonl`:
 
-- 120 labelled messages, all **synthetic**, with fictitious numbers and links.
+- 180 labelled messages, all **synthetic**, with fictitious numbers and links.
 - Languages: English, Hindi, Marathi, Hinglish and multi-turn chats.
-- Includes tricky genuine messages: bank OTPs, debit alerts and delivery updates.
+- Includes tricky genuine messages: bank OTPs, debit alerts, EMI reminders, planned power cuts and "don't tell Mom about the party".
 
-**Held-out split (30).** It was written before the first evaluation run, and no weights or patterns were tuned on it.
+It has three splits:
 
-**Tuning split (90).** Its mistakes guided pattern fixes.
+| Split | What it is |
+|---|---|
+| **Fresh held-out (30)** | Written in one go before the second tuning round. Its contents were never used to choose patterns or weights. **This is the headline number.** |
+| First held-out (30) | Written before the first evaluation run. Its three misses were later published and studied, so it is **no longer blind**, and its score now overstates real performance. |
+| Tuning (120) | Its mistakes guided every pattern fix. Expect near-perfect scores here. |
 
-A message counts as **flagged** when it lands in Suspicious or Likely scam.
+A message counts as **flagged** when it lands in Suspicious or Likely scam. `python scripts/eval.py` recomputes everything, and a test fails if the published file drifts from a fresh run.
 
 | Split | n | Precision | Recall | False-alarm rate |
 |---|---|---|---|---|
-| **Held-out** | 30 (18 scam, 12 genuine) | **100%** | **83.3%** | **0%** |
-| Tuning | 90 (55 scam, 35 genuine) | 100% | 100% | 0% |
+| **Fresh held-out** | 30 (18 scam, 12 genuine) | **100%** | **66.7%** | **0%** |
+| First held-out (no longer blind) | 30 (18 scam, 12 genuine) | 100% | 100% | 0% |
+| Tuning | 120 (75 scam, 45 genuine) | 100% | 100% | 0% |
 
-- Held-out recall was **83.3% before tuning and is still 83.3% after it.** The tuning fixes did not carry over to these new phrasings, which is the generalisation gap you'd expect from rules.
-- Held-out by language: English recall 81.8% (n=19), Hindi 66.7% (n=5), Marathi 100% (n=3), Hinglish 100% (n=3). These are tiny samples, so read them as anecdotes, not rates.
+**How the numbers moved:**
 
-**The three held-out scams it missed.** They are reported here and deliberately not patched, so the number stays honest:
-
-| Missed scam | Score | Why it slipped through |
+| Round | First held-out recall | Fresh held-out recall |
 |---|---|---|
-| "your electricity connection will be **cut off at 10 pm tonight**. Please call our officer…" (EN) | 27 | The disconnect pattern expects "electricity … disconnected/cut off" with nothing between, and "at 10 pm tonight" is not a deadline pattern. |
-| "Grandma it's me, I lost my wallet and **I'm stuck at the airport**. Please transfer Rs 20,000 to my friend's account, don't tell dad." (EN) | 33 | The family-emergency patterns key on "new number" and "accident/hospital". "Stuck at the airport" and "don't tell dad" are not covered. |
-| "आपको 5 लाख का **लोन मंज़ूर** हुआ है, बस 2000 रुपये **फाइल चार्ज** भेजें।" (HI, loan approved, pay a file charge) | 10 | The Hindi fee pattern lists प्रोसेसिंग/रजिस्ट्रेशन fees but not फाइल चार्ज, and there is no Hindi "loan approved" pattern. |
+| Before any tuning | 83.3% | not yet written |
+| After round 1 (tuning-set fixes) | 83.3% | 61.1% (baseline, measured before round 2) |
+| After round 2 (the three published miss families, plus word-order variants) | 100% (contaminated) | **66.7%** |
+
+**What the numbers say:**
+
+- No genuine message has been flagged in any split. Tripwire stays quiet on real bank, OTP and delivery messages.
+- It misses about a third of unseen scams that use new storylines. Fixing the published failures generalised only a little (+5.6 points on the fresh set). That is the honest limit of a rule engine.
+- Fresh held-out recall by language: English 72.7% (n=11 scams), Hindi 66.7% (n=3), Hinglish 100% (n=2), Marathi 0% (n=2). The samples are tiny, but **Marathi coverage is clearly the weakest**.
+
+**The six fresh held-out scams it misses.** They are reported here and not patched:
+
+| Missed scam | Score | Gap |
+|---|---|---|
+| "I'm a doctor with the UN in Syria… sent you a gift parcel with dollars, just pay the customs clearance of Rs 35,000" (EN) | 23 | "Gift parcel" romance or customs story; "pay the customs clearance" without the word "fee" |
+| "Earn Rs 800 per task by rating restaurants on Google Maps. Contact our HR on Telegram @…" (EN) | 10 | "Per task" pay and a Telegram handle are not covered |
+| "We noticed a login to your Facebook from Russia… secure your account here: http://facebook-secure-login.help" (EN) | 35 | The brand-in-domain check fired, but there is no "unusual login" pretext signal |
+| "आपका एसबीआई खाता अस्थायी रूप से बंद कर दिया गया है। पैन कार्ड अपडेट करने के लिए… लिंक पर क्लिक करें" (HI) | 18 | Hindi "temporarily closed" and "update PAN card" phrasings are not covered |
+| "तुमचा मोबाईल नंबर दोन तासांत बंद होईल… 9 दाबा" (MR) | 27 | The number is written as a word ("दोन तासांत") and "press 9" is not a Marathi pattern |
+| "घरबसल्या दररोज 2000 रुपये कमवा… टेलिग्राम ग्रुपमध्ये सामील व्हा" (MR) | 10 | Inflected Marathi forms ("ग्रुपमध्ये", "दररोज") are not covered |
 
 **Speed:** p50 36 ms and **p95 44 ms** to analyse a 2,000-character message. That is in-process on a laptop, over 200 runs with varied input and the cache bypassed. The target was p95 under 100 ms. On the free Render plan the first request after idle also includes a cold start.
 

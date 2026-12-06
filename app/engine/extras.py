@@ -224,9 +224,10 @@ class Evaluation(Strict):
     engine_version: str
     data_version: str
     flagged_bands: list[str]
+    heldout2: SplitScore
     heldout: SplitScore
     tuning: SplitScore
-    by_language_heldout: dict[str, SplitScore]
+    by_language_heldout2: dict[str, SplitScore]
     p95_ms: float = Field(ge=0)
     p50_ms: float = Field(ge=0)
     perf_chars: int = Field(ge=1)

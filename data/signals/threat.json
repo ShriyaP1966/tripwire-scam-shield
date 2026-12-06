@@ -40,7 +40,8 @@
           "court\\s+(?:summons|notice|order|warrant)",
           "non[-\\s]bailable",
           "money\\s+laundering",
-          "(?:drugs|narcotics|mdma|fake\\s+passports?)\\s+(?:were\\s+|have\\s+been\\s+)?(?:found|seized)"
+          "(?:drugs|narcotics|mdma|fake\\s+passports?)\\s+(?:were\\s+|have\\s+been\\s+)?(?:found|seized)",
+          "case\\s+will\\s+be\\s+(?:registered|filed|booked)"
         ],
         "hi": [
           "गिरफ्तार(?:ी)?",
@@ -95,11 +96,14 @@
       "patterns": {
         "en": [
           "(?:electricity|power|electric|gas|light)\\s+(?:connection\\s+|supply\\s+)?(?:will\\s+be\\s+)?(?:disconnected|cut\\s+off|discontinued)",
-          "power\\s+(?:will\\s+be\\s+)?(?:cut|disconnected)\\s+(?:tonight|today|at)"
+          "power\\s+(?:will\\s+be\\s+)?(?:cut|disconnected)\\s+(?:tonight|today|at)",
+          "(?:power|electricity|electric|light|meter|connection|supply)[^.\\n]{0,30}(?:will\\s+be|is\\s+scheduled\\s+for|is\\s+due\\s+for|is\\s+marked\\s+for)\\s+(?:cut(?:\\s+off)?|disconnected|disconnection|discontinued)",
+          "scheduled\\s+for\\s+disconnection"
         ],
         "hi": [
           "बिजली\\s+(?:का\\s+)?(?:कनेक्शन\\s+)?(?:काट|कट|बंद)\\s?(?:दी|दिया|हो)",
-          "(?:बिजली|कनेक्शन|सप्लाई)[^.\\n।]{0,40}(?:काट|कट|बंद)\\s?(?:दी|दिया|दिए|कर\\s+दी|कर\\s+दिया)\\s+जाएग[ाी]"
+          "(?:बिजली|कनेक्शन|सप्लाई)[^.\\n।]{0,40}(?:काट|कट|बंद)\\s?(?:दी|दिया|दिए|कर\\s+दी|कर\\s+दिया)\\s+जाएग[ाी]",
+          "(?:लाइट|बिजली|कनेक्शन|मीटर)[^.\\n।]{0,20}(?:कट|काट)\\s+(?:जाएग[ाी]|दी\\s+जाएग[ाी]|दिया\\s+जाएगा)"
         ],
         "mr": [
           "(?:वीज|लाईट)\\s+(?:पुरवठा|कनेक्शन)?\\s?(?:खंडित|बंद|कट)",
@@ -107,7 +111,8 @@
         ],
         "hinglish": [
           "bijli\\s+(?:ka\\s+)?(?:connection\\s+)?(?:kat|cut|band)\\s+(?:ho|kar|kiya|jayega)",
-          "(?:bijli|light|connection)[^.\\n]{0,40}(?:kat|cut|band)\\s+(?:kar\\s+)?(?:di|diya|de)\\s+(?:jayegi|jayega|jaegi|jaega)"
+          "(?:bijli|light|connection)[^.\\n]{0,40}(?:kat|cut|band)\\s+(?:kar\\s+)?(?:di|diya|de)\\s+(?:jayegi|jayega|jaegi|jaega)",
+          "(?:light|bijli|connection|meter)[^.\\n]{0,30}(?:kaat|kat|cut)\\s+(?:di|diya|de|ho)\\s+(?:jayegi|jayega|jaegi|jaega)"
         ]
       }
     }

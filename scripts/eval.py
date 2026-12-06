@@ -6,7 +6,7 @@ Usage:
     python scripts/eval.py --misses   # list misclassified ids (tuning split only, see below)
 
 Honesty rules:
-- The corpus has two splits. Weights and patterns may be tuned only by looking at "tuning" mistakes.
+- The corpus has three splits. Weights and patterns may be tuned only by looking at "tuning" mistakes.
   "--misses" therefore lists tuning mistakes only; held-out results are reported as numbers.
 - A message counts as flagged when its band is "suspicious" or "likely_scam".
 - Every number is recomputed from the engine; nothing is hand-entered.
@@ -33,6 +33,9 @@ from app.schemas import AnalyzeRequest  # noqa: E402
 CORPUS = ROOT / "tests" / "fixtures" / "corpus.jsonl"
 OUT = ROOT / "data" / "evaluation.json"
 FLAGGED = ("suspicious", "likely_scam")
+# heldout2: fresh batch written before the latest tuning round (the honest headline number).
+# heldout:  first held-out batch; its three misses were later studied, so it is no longer blind.
+SPLITS = ("heldout2", "heldout", "tuning")
 PERF_RUNS = 200
 PERF_CHARS = 2000
 
@@ -96,18 +99,18 @@ def main() -> int:
         r["band"], r["score"] = v.band, v.score
         r["flagged"] = v.band in FLAGGED
 
-    split = {s: [r for r in rows if r["split"] == s] for s in ("tuning", "heldout")}
+    split = {s: [r for r in rows if r["split"] == s] for s in SPLITS}
     result = {s: score(rs) for s, rs in split.items()}
-    langs = sorted({r["lang"] for r in split["heldout"]})
-    by_lang = {lang: score([r for r in split["heldout"] if r["lang"] == lang]) for lang in langs}
+    langs = sorted({r["lang"] for r in split["heldout2"]})
+    by_lang = {lang: score([r for r in split["heldout2"] if r["lang"] == lang]) for lang in langs}
     p95, p50 = perf()
 
-    for s in ("heldout", "tuning"):
+    for s in SPLITS:
         m = result[s]
         print(f"{s:8} n={m['n']:3}  precision={m['precision']}  recall={m['recall']}  "
               f"false_alarm={m['false_alarm_rate']}  accuracy={m['accuracy']}")
     for lang, m in by_lang.items():
-        print(f"  heldout/{lang:9} n={m['n']:2}  recall={m['recall']}  false_alarm={m['false_alarm_rate']}")
+        print(f"  heldout2/{lang:8} n={m['n']:2}  recall={m['recall']}  false_alarm={m['false_alarm_rate']}")
     print(f"latency  p50={p50} ms  p95={p95} ms  ({PERF_RUNS} runs, {PERF_CHARS} chars, in-process)")
 
     if args.misses:
@@ -123,9 +126,10 @@ def main() -> int:
             "engine_version": ENGINE_VERSION,
             "data_version": kb.data_version,
             "flagged_bands": list(FLAGGED),
+            "heldout2": result["heldout2"],
             "heldout": result["heldout"],
             "tuning": result["tuning"],
-            "by_language_heldout": by_lang,
+            "by_language_heldout2": by_lang,
             "p95_ms": p95,
             "p50_ms": p50,
             "perf_chars": PERF_CHARS,

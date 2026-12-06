@@ -123,10 +123,10 @@ export async function renderAbout(metaEl, evalEl) {
     }
     const pct = (v) => `${(v * 100).toFixed(1)}%`;
     evalEl.append(
-      h("p", { class: "muted" }, t("ui.about.eval_lede", { n: ev.heldout.n, date: ev.generated })),
+      h("p", { class: "muted" }, t("ui.about.eval_lede", { n: ev.heldout2.n, date: ev.generated })),
       h("div", { class: "table-wrap" }, h("table", {},
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("ui.about.eval_set")), h("th", { scope: "col", class: "num" }, "n"), h("th", { scope: "col", class: "num" }, t("ui.about.precision")), h("th", { scope: "col", class: "num" }, t("ui.about.recall")), h("th", { scope: "col", class: "num" }, t("ui.about.false_alarm")))),
-        h("tbody", {}, ["heldout", "tuning"].filter((k) => ev[k]).map((k) => h("tr", {},
+        h("tbody", {}, ["heldout2", "heldout", "tuning"].filter((k) => ev[k]).map((k) => h("tr", {},
           h("th", { scope: "row" }, t(`ui.about.set_${k}`)), h("td", { class: "num" }, ev[k].n), h("td", { class: "num" }, pct(ev[k].precision)), h("td", { class: "num" }, pct(ev[k].recall)), h("td", { class: "num" }, pct(ev[k].false_alarm_rate))))))),
       ev.p95_ms !== undefined ? h("p", { class: "small muted" }, t("ui.about.latency", { ms: Math.round(ev.p95_ms) })) : null);
   } catch {

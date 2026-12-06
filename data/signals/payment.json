@@ -18,13 +18,16 @@
         ],
         "hi": [
           "(?:प्रोसेसिंग|रजिस्ट्रेशन|पंजीकरण|सत्यापन|डिलीवरी|कस्टम)\\s+(?:फीस|शुल्क|चार्ज)",
-          "रिफंडेबल"
+          "रिफंडेबल",
+          "(?:फाइल|फ़ाइल|प्रोसेसिंग)\\s+(?:चार्ज|फीस|शुल्क)"
         ],
         "mr": [
-          "(?:प्रोसेसिंग|नोंदणी|पडताळणी|डिलिव्हरी|कस्टम)\\s+(?:फी|शुल्क)"
+          "(?:प्रोसेसिंग|नोंदणी|पडताळणी|डिलिव्हरी|कस्टम)\\s+(?:फी|शुल्क)",
+          "(?:फाइल|प्रोसेसिंग)\\s+(?:चार्ज|फी|शुल्क)"
         ],
         "hinglish": [
-          "(?:processing|registration|delivery|joining)\\s+(?:fee|charge)\\s+(?:bharo|bhejo|pay\\s+karo|dena\\s+hoga|dena\\s+padega)"
+          "(?:processing|registration|delivery|joining)\\s+(?:fee|charge)\\s+(?:bharo|bhejo|pay\\s+karo|dena\\s+hoga|dena\\s+padega)",
+          "(?:file|processing)\\s+(?:charge|fee)"
         ]
       }
     },
@@ -114,24 +117,28 @@
           "(?:pay|send)\\s+(?:via|through|on)\\s+(?:upi|gpay|phonepe|paytm|google\\s+pay)",
           "(?:pay|clear)\\s+(?:the\\s+)?(?:fine|penalty)",
           "(?:send|pay|transfer)\\s+(?:it\\s+|the\\s+money\\s+|money\\s+|the\\s+amount\\s+)?(?:to|on)\\s+(?:upi\\s+(?:id\\s+)?)?[a-z0-9._-]{2,40}@[a-z][a-z0-9]{1,20}",
-          "(?:please\\s+)?(?:return|send\\s+back|refund)\\s+(?:the\\s+|my\\s+|that\\s+)?(?:money|amount|payment)"
+          "(?:please\\s+)?(?:return|send\\s+back|refund)\\s+(?:the\\s+|my\\s+|that\\s+)?(?:money|amount|payment)",
+          "(?:pay|clear)\\s+(?:a\\s+)?(?:fine|penalty)\\s+of"
         ],
         "hi": [
           "(?:भुगतान|पेमेंट)\\s+करें",
           "पैसे\\s+भेजें",
           "₹\\s?[\\d,]{1,12}\\s+(?:भेजें|जमा\\s+करें)",
           "जुर्माना\\s+(?:भरें|जमा)",
-          "(?:पैसे|रुपये|रकम)?\\s?वापस\\s+(?:भेज|कर)\\s?(?:दीजिए|दें|दो|दे|दीजिये)"
+          "(?:पैसे|रुपये|रकम)?\\s?वापस\\s+(?:भेज|कर)\\s?(?:दीजिए|दें|दो|दे|दीजिये)",
+          "[\\d,]{2,9}\\s+(?:रुपये|रुपए|रु\\.?)\\s+(?:भेज|भेजो|भेज\\s+दो|भेजें|भेजिए|भेज\\s+दीजिए)"
         ],
         "mr": [
           "(?:भरणा|पेमेंट)\\s+करा",
           "पैसे\\s+पाठवा",
           "दंड\\s+भरा",
-          "(?:पैसे|रक्कम)?\\s?परत\\s+(?:पाठवा|करा|पाठव)"
+          "(?:पैसे|रक्कम)?\\s?परत\\s+(?:पाठवा|करा|पाठव)",
+          "[\\d,]{2,9}\\s+(?:रुपये|रु\\.?)\\s+(?:पाठवा|पाठव|पाठवून\\s+द्या)"
         ],
         "hinglish": [
           "(?:paise|payment|amount)\\s+(?:bhejo|bhej\\s+do|transfer\\s+karo|kar\\s+do)",
-          "wapas\\s+(?:bhej|kar|transfer\\s+kar)\\s?(?:de|do|dijiye|dena)"
+          "wapas\\s+(?:bhej|kar|transfer\\s+kar)\\s?(?:de|do|dijiye|dena)",
+          "[\\d,]{2,9}\\s+(?:rupay|rupaye|rupees|rs)?\\s?(?:bhejo|bhej\\s+do|bhej\\s+de|transfer\\s+karo)"
         ]
       }
     }

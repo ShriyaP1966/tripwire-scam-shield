@@ -12,9 +12,10 @@ spec.loader.exec_module(ev)
 
 def test_corpus_shape():
     rows = ev.load()
-    assert len(rows) >= 120
+    assert len(rows) >= 180
     held = [r for r in rows if r["split"] == "heldout"]
     assert len(held) >= 30
+    assert len([r for r in rows if r["split"] == "heldout2"]) >= 30
     assert {r["label"] for r in held} == {"scam", "legit"}
     assert len({r["id"] for r in rows}) == len(rows)
     assert len({r["text"] for r in rows}) == len(rows)
@@ -27,7 +28,7 @@ def test_published_numbers_match_a_fresh_run():
     rows = ev.load()
     for r in rows:
         r["flagged"] = ev.analyse(r["text"]).verdict.band in ev.FLAGGED
-    for split in ("heldout", "tuning"):
+    for split in ev.SPLITS:
         fresh = ev.score([r for r in rows if r["split"] == split])
         assert fresh == published[split], (split, fresh, published[split])
 

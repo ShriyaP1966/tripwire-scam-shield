@@ -64,19 +64,28 @@
           "(?:this\\s+is\\s+)?my\\s+new\\s+number",
           "(?:lost|broke|changed)\\s+my\\s+(?:phone|number)",
           "(?:mum|mom|dad|papa|mummy|beta|son|daughter|uncle|aunty)[^.\\n]{0,20}(?:accident|hospital|police\\s+station|in\\s+trouble|stuck)",
-          "need\\s+(?:money|(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}|\\d{3,6})\\s+(?:urgently|immediately|right\\s+now|asap)"
+          "need\\s+(?:money|(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}|\\d{3,6})\\s+(?:urgently|immediately|right\\s+now|asap)",
+          "(?:i'?m|i\\s+am)\\s+(?:stuck|stranded|in\\s+trouble)\\s+(?:at|in)",
+          "(?:lost|broke)\\s+my\\s+(?:wallet|purse|bag)",
+          "my\\s+(?:wallet|purse|phone|bag)\\s+(?:was|got|has\\s+been)\\s+(?:stolen|lost)"
         ],
         "hi": [
           "मेरा\\s+नया\\s+नंबर",
-          "(?:एक्सीडेंट|दुर्घटना|अस्पताल)[^.\\n]{0,20}(?:पैसे|तुरंत)"
+          "(?:एक्सीडेंट|दुर्घटना|अस्पताल)[^.\\n]{0,20}(?:पैसे|तुरंत)",
+          "मुसीबत\\s+में\\s+(?:हूँ|हूं|हु)",
+          "(?:पर्स|बटुआ|वॉलेट|फोन|फ़ोन)\\s+चोरी\\s+(?:हो\\s+गया|हो\\s+गई)"
         ],
         "mr": [
           "माझा\\s+नवीन\\s+नंबर",
-          "(?:अपघात|हॉस्पिटल|दवाखान)[^.\\n]{0,20}(?:पैसे|लगेच)"
+          "(?:अपघात|हॉस्पिटल|दवाखान)[^.\\n]{0,20}(?:पैसे|लगेच)",
+          "अडचणीत\\s+आहे",
+          "(?:पाकीट|पर्स|फोन|मोबाईल)\\s+चोरीला\\s+गेल"
         ],
         "hinglish": [
           "mera\\s+naya\\s+number",
-          "paise\\s+(?:chahiye|bhejo)\\s+(?:urgent|jaldi|abhi)"
+          "paise\\s+(?:chahiye|bhejo)\\s+(?:urgent|jaldi|abhi)",
+          "musibat\\s+(?:me|mein|mai)\\s+(?:hoon|hu|hun)",
+          "(?:wallet|purse|phone)\\s+chori\\s+ho\\s+(?:gaya|gayi)"
         ]
       }
     }

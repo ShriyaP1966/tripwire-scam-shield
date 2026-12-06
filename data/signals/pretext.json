@@ -86,12 +86,15 @@
         "en": [
           "(?:electricity|power|light)\\s+bill[^.\\n]{0,40}(?:not\\s+(?:been\\s+)?(?:updated|paid|received)|pending|overdue|unpaid)",
           "(?:previous|last)\\s+month(?:'s)?\\s+bill\\s+(?:was\\s+|is\\s+)?not\\s+updated",
-          "contact\\s+(?:the\\s+|our\\s+)?(?:electricity|power)\\s+(?:officer|office|department)"
+          "contact\\s+(?:the\\s+|our\\s+)?(?:electricity|power)\\s+(?:officer|office|department)",
+          "(?:pending|previous|last\\s+month(?:'s)?)\\s+(?:bill|payment)[^.\\n]{0,30}(?:update|not\\s+(?:been\\s+)?(?:updated|reflected|received|paid))",
+          "(?:call|contact)\\s+(?:the\\s+|our\\s+)?(?:lineman|electricity\\s+officer|power\\s+officer)"
         ],
         "hi": [
           "बिजली\\s+बिल[^.\\n]{0,30}(?:अपडेट\\s+नहीं|बकाया|जमा\\s+नहीं)",
           "बिजली\\s+(?:अधिकारी|विभाग|ऑफिस|कार्यालय)\\s+(?:से|को)\\s+(?:संपर्क|कॉल|फोन|फ़ोन)",
-          "(?:पिछला|पिछले\\s+महीने\\s+का)\\s+(?:बिजली\\s+)?बिल\\s+अपडेट\\s+नहीं"
+          "(?:पिछला|पिछले\\s+महीने\\s+का)\\s+(?:बिजली\\s+)?बिल\\s+अपडेट\\s+नहीं",
+          "बिल\\s+अपडेट\\s+नहीं\\s+(?:हुआ|है)"
         ],
         "mr": [
           "वीज\\s+बिल[^.\\n]{0,30}(?:अपडेट\\s+नाही|थकबाकी|भरले\\s+नाही|भरलेले\\s+नाही)",
@@ -100,7 +103,8 @@
         ],
         "hinglish": [
           "bijli\\s+(?:ka\\s+)?bill[^.\\n]{0,20}(?:update\\s+nahi|pending|baki)",
-          "bijli\\s+(?:officer|adhikari|vibhag|office)\\s+(?:se|ko)\\s+(?:contact|call|sampark)"
+          "bijli\\s+(?:officer|adhikari|vibhag|office)\\s+(?:se|ko)\\s+(?:contact|call|sampark)",
+          "bill\\s+update\\s+nahi\\s+(?:hua|hai)"
         ]
       }
     },
@@ -145,19 +149,23 @@
           "pre-?approved\\s+loan[^.\\n]{0,40}(?:click|link|fee|charge)",
           "(?:morphed|edited|obscene)\\s+(?:photos?|pictures?|images?)",
           "(?:send|share)\\s+(?:it\\s+)?(?:to|with)\\s+(?:all\\s+)?your\\s+contacts",
-          "(?:repay|pay)\\s+(?:now\\s+)?or\\s+(?:we\\s+will|your\\s+photos)"
+          "(?:repay|pay)\\s+(?:now\\s+)?or\\s+(?:we\\s+will|your\\s+photos)",
+          "loan\\s+(?:of\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,12}\\s+)?(?:is\\s+|has\\s+been\\s+)?(?:approved|sanctioned)"
         ],
         "hi": [
           "तुरंत\\s+लोन",
-          "फोटो\\s+(?:वायरल|कॉन्टैक्ट)"
+          "फोटो\\s+(?:वायरल|कॉन्टैक्ट)",
+          "(?:लोन|ऋण|कर्ज)[^.\\n।]{0,10}(?:मंज़ूर|मंजूर|अप्रूव|स्वीकृत)"
         ],
         "mr": [
           "तात्काळ\\s+कर्ज",
-          "फोटो\\s+व्हायरल"
+          "फोटो\\s+व्हायरल",
+          "कर्ज[^.\\n]{0,10}मंजूर"
         ],
         "hinglish": [
           "photo\\s+viral\\s+kar\\s+(?:denge|dunga|denge)",
-          "instant\\s+loan"
+          "instant\\s+loan",
+          "loan[^.\\n]{0,15}(?:approve|sanction|manjoor)\\s+ho"
         ]
       }
     },
