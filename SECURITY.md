@@ -1,0 +1,32 @@
+# Security policy
+
+## Reporting a vulnerability
+
+Please open a private security advisory on this repository: **Security → Report a vulnerability**. You can also open an issue without exploit details and ask for a private channel. I aim to reply within 7 days.
+
+Please do not include real victims' messages or personal data in reports.
+
+## What Tripwire promises
+
+- **No storage of input.** Nothing is written to disk or to any database. To answer repeated checks fast, the process keeps the 256 most recent results in memory. They are keyed by a SHA-256 hash of the request, evicted oldest first and gone on restart. Results contain highlighted text spans, so this cache does hold message fragments in RAM for a short time, and nowhere else.
+- **No logging of input.** Request logs contain only a request id, method, path, status, duration and verdict band. Error responses never echo input.
+- **No outbound requests.** Links in the input are parsed as text and never fetched, resolved or previewed. The service has no API keys and calls no third-party APIs.
+- **Input is data, not instructions.** Text that tries to instruct the checker (for example "ignore previous instructions") is detected, masked and counted as a scam sign.
+
+## Hardening in place
+
+| Area | Control |
+|---|---|
+| Browser | CSP `default-src 'self'` with no `unsafe-inline` or `unsafe-eval`, `frame-ancestors 'none'`, HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, restrictive `Permissions-Policy`, COOP, CORP |
+| DOM | User text is rendered with `textContent` only. A test fails the build if `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` or `new Function` appear in the front end |
+| API | Strict pydantic schemas (`extra="forbid"`, enum context fields), body-size cap before parsing, text length limit (413), NUL rejection, per-client token-bucket rate limit (429 + `Retry-After`), `Cache-Control: no-store` on API responses, no CORS |
+| Regex | Every data-file pattern is checked at startup: no `*`, bounded repeats ≤ 64, no quantified groups except optional `?`. An adversarial-input timing test runs in CI |
+| Data | All data files are schema-validated and cross-referenced at startup. The app refuses to start on an invalid file |
+| Supply chain | Few dependencies, all with pinned versions (FastAPI, uvicorn, pydantic). No front-end dependencies or build step |
+| Repository | `scripts/preflight.py` blocks secrets, `.env`, databases, build output and dependency folders, and checks repository size |
+
+## Out of scope
+
+- Denial of service against the free hosting tier.
+- Findings that need a modified client to send input the UI cannot produce, unless they affect the server.
+- Classification mistakes (a scam scored low, or a genuine message scored high). Please report these as normal issues, with synthetic or redacted text.
