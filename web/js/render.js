@@ -28,7 +28,7 @@ export function gauge(score, band) {
 // ---- highlighted message -------------------------------------------------------------------------
 const KIND_RANK = { guard: 4, url: 3, email: 3, signal: 2, context: 1, counter: 0 };
 
-function highlighted(text, evidence, detailEl) {
+export function highlighted(text, evidence, detailEl) {
   const cuts = new Set([0, text.length]);
   const spans = evidence.filter((e) => e.end > e.start && e.start >= 0 && e.end <= text.length);
   for (const e of spans) { cuts.add(e.start); cuts.add(e.end); }

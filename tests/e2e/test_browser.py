@@ -210,6 +210,32 @@ def test_service_worker_handles_android_share_post(page: Page, base_url: str):
     assert cached and all(re.search(r"/(css|js|assets)/.+\?v=", u) for u in cached), cached
 
 
+def test_practice_quiz_scores_answers_and_shows_clues(page: Page, base_url: str):
+    examples = httpx.get(f"{base_url}/api/examples?lang=en").json()["examples"]
+    page.click("a[data-route='practice']")
+    card = page.locator("#practice-body section")
+    for n, ex in enumerate(examples, start=1):
+        expect(card.locator("h2")).to_have_text(I18N["en"]["ui.practice.question"].format(n=n, total=len(examples)))
+        if n > 1:
+            expect(card.locator("h2")).to_be_focused()  # keyboard users land on the new question
+        card.get_by_role("button", name=I18N["en"]["ui.practice.scam"], exact=True).click()
+        expect(card.locator("h3")).to_have_text(I18N["en"]["ui.practice.clues"])
+        if ex["label"] == "scam":
+            expect(card.locator(".status")).to_have_text(I18N["en"]["ui.practice.correct"])
+            right = sum(e["label"] == "scam" for e in examples[:n])
+            expect(card.locator(".card-head .muted")).to_have_text(I18N["en"]["ui.practice.score"].format(right=right))
+            assert card.locator(".message mark").count() >= 1  # the exact words behind the verdict
+            assert card.locator(".clue-list li").count() >= 1
+        else:
+            expect(card.locator(".status")).to_have_class(re.compile("error"))
+        expect(card.locator("button.btn").last).to_be_focused()
+        card.locator("button.btn").last.click()
+    scams = sum(ex["label"] == "scam" for ex in examples)
+    final = I18N["en"]["ui.practice.final"].format(right=scams, total=len(examples))
+    expect(page.locator("#practice-body h2")).to_have_text(final)
+    expect(page.locator("#practice-body h2")).to_be_focused()
+
+
 # ---------------------------------------------------------------- accessibility
 
 VIEWS = ["check", "xray", "playbooks", "help", "practice", "about"]

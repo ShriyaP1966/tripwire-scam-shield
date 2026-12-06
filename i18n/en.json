@@ -345,5 +345,8 @@
   "url.upi_pay": "A UPI payment link to {payee} for amount {amount}: opening it sends money, it does not receive it",
   "url.userinfo": "Link hides its real destination after an @ sign ({host})",
   "ui.app.name": "Tripwire",
-  "ui.app.description": "Paste a suspicious message and see how risky it is, the exact words behind the verdict and what to do next."
+  "ui.app.description": "Paste a suspicious message and see how risky it is, the exact words behind the verdict and what to do next.",
+  "ui.practice.clues": "Clues Tripwire found",
+  "ui.practice.no_clues": "No scam clues in this one.",
+  "ui.practice.finish": "See my score"
 }
