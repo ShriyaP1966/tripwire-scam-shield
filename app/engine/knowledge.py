@@ -392,9 +392,10 @@ def _registrable_label(domain: str, suffixes: frozenset[str]) -> str:
 
 def _hash_files(paths: list[Path]) -> str:
     h = hashlib.sha256()
-    for p in sorted(paths):
+    # Line endings are normalised so a Windows checkout (CRLF) and Linux (LF) give the same version.
+    for p in sorted(paths, key=lambda q: q.as_posix()):
         h.update(p.name.encode())
-        h.update(p.read_bytes())
+        h.update(p.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:10]
 
 
