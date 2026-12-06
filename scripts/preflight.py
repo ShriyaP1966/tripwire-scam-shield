@@ -4,6 +4,7 @@ Fails (exit 1) if any of these is true:
   * tracked files exceed the size budget
   * more than one branch exists (locally or on origin)
   * a secret, .env, database, node_modules, virtualenv or build folder is tracked
+  * gitleaks (when installed) finds a secret anywhere in the git history
   * a commit is authored by anyone other than the project owner
   * a commit message carries co-author or tool attribution lines
   * ruff, mypy (strict, app/) or the test suite fails
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -120,6 +122,15 @@ def main() -> int:
         email = git("config", "user.email", check=False).strip()
         configured = f"{name} <{email}>"
         check("git identity configured as owner", configured == EXPECTED_AUTHOR, configured)
+
+    gitleaks = shutil.which("gitleaks")
+    if gitleaks:
+        leaks = subprocess.run(
+            [gitleaks, "git", "--redact", "--no-banner", "."], cwd=ROOT, capture_output=True, text=True
+        )
+        check("gitleaks: no secrets in git history", leaks.returncode == 0, leaks.stderr.strip()[-400:])
+    else:
+        print("  [INFO] gitleaks not installed locally; CI scans the full history on every push")
 
     ruff = subprocess.run(
         [sys.executable, "-m", "ruff", "check", "."], cwd=ROOT, capture_output=True, text=True
