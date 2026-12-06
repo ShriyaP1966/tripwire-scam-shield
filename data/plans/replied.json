@@ -1,0 +1,53 @@
+{
+  "id": "replied",
+  "title": {
+    "en": "You replied to them",
+    "hi": "आपने उन्हें जवाब दिया",
+    "mr": "तुम्ही त्यांना उत्तर दिले"
+  },
+  "time_box": {
+    "en": "Stop the conversation; expect follow-ups.",
+    "hi": "बातचीत रोकें; और संदेश आएँगे।",
+    "mr": "संवाद थांबवा; आणखी संदेश येतील."
+  },
+  "steps": [
+    {
+      "when": "now",
+      "text": {
+        "en": "Stop replying and block the number. Do not call back.",
+        "hi": "जवाब देना बंद करें और नंबर ब्लॉक करें। वापस कॉल न करें।",
+        "mr": "उत्तर देणे थांबवा आणि नंबर ब्लॉक करा. परत कॉल करू नका."
+      },
+      "resources": []
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Report the number on Chakshu.",
+        "hi": "नंबर की चक्षु पर रिपोर्ट करें।",
+        "mr": "नंबर चक्षुवर नोंदवा."
+      },
+      "resources": [
+        "chakshu"
+      ]
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Tell family so they recognise the same script.",
+        "hi": "परिवार को बताएँ ताकि वे यही कहानी पहचान सकें।",
+        "mr": "कुटुंबाला सांगा म्हणजे ते हीच कथा ओळखू शकतील."
+      },
+      "resources": []
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Expect calls from fake \"officers\" or \"recovery agents\"; do not engage.",
+        "hi": "नकली \"अधिकारी\" या \"रिकवरी एजेंट\" के कॉल आ सकते हैं; बात न करें।",
+        "mr": "बनावट \"अधिकारी\" किंवा \"रिकव्हरी एजंट\"चे कॉल येऊ शकतात; बोलू नका."
+      },
+      "resources": []
+    }
+  ]
+}

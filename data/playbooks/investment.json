@@ -1,0 +1,169 @@
+{
+  "id": "investment",
+  "anchors": [
+    "rew.returns"
+  ],
+  "name": {
+    "en": "Investment / trading group",
+    "hi": "निवेश / ट्रेडिंग ग्रुप",
+    "mr": "गुंतवणूक / ट्रेडिंग ग्रुप"
+  },
+  "summary": {
+    "en": "A \"VIP\" stock or crypto group promises guaranteed returns, shows fake profits on an app, then demands taxes or fees before any withdrawal.",
+    "hi": "एक \"VIP\" स्टॉक या क्रिप्टो ग्रुप गारंटीड रिटर्न का वादा करता है, ऐप पर नकली मुनाफा दिखाता है, फिर निकासी से पहले टैक्स या फीस माँगता है।",
+    "mr": "एक \"VIP\" स्टॉक किंवा क्रिप्टो ग्रुप हमखास परताव्याचे वचन देतो, ॲपवर बनावट नफा दाखवतो, मग पैसे काढण्याआधी कर किंवा फी मागतो."
+  },
+  "red_flags": [
+    {
+      "en": "Guaranteed or daily returns",
+      "hi": "गारंटीड या रोज़ाना रिटर्न",
+      "mr": "हमखास किंवा रोजचा परतावा"
+    },
+    {
+      "en": "Unknown trading apps or websites",
+      "hi": "अनजान ट्रेडिंग ऐप या वेबसाइट",
+      "mr": "अनोळखी ट्रेडिंग ॲप किंवा वेबसाइट"
+    },
+    {
+      "en": "Fees to withdraw your profits",
+      "hi": "मुनाफा निकालने के लिए फीस",
+      "mr": "नफा काढण्यासाठी फी"
+    }
+  ],
+  "stages": [
+    {
+      "id": "hook",
+      "signals": [
+        "rew.returns",
+        "con.move_channel"
+      ],
+      "title": {
+        "en": "Tips group",
+        "hi": "टिप्स ग्रुप",
+        "mr": "टिप्स ग्रुप"
+      },
+      "description": {
+        "en": "Guaranteed returns, IPO allotments, \"VIP\" groups.",
+        "hi": "गारंटीड रिटर्न, IPO अलॉटमेंट, \"VIP\" ग्रुप।",
+        "mr": "हमखास परतावा, IPO अलॉटमेंट, \"VIP\" ग्रुप."
+      },
+      "next_demand": {
+        "en": "They will ask you to install a trading app or open a website.",
+        "hi": "वे ट्रेडिंग ऐप इंस्टॉल करवाएँगे या वेबसाइट खुलवाएँगे।",
+        "mr": "ते ट्रेडिंग ॲप इन्स्टॉल करायला किंवा वेबसाइट उघडायला लावतील."
+      }
+    },
+    {
+      "id": "platform",
+      "signals": [
+        "ra.install_app",
+        "ra.apk",
+        "con.click_link",
+        "url:*"
+      ],
+      "title": {
+        "en": "Fake platform",
+        "hi": "नकली प्लेटफ़ॉर्म",
+        "mr": "बनावट प्लॅटफॉर्म"
+      },
+      "description": {
+        "en": "An app or site that shows a balance they control.",
+        "hi": "ऐप या साइट जिसका बैलेंस वे नियंत्रित करते हैं।",
+        "mr": "ॲप किंवा साइट जिची शिल्लक ते नियंत्रित करतात."
+      },
+      "next_demand": {
+        "en": "They will show fast profits and ask for a bigger deposit.",
+        "hi": "वे तेज़ मुनाफा दिखाकर बड़ी जमा माँगेंगे।",
+        "mr": "ते वेगवान नफा दाखवून मोठे डिपॉझिट मागतील."
+      }
+    },
+    {
+      "id": "deposit",
+      "signals": [
+        "pay.transfer_demand",
+        "pay.giftcard_crypto"
+      ],
+      "title": {
+        "en": "Deposits",
+        "hi": "जमा",
+        "mr": "डिपॉझिट"
+      },
+      "description": {
+        "en": "Money goes to personal or company accounts, not a broker.",
+        "hi": "पैसा ब्रोकर नहीं, निजी या कंपनी खातों में जाता है।",
+        "mr": "पैसे ब्रोकरकडे नाही, खाजगी किंवा कंपनी खात्यांत जातात."
+      },
+      "next_demand": {
+        "en": "When you try to withdraw, they will demand a tax or fee.",
+        "hi": "निकालने पर वे टैक्स या फीस माँगेंगे।",
+        "mr": "पैसे काढताना ते कर किंवा फी मागतील."
+      }
+    },
+    {
+      "id": "withdrawal_fee",
+      "signals": [
+        "pay.fee"
+      ],
+      "title": {
+        "en": "Withdrawal fee",
+        "hi": "निकासी फीस",
+        "mr": "पैसे काढण्याची फी"
+      },
+      "description": {
+        "en": "\"Pay 20% tax first\".",
+        "hi": "\"पहले 20% टैक्स भरें\"।",
+        "mr": "\"आधी 20% कर भरा\"."
+      },
+      "next_demand": {
+        "en": "The app will vanish after the last payment.",
+        "hi": "आख़िरी भुगतान के बाद ऐप गायब हो जाएगा।",
+        "mr": "शेवटच्या पेमेंटनंतर ॲप गायब होईल."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "What is your SEBI registration number? I will verify it on SEBI's website and invest only through my own broker.",
+      "hi": "आपका SEBI पंजीकरण नंबर क्या है? मैं SEBI की वेबसाइट पर जाँचूँगा/जाँचूँगी और केवल अपने ब्रोकर से निवेश करूँगा/करूँगी।",
+      "mr": "तुमचा SEBI नोंदणी क्रमांक काय आहे? मी SEBI च्या वेबसाइटवर तपासेन आणि फक्त माझ्या ब्रोकरमार्फत गुंतवणूक करेन."
+    },
+    "why": {
+      "en": "Registered advisers can be looked up; scam groups avoid regulated channels.",
+      "hi": "पंजीकृत सलाहकारों को जाँचा जा सकता है; स्कैम ग्रुप नियंत्रित माध्यमों से बचते हैं।",
+      "mr": "नोंदणीकृत सल्लागार तपासता येतात; स्कॅम ग्रुप नियंत्रित मार्ग टाळतात."
+    }
+  },
+  "safe_response": {
+    "en": "Do not deposit. Only invest through a SEBI-registered broker's own app.",
+    "hi": "जमा न करें। केवल SEBI-पंजीकृत ब्रोकर के अपने ऐप से निवेश करें।",
+    "mr": "डिपॉझिट करू नका. फक्त SEBI-नोंदणीकृत ब्रोकरच्या ॲपमधून गुंतवणूक करा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What is your SEBI registration number?",
+        "hi": "आपका SEBI पंजीकरण नंबर क्या है?",
+        "mr": "तुमचा SEBI नोंदणी क्रमांक काय आहे?"
+      },
+      {
+        "en": "Can I invest through my existing broker instead of your app?",
+        "hi": "क्या मैं आपके ऐप की बजाय अपने मौजूदा ब्रोकर से निवेश कर सकता/सकती हूँ?",
+        "mr": "मी तुमच्या ॲपऐवजी माझ्या सध्याच्या ब्रोकरमार्फत गुंतवणूक करू शकतो/शकते का?"
+      },
+      {
+        "en": "Why must I pay a fee before withdrawing my own money?",
+        "hi": "अपना पैसा निकालने से पहले फीस क्यों देनी होगी?",
+        "mr": "स्वतःचे पैसे काढण्याआधी फी का भरावी लागेल?"
+      }
+    ],
+    "reply": {
+      "en": "I invest only through my registered broker. Please do not add me to groups.",
+      "hi": "मैं केवल अपने पंजीकृत ब्रोकर से निवेश करता/करती हूँ। कृपया मुझे ग्रुप में न जोड़ें।",
+      "mr": "मी फक्त माझ्या नोंदणीकृत ब्रोकरमार्फत गुंतवणूक करतो/करते. कृपया मला ग्रुपमध्ये जोडू नका."
+    }
+  },
+  "resources": [
+    "helpline_1930",
+    "portal_cybercrime"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "loan_app",
+  "anchors": [
+    "pre.loan"
+  ],
+  "name": {
+    "en": "Instant loan app",
+    "hi": "इंस्टेंट लोन ऐप",
+    "mr": "इन्स्टंट लोन ॲप"
+  },
+  "summary": {
+    "en": "An app gives a small instant loan without checks, reads your contacts and photos, then harasses you with morphed images and threats to pay far more than you borrowed.",
+    "hi": "एक ऐप बिना जाँच के छोटा लोन देता है, आपके कॉन्टैक्ट और फ़ोटो पढ़ता है, फिर मॉर्फ़ की गई तस्वीरों और धमकियों से उधार से कहीं ज़्यादा वसूलता है।",
+    "mr": "एक ॲप तपासणीशिवाय छोटे कर्ज देतो, तुमचे कॉन्टॅक्ट आणि फोटो वाचतो, मग मॉर्फ केलेल्या फोटोंनी आणि धमक्यांनी घेतलेल्यापेक्षा खूप जास्त वसूल करतो."
+  },
+  "red_flags": [
+    {
+      "en": "Loans with no documents or credit check",
+      "hi": "बिना दस्तावेज़ या क्रेडिट जाँच के लोन",
+      "mr": "कागदपत्रे किंवा क्रेडिट तपासणीशिवाय कर्ज"
+    },
+    {
+      "en": "Apps asking for contacts and gallery access",
+      "hi": "कॉन्टैक्ट और गैलरी अनुमति माँगने वाले ऐप",
+      "mr": "कॉन्टॅक्ट आणि गॅलरी परवानगी मागणारे ॲप"
+    },
+    {
+      "en": "Threats to send photos to your contacts",
+      "hi": "आपके कॉन्टैक्ट को फ़ोटो भेजने की धमकी",
+      "mr": "तुमच्या कॉन्टॅक्टना फोटो पाठवण्याची धमकी"
+    }
+  ],
+  "stages": [
+    {
+      "id": "offer",
+      "signals": [
+        "pre.loan"
+      ],
+      "title": {
+        "en": "Instant loan",
+        "hi": "तुरंत लोन",
+        "mr": "तात्काळ कर्ज"
+      },
+      "description": {
+        "en": "Approval in minutes, no documents.",
+        "hi": "मिनटों में मंज़ूरी, कोई दस्तावेज़ नहीं।",
+        "mr": "काही मिनिटांत मंजुरी, कागदपत्रे नाहीत."
+      },
+      "next_demand": {
+        "en": "They will ask you to install an app from a link.",
+        "hi": "वे लिंक से ऐप इंस्टॉल करवाएँगे।",
+        "mr": "ते लिंकवरून ॲप इन्स्टॉल करायला लावतील."
+      }
+    },
+    {
+      "id": "install",
+      "signals": [
+        "ra.install_app",
+        "ra.apk",
+        "con.click_link"
+      ],
+      "title": {
+        "en": "App with permissions",
+        "hi": "अनुमतियों वाला ऐप",
+        "mr": "परवानग्या असलेले ॲप"
+      },
+      "description": {
+        "en": "The app copies contacts and photos.",
+        "hi": "ऐप कॉन्टैक्ट और फ़ोटो कॉपी करता है।",
+        "mr": "ॲप कॉन्टॅक्ट आणि फोटो कॉपी करतो."
+      },
+      "next_demand": {
+        "en": "You will get less than promised and a short repayment date.",
+        "hi": "आपको वादे से कम पैसा और कम समय में चुकाने की तारीख मिलेगी।",
+        "mr": "तुम्हाला वचनापेक्षा कमी पैसे आणि परतफेडीची जवळची तारीख मिळेल."
+      }
+    },
+    {
+      "id": "harassment",
+      "signals": [
+        "thr.legal",
+        "sec.dont_tell",
+        "urg.deadline"
+      ],
+      "title": {
+        "en": "Harassment",
+        "hi": "उत्पीड़न",
+        "mr": "छळ"
+      },
+      "description": {
+        "en": "Abusive calls, morphed photos, messages to your contacts.",
+        "hi": "गाली भरे कॉल, मॉर्फ़ फ़ोटो, कॉन्टैक्ट को संदेश।",
+        "mr": "शिवीगाळ करणारे कॉल, मॉर्फ फोटो, कॉन्टॅक्टना संदेश."
+      },
+      "next_demand": {
+        "en": "They will demand repeated payments to new accounts.",
+        "hi": "वे नए खातों में बार-बार भुगतान माँगेंगे।",
+        "mr": "ते नवीन खात्यांत वारंवार पैसे मागतील."
+      }
+    },
+    {
+      "id": "extortion",
+      "signals": [
+        "pay.transfer_demand",
+        "pay.fee"
+      ],
+      "title": {
+        "en": "Extortion",
+        "hi": "वसूली",
+        "mr": "खंडणी"
+      },
+      "description": {
+        "en": "Payments never close the loan.",
+        "hi": "भुगतान से लोन कभी बंद नहीं होता।",
+        "mr": "पैसे भरूनही कर्ज कधीच बंद होत नाही."
+      },
+      "next_demand": {
+        "en": "Demands continue until reported.",
+        "hi": "रिपोर्ट होने तक माँगें चलती रहती हैं।",
+        "mr": "तक्रार होईपर्यंत मागण्या सुरूच राहतात."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "Which RBI-registered bank or NBFC issued this loan, and where is the loan agreement?",
+      "hi": "यह लोन किस RBI-पंजीकृत बैंक या NBFC ने दिया, और लोन अनुबंध कहाँ है?",
+      "mr": "हे कर्ज कोणत्या RBI-नोंदणीकृत बँक किंवा NBFC ने दिले, आणि कर्ज करार कुठे आहे?"
+    },
+    "why": {
+      "en": "Legal lenders name their regulated partner and share a loan agreement.",
+      "hi": "कानूनी ऋणदाता अपने नियंत्रित साझेदार का नाम और लोन अनुबंध देते हैं।",
+      "mr": "कायदेशीर कर्जदाते त्यांच्या नियंत्रित भागीदाराचे नाव आणि कर्ज करार देतात."
+    }
+  },
+  "safe_response": {
+    "en": "Do not pay new accounts. Keep screenshots, warn your contacts and report at 1930 / cybercrime.gov.in.",
+    "hi": "नए खातों में भुगतान न करें। स्क्रीनशॉट रखें, कॉन्टैक्ट को सावधान करें और 1930 / cybercrime.gov.in पर रिपोर्ट करें।",
+    "mr": "नवीन खात्यांत पैसे भरू नका. स्क्रीनशॉट ठेवा, कॉन्टॅक्टना सावध करा आणि 1930 / cybercrime.gov.in वर तक्रार करा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What is the lender's RBI registration or NBFC name?",
+        "hi": "ऋणदाता का RBI पंजीकरण या NBFC नाम क्या है?",
+        "mr": "कर्जदात्याचे RBI नोंदणी किंवा NBFC नाव काय?"
+      },
+      {
+        "en": "Can you send the signed loan agreement and repayment schedule?",
+        "hi": "क्या आप हस्ताक्षरित लोन अनुबंध और भुगतान अनुसूची भेज सकते हैं?",
+        "mr": "तुम्ही सही केलेला कर्ज करार आणि परतफेड वेळापत्रक पाठवू शकता का?"
+      },
+      {
+        "en": "Why is the payment account different from the lender's name?",
+        "hi": "भुगतान खाता ऋणदाता के नाम से अलग क्यों है?",
+        "mr": "पेमेंट खाते कर्जदात्याच्या नावापेक्षा वेगळे का आहे?"
+      }
+    ],
+    "reply": {
+      "en": "I will repay only through the regulated lender after seeing the agreement. Further threats will be reported to the police.",
+      "hi": "अनुबंध देखने के बाद मैं केवल नियंत्रित ऋणदाता के माध्यम से भुगतान करूँगा/करूँगी। आगे की धमकियों की पुलिस में रिपोर्ट होगी।",
+      "mr": "करार पाहिल्यानंतर मी फक्त नियंत्रित कर्जदात्यामार्फत परतफेड करेन. पुढील धमक्यांची पोलिसांत तक्रार केली जाईल."
+    }
+  },
+  "resources": [
+    "helpline_1930",
+    "portal_cybercrime",
+    "emergency_112"
+  ]
+}

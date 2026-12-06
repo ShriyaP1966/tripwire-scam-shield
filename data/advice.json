@@ -1,0 +1,308 @@
+{
+  "rules": [
+    {
+      "id": "risky.no_act",
+      "priority": 100,
+      "when": {
+        "band_in": [
+          "likely_scam"
+        ]
+      },
+      "text": {
+        "en": "Do not reply, call back, click, pay or share any code.",
+        "hi": "जवाब, वापस कॉल, क्लिक, भुगतान या कोई कोड साझा न करें।",
+        "mr": "उत्तर, परत कॉल, क्लिक, पेमेंट किंवा कोणताही कोड शेअर करू नका."
+      }
+    },
+    {
+      "id": "risky.verify",
+      "priority": 95,
+      "when": {
+        "band_in": [
+          "suspicious"
+        ]
+      },
+      "text": {
+        "en": "Pause. Verify through an official number or app you find yourself, not one in the message.",
+        "hi": "रुकें। संदेश वाले नहीं, खुद खोजे आधिकारिक नंबर या ऐप से पुष्टि करें।",
+        "mr": "थांबा. संदेशातील नव्हे, स्वतः शोधलेल्या अधिकृत नंबर किंवा ॲपद्वारे खात्री करा."
+      }
+    },
+    {
+      "id": "risky.report",
+      "priority": 70,
+      "when": {
+        "band_in": [
+          "likely_scam",
+          "suspicious"
+        ]
+      },
+      "text": {
+        "en": "Report the message on Chakshu (sancharsaathi.gov.in/sfc), then delete it.",
+        "hi": "संदेश की चक्षु (sancharsaathi.gov.in/sfc) पर रिपोर्ट करें, फिर हटा दें।",
+        "mr": "संदेश चक्षुवर (sancharsaathi.gov.in/sfc) नोंदवा, मग हटवा."
+      }
+    },
+    {
+      "id": "calm.links",
+      "priority": 60,
+      "when": {
+        "band_in": [
+          "no_strong_signs",
+          "insufficient"
+        ]
+      },
+      "text": {
+        "en": "Still type official addresses yourself instead of tapping links, and never share OTPs.",
+        "hi": "फिर भी लिंक टैप करने की बजाय आधिकारिक पता खुद टाइप करें और OTP कभी साझा न करें।",
+        "mr": "तरीही लिंक टॅप करण्याऐवजी अधिकृत पत्ता स्वतः टाइप करा आणि OTP कधीही शेअर करू नका."
+      }
+    },
+    {
+      "id": "signal.otp",
+      "priority": 90,
+      "when": {
+        "signals_any": [
+          "cred.otp",
+          "cred.pin_card"
+        ]
+      },
+      "text": {
+        "en": "No bank, courier, police or company will ever need your OTP, PIN or CVV.",
+        "hi": "किसी बैंक, कूरियर, पुलिस या कंपनी को कभी आपके OTP, PIN या CVV की ज़रूरत नहीं होती।",
+        "mr": "कोणत्याही बँक, कुरिअर, पोलीस किंवा कंपनीला तुमचा OTP, PIN किंवा CVV कधीही लागत नाही."
+      }
+    },
+    {
+      "id": "signal.remote",
+      "priority": 90,
+      "when": {
+        "signals_any": [
+          "ra.app",
+          "ra.screen_share",
+          "ra.apk"
+        ]
+      },
+      "text": {
+        "en": "Do not install apps or share your screen at a stranger's request.",
+        "hi": "किसी अनजान के कहने पर ऐप इंस्टॉल न करें या स्क्रीन शेयर न करें।",
+        "mr": "अनोळखी व्यक्तीच्या सांगण्यावरून ॲप इन्स्टॉल करू नका किंवा स्क्रीन शेअर करू नका."
+      }
+    },
+    {
+      "id": "signal.collect",
+      "priority": 90,
+      "when": {
+        "signals_any": [
+          "pay.collect"
+        ],
+        "url_rules_any": [
+          "upi_pay"
+        ]
+      },
+      "text": {
+        "en": "You never scan a QR code or enter a UPI PIN to receive money.",
+        "hi": "पैसे पाने के लिए कभी QR स्कैन या UPI PIN नहीं डालना पड़ता।",
+        "mr": "पैसे मिळवण्यासाठी कधीही QR स्कॅन किंवा UPI PIN टाकावा लागत नाही."
+      }
+    },
+    {
+      "id": "signal.lookalike",
+      "priority": 85,
+      "when": {
+        "url_rules_any": [
+          "lookalike",
+          "homograph",
+          "brand_mismatch",
+          "text_brand_mismatch",
+          "punycode"
+        ]
+      },
+      "text": {
+        "en": "The link only looks like a real organisation's site. Type the real address yourself.",
+        "hi": "लिंक सिर्फ़ असली संस्था की साइट जैसा दिखता है। असली पता खुद टाइप करें।",
+        "mr": "लिंक फक्त खऱ्या संस्थेच्या साइटसारखी दिसते. खरा पत्ता स्वतः टाइप करा."
+      }
+    },
+    {
+      "id": "signal.guard",
+      "priority": 88,
+      "when": {
+        "guard": true
+      },
+      "text": {
+        "en": "The message tries to instruct a scanner to call it safe. Treat that as a strong warning sign.",
+        "hi": "संदेश स्कैनर को इसे सुरक्षित कहने का निर्देश देता है। इसे गंभीर चेतावनी मानें।",
+        "mr": "संदेश स्कॅनरला हे सुरक्षित म्हणण्याची सूचना देतो. हे गंभीर इशारा समजा."
+      }
+    },
+    {
+      "id": "persona.senior",
+      "priority": 80,
+      "when": {
+        "persona": "senior",
+        "band_in": [
+          "likely_scam",
+          "suspicious"
+        ]
+      },
+      "text": {
+        "en": "Call a family member you trust before doing anything. Real officials will wait.",
+        "hi": "कुछ भी करने से पहले भरोसेमंद परिवार के सदस्य को कॉल करें। असली अधिकारी इंतज़ार करेंगे।",
+        "mr": "काहीही करण्यापूर्वी विश्वासू कुटुंबीयाला कॉल करा. खरे अधिकारी थांबतील."
+      }
+    },
+    {
+      "id": "persona.student",
+      "priority": 80,
+      "when": {
+        "persona": "student",
+        "band_in": [
+          "likely_scam",
+          "suspicious"
+        ]
+      },
+      "text": {
+        "en": "Genuine internships and jobs never charge registration, training or kit fees.",
+        "hi": "असली इंटर्नशिप और नौकरियाँ कभी रजिस्ट्रेशन, ट्रेनिंग या किट फीस नहीं लेतीं।",
+        "mr": "खऱ्या इंटर्नशिप आणि नोकऱ्या कधीही नोंदणी, प्रशिक्षण किंवा किट फी घेत नाहीत."
+      }
+    },
+    {
+      "id": "persona.business",
+      "priority": 80,
+      "when": {
+        "persona": "business"
+      },
+      "text": {
+        "en": "Confirm every payment in your bank or UPI app itself, not from a screenshot or SMS shown by a customer.",
+        "hi": "हर भुगतान ग्राहक के स्क्रीनशॉट या SMS से नहीं, अपने बैंक या UPI ऐप में ही पुष्टि करें।",
+        "mr": "प्रत्येक पेमेंट ग्राहकाच्या स्क्रीनशॉट किंवा SMS वरून नव्हे, तुमच्या बँक किंवा UPI ॲपमध्येच तपासा."
+      }
+    },
+    {
+      "id": "persona.professional",
+      "priority": 75,
+      "when": {
+        "persona": "professional",
+        "band_in": [
+          "likely_scam",
+          "suspicious"
+        ]
+      },
+      "text": {
+        "en": "If it reached your work email, report it to your IT or security team before deleting it.",
+        "hi": "अगर यह ऑफिस ईमेल पर आया है, तो हटाने से पहले IT या सिक्योरिटी टीम को रिपोर्ट करें।",
+        "mr": "हे ऑफिस ईमेलवर आले असेल, तर हटवण्याआधी IT किंवा सिक्युरिटी टीमला कळवा."
+      }
+    },
+    {
+      "id": "expect.parcel",
+      "priority": 85,
+      "when": {
+        "expecting": "parcel",
+        "playbook_in": [
+          "courier_customs"
+        ]
+      },
+      "text": {
+        "en": "Scammers time these messages to real deliveries. Track your parcel only in the seller's or courier's official app.",
+        "hi": "स्कैमर ये संदेश असली डिलीवरी के समय भेजते हैं। पार्सल केवल विक्रेता या कूरियर के आधिकारिक ऐप में ट्रैक करें।",
+        "mr": "स्कॅमर हे संदेश खऱ्या डिलिव्हरीच्या वेळी पाठवतात. पार्सल फक्त विक्रेत्याच्या किंवा कुरिअरच्या अधिकृत ॲपमध्ये ट्रॅक करा."
+      }
+    },
+    {
+      "id": "expect.job",
+      "priority": 85,
+      "when": {
+        "expecting": "job",
+        "playbook_in": [
+          "job_task"
+        ]
+      },
+      "text": {
+        "en": "Because you are job hunting, this message is built to look believable. Real offers come through the company's own domain and never ask for money.",
+        "hi": "आप नौकरी ढूँढ रहे हैं, इसलिए यह संदेश भरोसेमंद दिखने के लिए बनाया गया है। असली ऑफ़र कंपनी के अपने डोमेन से आते हैं और कभी पैसे नहीं माँगते।",
+        "mr": "तुम्ही नोकरी शोधत आहात, म्हणून हा संदेश विश्वासार्ह दिसेल असा बनवला आहे. खऱ्या ऑफर कंपनीच्या स्वतःच्या डोमेनवरून येतात आणि कधीही पैसे मागत नाहीत."
+      }
+    },
+    {
+      "id": "expect.refund",
+      "priority": 85,
+      "when": {
+        "expecting": "refund",
+        "playbook_in": [
+          "refund_collect",
+          "tech_support"
+        ]
+      },
+      "text": {
+        "en": "Real refunds go back to your original payment method automatically. No app, PIN or call is needed.",
+        "hi": "असली रिफंड अपने-आप मूल भुगतान माध्यम में आते हैं। कोई ऐप, PIN या कॉल नहीं चाहिए।",
+        "mr": "खरे परतावे आपोआप मूळ पेमेंट पद्धतीत येतात. कोणतेही ॲप, PIN किंवा कॉल लागत नाही."
+      }
+    },
+    {
+      "id": "expect.payment",
+      "priority": 80,
+      "when": {
+        "expecting": "payment",
+        "signals_any": [
+          "pay.collect",
+          "pay.transfer_demand"
+        ]
+      },
+      "text": {
+        "en": "Expecting money? Check your bank app for the credit. A request to approve or pay is not a payment to you.",
+        "hi": "पैसे का इंतज़ार है? क्रेडिट बैंक ऐप में देखें। अप्रूव या भुगतान की माँग आपको भुगतान नहीं है।",
+        "mr": "पैशांची वाट पाहताय? क्रेडिट बँक ॲपमध्ये तपासा. मंजुरी किंवा पेमेंटची मागणी म्हणजे तुम्हाला मिळालेले पैसे नाहीत."
+      }
+    },
+    {
+      "id": "sender.known",
+      "priority": 78,
+      "when": {
+        "known_sender": "yes",
+        "band_in": [
+          "likely_scam",
+          "suspicious"
+        ]
+      },
+      "text": {
+        "en": "Accounts get hacked and numbers get spoofed. Call the person on the number you already had before acting.",
+        "hi": "खाते हैक होते हैं और नंबर नकली बनते हैं। कुछ करने से पहले व्यक्ति को उसके पुराने नंबर पर कॉल करें।",
+        "mr": "खाती हॅक होतात आणि नंबर बनावट बनवले जातात. काही करण्याआधी व्यक्तीला जुन्या नंबरवर कॉल करा."
+      }
+    }
+  ],
+  "max_items": 6,
+  "verifier_default": {
+    "questions": [
+      {
+        "en": "What is your full name, employee ID and office address?",
+        "hi": "आपका पूरा नाम, कर्मचारी ID और कार्यालय का पता क्या है?",
+        "mr": "तुमचे पूर्ण नाव, कर्मचारी ID आणि कार्यालयाचा पत्ता काय?"
+      },
+      {
+        "en": "Which official number can I call back to confirm this?",
+        "hi": "इसकी पुष्टि के लिए मैं किस आधिकारिक नंबर पर कॉल करूँ?",
+        "mr": "याची खात्री करण्यासाठी मी कोणत्या अधिकृत नंबरवर कॉल करू?"
+      },
+      {
+        "en": "Can I handle this in person at your office or branch?",
+        "hi": "क्या मैं यह आपके कार्यालय या शाखा में जाकर कर सकता/सकती हूँ?",
+        "mr": "मी हे तुमच्या कार्यालयात किंवा शाखेत जाऊन करू शकतो/शकते का?"
+      }
+    ],
+    "reply": {
+      "en": "I will verify this myself through official channels before doing anything.",
+      "hi": "कुछ भी करने से पहले मैं आधिकारिक माध्यमों से खुद पुष्टि करूँगा/करूँगी।",
+      "mr": "काहीही करण्याआधी मी अधिकृत मार्गांनी स्वतः खात्री करेन."
+    }
+  },
+  "brand_fallback": {
+    "en": "the organisation",
+    "hi": "संस्था",
+    "mr": "संस्था"
+  }
+}

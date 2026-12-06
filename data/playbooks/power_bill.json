@@ -1,0 +1,194 @@
+{
+  "id": "power_bill",
+  "anchors": [
+    "pre.bill",
+    "thr.disconnect"
+  ],
+  "name": {
+    "en": "Electricity bill disconnection",
+    "hi": "बिजली बिल कनेक्शन कटना",
+    "mr": "वीज बिल कनेक्शन तोडणे"
+  },
+  "summary": {
+    "en": "An SMS says last month's bill was not updated and power will be cut tonight. You are told to call an \"officer\", who sends a remote-access app or a small payment link.",
+    "hi": "SMS कहता है कि पिछले महीने का बिल अपडेट नहीं हुआ और आज रात बिजली कटेगी। एक \"अधिकारी\" को कॉल करवाते हैं जो रिमोट-एक्सेस ऐप या छोटे भुगतान का लिंक भेजता है।",
+    "mr": "SMS सांगतो की मागच्या महिन्याचे बिल अपडेट झाले नाही आणि आज रात्री वीज तोडली जाईल. एका \"अधिकाऱ्याला\" कॉल करायला सांगतात जो रिमोट-ॲक्सेस ॲप किंवा छोट्या पेमेंटची लिंक पाठवतो."
+  },
+  "red_flags": [
+    {
+      "en": "Disconnection \"tonight\" by SMS",
+      "hi": "SMS से \"आज रात\" कनेक्शन कटना",
+      "mr": "SMS ने \"आज रात्री\" कनेक्शन तोडणे"
+    },
+    {
+      "en": "A personal mobile number for the \"electricity officer\"",
+      "hi": "\"बिजली अधिकारी\" का निजी मोबाइल नंबर",
+      "mr": "\"वीज अधिकाऱ्याचा\" खाजगी मोबाइल नंबर"
+    },
+    {
+      "en": "Being asked to install an app to pay",
+      "hi": "भुगतान के लिए ऐप इंस्टॉल करवाना",
+      "mr": "पेमेंटसाठी ॲप इन्स्टॉल करायला लावणे"
+    }
+  ],
+  "stages": [
+    {
+      "id": "notice",
+      "signals": [
+        "pre.bill"
+      ],
+      "title": {
+        "en": "Bill \"not updated\"",
+        "hi": "बिल \"अपडेट नहीं\"",
+        "mr": "बिल \"अपडेट नाही\""
+      },
+      "description": {
+        "en": "Last month's bill supposedly unpaid.",
+        "hi": "पिछले महीने का बिल कथित रूप से बकाया।",
+        "mr": "मागच्या महिन्याचे बिल कथितपणे थकलेले."
+      },
+      "next_demand": {
+        "en": "They will threaten disconnection tonight.",
+        "hi": "वे आज रात कनेक्शन काटने की धमकी देंगे।",
+        "mr": "ते आज रात्री कनेक्शन तोडण्याची धमकी देतील."
+      }
+    },
+    {
+      "id": "threat",
+      "signals": [
+        "thr.disconnect",
+        "urg.deadline",
+        "urg.immediate"
+      ],
+      "title": {
+        "en": "Disconnection threat",
+        "hi": "कनेक्शन काटने की धमकी",
+        "mr": "कनेक्शन तोडण्याची धमकी"
+      },
+      "description": {
+        "en": "\"Power will be cut at 9:30 pm.\"",
+        "hi": "\"रात 9:30 बजे बिजली कटेगी।\"",
+        "mr": "\"रात्री 9:30 वाजता वीज तोडली जाईल.\""
+      },
+      "next_demand": {
+        "en": "They will tell you to call an \"officer\" on a mobile number.",
+        "hi": "वे एक मोबाइल नंबर पर \"अधिकारी\" को कॉल करने को कहेंगे।",
+        "mr": "ते एका मोबाइल नंबरवर \"अधिकाऱ्याला\" कॉल करायला सांगतील."
+      }
+    },
+    {
+      "id": "call",
+      "signals": [
+        "con.move_channel"
+      ],
+      "title": {
+        "en": "Call the \"officer\"",
+        "hi": "\"अधिकारी\" को कॉल",
+        "mr": "\"अधिकाऱ्याला\" कॉल"
+      },
+      "description": {
+        "en": "A friendly voice offers to fix it.",
+        "hi": "एक मददगार आवाज़ इसे ठीक करने की पेशकश करती है।",
+        "mr": "एक मदत करणारा आवाज ते दुरुस्त करण्याची ऑफर देतो."
+      },
+      "next_demand": {
+        "en": "They will ask you to install an app or open a link to pay Rs 10.",
+        "hi": "वे ₹10 भरने के लिए ऐप इंस्टॉल या लिंक खुलवाएँगे।",
+        "mr": "ते ₹10 भरण्यासाठी ॲप इन्स्टॉल किंवा लिंक उघडायला लावतील."
+      }
+    },
+    {
+      "id": "access",
+      "signals": [
+        "ra.app",
+        "ra.screen_share",
+        "ra.install_app",
+        "ra.apk",
+        "con.click_link"
+      ],
+      "title": {
+        "en": "App or link",
+        "hi": "ऐप या लिंक",
+        "mr": "ॲप किंवा लिंक"
+      },
+      "description": {
+        "en": "Remote-access app or a fake payment page.",
+        "hi": "रिमोट-एक्सेस ऐप या नकली भुगतान पेज।",
+        "mr": "रिमोट-ॲक्सेस ॲप किंवा बनावट पेमेंट पेज."
+      },
+      "next_demand": {
+        "en": "They will watch your screen while you pay and then take your OTP.",
+        "hi": "भुगतान करते समय वे आपकी स्क्रीन देखेंगे और फिर OTP ले लेंगे।",
+        "mr": "पेमेंट करताना ते तुमची स्क्रीन पाहतील आणि मग OTP घेतील."
+      }
+    },
+    {
+      "id": "drain",
+      "signals": [
+        "cred.otp",
+        "cred.pin_card",
+        "pay.transfer_demand"
+      ],
+      "title": {
+        "en": "Account drained",
+        "hi": "खाता खाली",
+        "mr": "खाते रिकामे"
+      },
+      "description": {
+        "en": "Much larger amounts leave the account.",
+        "hi": "खाते से कहीं बड़ी रकम निकल जाती है।",
+        "mr": "खात्यातून खूप मोठी रक्कम जाते."
+      },
+      "next_demand": {
+        "en": "Stop all contact and call your bank and 1930.",
+        "hi": "सारा संपर्क बंद करें और बैंक व 1930 पर कॉल करें।",
+        "mr": "सर्व संपर्क थांबवा आणि बँक व 1930 वर कॉल करा."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "What is my consumer number and the exact amount due? I will check and pay on the official electricity board website.",
+      "hi": "मेरा उपभोक्ता नंबर और बकाया रकम क्या है? मैं बिजली बोर्ड की आधिकारिक वेबसाइट पर देखकर भुगतान करूँगा/करूँगी।",
+      "mr": "माझा ग्राहक क्रमांक आणि नेमकी थकबाकी किती? मी वीज मंडळाच्या अधिकृत वेबसाइटवर तपासून पैसे भरेन."
+    },
+    "why": {
+      "en": "Electricity boards do not disconnect by SMS from mobile numbers and do not need apps to accept payment.",
+      "hi": "बिजली बोर्ड मोबाइल नंबर से SMS भेजकर कनेक्शन नहीं काटते और भुगतान के लिए ऐप नहीं माँगते।",
+      "mr": "वीज मंडळे मोबाइल नंबरवरून SMS पाठवून कनेक्शन तोडत नाहीत आणि पेमेंटसाठी ॲप मागत नाहीत."
+    }
+  },
+  "safe_response": {
+    "en": "Do not call the number. Check your bill on the official electricity board app or website.",
+    "hi": "उस नंबर पर कॉल न करें। अपना बिल बिजली बोर्ड के आधिकारिक ऐप या वेबसाइट पर देखें।",
+    "mr": "त्या नंबरवर कॉल करू नका. तुमचे बिल वीज मंडळाच्या अधिकृत ॲप किंवा वेबसाइटवर पाहा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What is my consumer number and which bill month is unpaid?",
+        "hi": "मेरा उपभोक्ता नंबर क्या है और किस महीने का बिल बकाया है?",
+        "mr": "माझा ग्राहक क्रमांक काय आणि कोणत्या महिन्याचे बिल थकले आहे?"
+      },
+      {
+        "en": "Can I pay at the official office or website instead?",
+        "hi": "क्या मैं आधिकारिक कार्यालय या वेबसाइट पर भुगतान कर सकता/सकती हूँ?",
+        "mr": "मी अधिकृत कार्यालयात किंवा वेबसाइटवर पैसे भरू शकतो/शकते का?"
+      },
+      {
+        "en": "Why is an officer messaging from a personal number?",
+        "hi": "अधिकारी निजी नंबर से संदेश क्यों भेज रहा है?",
+        "mr": "अधिकारी खाजगी नंबरवरून संदेश का पाठवत आहे?"
+      }
+    ],
+    "reply": {
+      "en": "I will check my bill on the official electricity board website and pay there if anything is due.",
+      "hi": "मैं अपना बिल बिजली बोर्ड की आधिकारिक वेबसाइट पर देखूँगा/देखूँगी और बकाया हो तो वहीं भरूँगा/भरूँगी।",
+      "mr": "मी माझे बिल वीज मंडळाच्या अधिकृत वेबसाइटवर तपासेन आणि थकबाकी असल्यास तिथेच भरेन."
+    }
+  },
+  "resources": [
+    "chakshu",
+    "helpline_1930"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "resources": [
+    {
+      "id": "helpline_1930",
+      "kind": "phone",
+      "value": "1930",
+      "name": {
+        "en": "National Cyber Crime Helpline",
+        "hi": "राष्ट्रीय साइबर अपराध हेल्पलाइन",
+        "mr": "राष्ट्रीय सायबर गुन्हे हेल्पलाइन"
+      },
+      "description": {
+        "en": "Call at once if money left your account. Run by state police under MHA's I4C; the faster you call, the better the chance of freezing the money.",
+        "hi": "पैसा खाते से गया हो तो तुरंत कॉल करें। गृह मंत्रालय के I4C के तहत राज्य पुलिस चलाती है; जितनी जल्दी कॉल, पैसा रुकने की उतनी संभावना।",
+        "mr": "खात्यातून पैसे गेले असतील तर लगेच कॉल करा. गृह मंत्रालयाच्या I4C अंतर्गत राज्य पोलीस चालवतात; जितक्या लवकर कॉल, पैसे थांबण्याची तितकी शक्यता."
+      },
+      "source_url": "https://cybercrime.gov.in/",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "id": "portal_cybercrime",
+      "kind": "url",
+      "value": "https://cybercrime.gov.in",
+      "name": {
+        "en": "National Cybercrime Reporting Portal",
+        "hi": "राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल",
+        "mr": "राष्ट्रीय सायबर गुन्हे नोंदणी पोर्टल"
+      },
+      "description": {
+        "en": "File a complaint online and keep the acknowledgement number.",
+        "hi": "ऑनलाइन शिकायत दर्ज करें और पावती नंबर सँभालकर रखें।",
+        "mr": "ऑनलाइन तक्रार नोंदवा आणि पोचपावती क्रमांक जपून ठेवा."
+      },
+      "source_url": "https://cybercrime.gov.in/",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "id": "chakshu",
+      "kind": "url",
+      "value": "https://sancharsaathi.gov.in/sfc/",
+      "name": {
+        "en": "Chakshu on Sanchar Saathi",
+        "hi": "संचार साथी पर चक्षु",
+        "mr": "संचार साथीवरील चक्षु"
+      },
+      "description": {
+        "en": "Report a suspected fraud call, SMS or WhatsApp message (when no money has been lost yet).",
+        "hi": "संदिग्ध धोखाधड़ी कॉल, SMS या WhatsApp संदेश की रिपोर्ट करें (जब पैसा न गया हो)।",
+        "mr": "संशयास्पद फसवणुकीचा कॉल, SMS किंवा WhatsApp संदेश नोंदवा (पैसे गेले नसतील तेव्हा)."
+      },
+      "source_url": "https://sancharsaathi.gov.in/sfc/",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "id": "sanchar_saathi",
+      "kind": "url",
+      "value": "https://sancharsaathi.gov.in",
+      "name": {
+        "en": "Sanchar Saathi",
+        "hi": "संचार साथी",
+        "mr": "संचार साथी"
+      },
+      "description": {
+        "en": "Check which mobile connections are in your name and block a lost or stolen phone.",
+        "hi": "देखें आपके नाम पर कौन-से मोबाइल कनेक्शन हैं और खोया/चोरी फ़ोन ब्लॉक करें।",
+        "mr": "तुमच्या नावावर कोणती मोबाइल कनेक्शन आहेत ते पाहा आणि हरवलेला/चोरीचा फोन ब्लॉक करा."
+      },
+      "source_url": "https://sancharsaathi.gov.in/",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "id": "emergency_112",
+      "kind": "phone",
+      "value": "112",
+      "name": {
+        "en": "Emergency (ERSS 112)",
+        "hi": "आपातकालीन (ERSS 112)",
+        "mr": "आपत्कालीन (ERSS 112)"
+      },
+      "description": {
+        "en": "If someone is threatening you or you feel unsafe right now.",
+        "hi": "अगर कोई आपको धमका रहा है या आप अभी असुरक्षित महसूस कर रहे हैं।",
+        "mr": "कोणी तुम्हाला धमकावत असेल किंवा आत्ता असुरक्षित वाटत असेल तर."
+      },
+      "source_url": "https://112.gov.in/about",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "id": "bank_official",
+      "kind": "instruction",
+      "value": "",
+      "name": {
+        "en": "Your bank's official helpline",
+        "hi": "आपके बैंक की आधिकारिक हेल्पलाइन",
+        "mr": "तुमच्या बँकेची अधिकृत हेल्पलाइन"
+      },
+      "description": {
+        "en": "Use the number printed on your card or passbook, or the bank's own app. Never a number from the message.",
+        "hi": "कार्ड या पासबुक पर छपा नंबर या बैंक का अपना ऐप इस्तेमाल करें। संदेश में दिया नंबर कभी नहीं।",
+        "mr": "कार्ड किंवा पासबुकवर छापलेला नंबर किंवा बँकेचे स्वतःचे ॲप वापरा. संदेशातील नंबर कधीही नाही."
+      },
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "id": "rbi_three_days",
+      "kind": "info",
+      "value": "",
+      "name": {
+        "en": "RBI: report within 3 working days",
+        "hi": "RBI: 3 कार्य दिवसों में रिपोर्ट करें",
+        "mr": "RBI: 3 कामकाजी दिवसांत कळवा"
+      },
+      "description": {
+        "en": "Under RBI rules, reporting an unauthorised electronic transaction to your bank within 3 working days can mean zero liability for you.",
+        "hi": "RBI नियमों के अनुसार, अनधिकृत इलेक्ट्रॉनिक लेन-देन की बैंक को 3 कार्य दिवसों में रिपोर्ट करने पर आपकी देनदारी शून्य हो सकती है।",
+        "mr": "RBI नियमांनुसार, अनधिकृत इलेक्ट्रॉनिक व्यवहार बँकेला 3 कामकाजी दिवसांत कळवल्यास तुमची जबाबदारी शून्य असू शकते."
+      },
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "id": "no_video_arrest",
+      "kind": "info",
+      "value": "",
+      "name": {
+        "en": "No arrest happens on a video call",
+        "hi": "वीडियो कॉल पर कोई गिरफ्तारी नहीं होती",
+        "mr": "व्हिडिओ कॉलवर कोणालाही अटक होत नाही"
+      },
+      "description": {
+        "en": "I4C advisory: CBI, police, customs, ED or judges do not arrest anyone on a video call.",
+        "hi": "I4C सलाह: CBI, पुलिस, कस्टम, ED या जज वीडियो कॉल पर किसी को गिरफ्तार नहीं करते।",
+        "mr": "I4C सूचना: CBI, पोलीस, कस्टम, ED किंवा न्यायाधीश व्हिडिओ कॉलवर कोणालाही अटक करत नाहीत."
+      },
+      "source_url": "https://theprint.in/india/cbi-ed-police-dont-arrest-people-through-video-calls-indian-cyber-crime-coordination-centre/2299608",
+      "last_verified": "2026-12-06"
+    }
+  ]
+}

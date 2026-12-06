@@ -1,0 +1,147 @@
+{
+  "id": "lottery",
+  "anchors": [
+    "rew.lottery"
+  ],
+  "name": {
+    "en": "Lottery / prize",
+    "hi": "लॉटरी / इनाम",
+    "mr": "लॉटरी / बक्षीस"
+  },
+  "summary": {
+    "en": "You \"won\" a lottery, KBC prize or lucky draw you never entered. To release it you must pay processing fees, taxes or GST, again and again.",
+    "hi": "आपने ऐसी लॉटरी, KBC इनाम या लकी ड्रा \"जीता\" जिसमें आपने भाग ही नहीं लिया। उसे पाने के लिए बार-बार प्रोसेसिंग फीस, टैक्स या GST भरना पड़ता है।",
+    "mr": "तुम्ही अशी लॉटरी, KBC बक्षीस किंवा लकी ड्रॉ \"जिंकला\" ज्यात तुम्ही भागच घेतला नाही. ते मिळवण्यासाठी पुन्हा पुन्हा प्रोसेसिंग फी, कर किंवा GST भरावा लागतो."
+  },
+  "red_flags": [
+    {
+      "en": "Prizes from contests you never entered",
+      "hi": "ऐसी प्रतियोगिता का इनाम जिसमें भाग नहीं लिया",
+      "mr": "भाग न घेतलेल्या स्पर्धेचे बक्षीस"
+    },
+    {
+      "en": "Fees or tax to release a prize",
+      "hi": "इनाम पाने के लिए फीस या टैक्स",
+      "mr": "बक्षीस मिळवण्यासाठी फी किंवा कर"
+    },
+    {
+      "en": "WhatsApp-only \"lottery managers\"",
+      "hi": "सिर्फ़ WhatsApp वाले \"लॉटरी मैनेजर\"",
+      "mr": "फक्त WhatsApp वरील \"लॉटरी मॅनेजर\""
+    }
+  ],
+  "stages": [
+    {
+      "id": "win",
+      "signals": [
+        "rew.lottery",
+        "rew.cashback"
+      ],
+      "title": {
+        "en": "You \"won\"",
+        "hi": "आप \"जीते\"",
+        "mr": "तुम्ही \"जिंकलात\""
+      },
+      "description": {
+        "en": "A big prize, a car or an iPhone.",
+        "hi": "बड़ा इनाम, कार या iPhone।",
+        "mr": "मोठे बक्षीस, कार किंवा iPhone."
+      },
+      "next_demand": {
+        "en": "They will ask for a processing fee or tax.",
+        "hi": "वे प्रोसेसिंग फीस या टैक्स माँगेंगे।",
+        "mr": "ते प्रोसेसिंग फी किंवा कर मागतील."
+      }
+    },
+    {
+      "id": "fee",
+      "signals": [
+        "pay.fee",
+        "pay.transfer_demand",
+        "pay.giftcard_crypto"
+      ],
+      "title": {
+        "en": "Release fee",
+        "hi": "रिलीज़ फीस",
+        "mr": "रिलीज फी"
+      },
+      "description": {
+        "en": "Processing, GST, insurance or courier charges.",
+        "hi": "प्रोसेसिंग, GST, बीमा या कूरियर शुल्क।",
+        "mr": "प्रोसेसिंग, GST, विमा किंवा कुरिअर शुल्क."
+      },
+      "next_demand": {
+        "en": "After each payment there will be another \"final\" fee.",
+        "hi": "हर भुगतान के बाद एक और \"आख़िरी\" फीस होगी।",
+        "mr": "प्रत्येक पेमेंटनंतर आणखी एक \"शेवटची\" फी असेल."
+      }
+    },
+    {
+      "id": "repeat",
+      "signals": [
+        "urg.deadline",
+        "thr.legal"
+      ],
+      "title": {
+        "en": "More fees and pressure",
+        "hi": "और फीस और दबाव",
+        "mr": "आणखी फी आणि दबाव"
+      },
+      "description": {
+        "en": "Deadlines and threats if you stop paying.",
+        "hi": "भुगतान रोकने पर समय-सीमा और धमकियाँ।",
+        "mr": "पैसे भरणे थांबवल्यास मुदती आणि धमक्या."
+      },
+      "next_demand": {
+        "en": "The prize never arrives.",
+        "hi": "इनाम कभी नहीं आता।",
+        "mr": "बक्षीस कधीच येत नाही."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "Please deduct any tax from the prize amount and send me the rest; I will not pay anything in advance.",
+      "hi": "कृपया टैक्स इनाम की राशि से काटकर बाकी भेज दें; मैं पहले कुछ नहीं दूँगा/दूँगी।",
+      "mr": "कृपया कर बक्षिसाच्या रकमेतून कापून उरलेले पाठवा; मी आगाऊ काहीही भरणार नाही."
+    },
+    "why": {
+      "en": "A real prize can deduct tax at source. Scammers only need the advance fee.",
+      "hi": "असली इनाम में टैक्स स्रोत पर कट सकता है। स्कैमर को सिर्फ़ अग्रिम फीस चाहिए।",
+      "mr": "खऱ्या बक्षिसात कर उगमस्थानी कापता येतो. स्कॅमरला फक्त आगाऊ फी हवी असते."
+    }
+  },
+  "safe_response": {
+    "en": "Ignore and block. You cannot win a contest you did not enter.",
+    "hi": "अनदेखा करें और ब्लॉक करें। जिस प्रतियोगिता में भाग नहीं लिया, उसे जीता नहीं जा सकता।",
+    "mr": "दुर्लक्ष करा आणि ब्लॉक करा. ज्या स्पर्धेत भाग घेतला नाही ती जिंकता येत नाही."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "When and where did I enter this contest?",
+        "hi": "मैंने यह प्रतियोगिता कब और कहाँ खेली?",
+        "mr": "मी ही स्पर्धा कधी आणि कुठे खेळलो/खेळले?"
+      },
+      {
+        "en": "Can the tax be deducted from the prize itself?",
+        "hi": "क्या टैक्स इनाम में से ही काटा जा सकता है?",
+        "mr": "कर बक्षिसातूनच कापता येईल का?"
+      },
+      {
+        "en": "What is the official website where winners are listed?",
+        "hi": "विजेताओं की सूची वाली आधिकारिक वेबसाइट कौन-सी है?",
+        "mr": "विजेत्यांची यादी असलेली अधिकृत वेबसाइट कोणती?"
+      }
+    ],
+    "reply": {
+      "en": "I did not enter any lottery. Please remove my number.",
+      "hi": "मैंने कोई लॉटरी नहीं खेली। कृपया मेरा नंबर हटा दें।",
+      "mr": "मी कोणतीही लॉटरी खेळलो/खेळले नाही. कृपया माझा नंबर काढून टाका."
+    }
+  },
+  "resources": [
+    "chakshu",
+    "helpline_1930"
+  ]
+}

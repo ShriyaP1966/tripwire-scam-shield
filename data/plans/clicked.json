@@ -1,0 +1,55 @@
+{
+  "id": "clicked",
+  "title": {
+    "en": "You opened the link",
+    "hi": "आपने लिंक खोल दिया",
+    "mr": "तुम्ही लिंक उघडली"
+  },
+  "time_box": {
+    "en": "Opening a link alone is usually recoverable. What you typed matters.",
+    "hi": "सिर्फ़ लिंक खोलना आमतौर पर संभल जाता है। आपने क्या टाइप किया, वह मायने रखता है।",
+    "mr": "फक्त लिंक उघडणे सहसा सावरता येते. तुम्ही काय टाइप केले ते महत्त्वाचे आहे."
+  },
+  "steps": [
+    {
+      "when": "now",
+      "text": {
+        "en": "Close the page. Do not enter anything else.",
+        "hi": "पेज बंद करें। और कुछ भी न डालें।",
+        "mr": "पेज बंद करा. आणखी काहीही टाकू नका."
+      },
+      "resources": []
+    },
+    {
+      "when": "now",
+      "text": {
+        "en": "If you typed a password, card number or OTP there, block the card and change the password through your bank's own app.",
+        "hi": "अगर वहाँ पासवर्ड, कार्ड नंबर या OTP डाला है, तो बैंक के ऐप से कार्ड ब्लॉक करें और पासवर्ड बदलें।",
+        "mr": "तिथे पासवर्ड, कार्ड नंबर किंवा OTP टाकला असेल, तर बँकेच्या ॲपमधून कार्ड ब्लॉक करा आणि पासवर्ड बदला."
+      },
+      "resources": [
+        "bank_official"
+      ]
+    },
+    {
+      "when": "hour",
+      "text": {
+        "en": "If a file downloaded, delete it without opening. Do not install any APK.",
+        "hi": "कोई फ़ाइल डाउनलोड हुई हो तो खोले बिना हटाएँ। कोई APK इंस्टॉल न करें।",
+        "mr": "फाइल डाउनलोड झाली असेल तर न उघडता काढून टाका. कोणतेही APK इन्स्टॉल करू नका."
+      },
+      "resources": []
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Report the message on Chakshu.",
+        "hi": "संदेश की चक्षु पर रिपोर्ट करें।",
+        "mr": "संदेश चक्षुवर नोंदवा."
+      },
+      "resources": [
+        "chakshu"
+      ]
+    }
+  ]
+}

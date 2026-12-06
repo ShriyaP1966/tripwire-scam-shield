@@ -1,0 +1,77 @@
+{
+  "id": "paid",
+  "title": {
+    "en": "You sent money: act in the golden hour",
+    "hi": "आपने पैसे भेज दिए: गोल्डन आवर में कदम उठाएँ",
+    "mr": "तुम्ही पैसे पाठवले: गोल्डन अवरमध्ये पावले उचला"
+  },
+  "time_box": {
+    "en": "The first hour gives the best chance to freeze the money.",
+    "hi": "पहला घंटा पैसा रुकवाने का सबसे अच्छा मौका है।",
+    "mr": "पहिला तास पैसे गोठवण्याची सर्वोत्तम संधी आहे."
+  },
+  "steps": [
+    {
+      "when": "now",
+      "text": {
+        "en": "Call 1930 and report the transaction. Keep the complaint number.",
+        "hi": "1930 पर कॉल करके लेन-देन की रिपोर्ट करें। शिकायत नंबर रखें।",
+        "mr": "1930 वर कॉल करून व्यवहाराची तक्रार करा. तक्रार क्रमांक जपून ठेवा."
+      },
+      "resources": [
+        "helpline_1930"
+      ]
+    },
+    {
+      "when": "now",
+      "text": {
+        "en": "Call your bank's official helpline, report fraud and ask them to block the account, card or UPI.",
+        "hi": "बैंक की आधिकारिक हेल्पलाइन पर कॉल करके धोखाधड़ी बताएँ और खाता, कार्ड या UPI ब्लॉक करवाएँ।",
+        "mr": "बँकेच्या अधिकृत हेल्पलाइनवर कॉल करून फसवणूक कळवा आणि खाते, कार्ड किंवा UPI ब्लॉक करा."
+      },
+      "resources": [
+        "bank_official"
+      ]
+    },
+    {
+      "when": "hour",
+      "text": {
+        "en": "Save evidence: transaction ID/UTR, amount, time, the scammer's numbers, UPI IDs, links and screenshots.",
+        "hi": "सबूत सहेजें: ट्रांजैक्शन ID/UTR, रकम, समय, स्कैमर के नंबर, UPI ID, लिंक और स्क्रीनशॉट।",
+        "mr": "पुरावे जपा: व्यवहार ID/UTR, रक्कम, वेळ, स्कॅमरचे नंबर, UPI ID, लिंक आणि स्क्रीनशॉट."
+      },
+      "resources": []
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "File the complaint on cybercrime.gov.in with the same details.",
+        "hi": "यही जानकारी के साथ cybercrime.gov.in पर शिकायत दर्ज करें।",
+        "mr": "हीच माहिती देऊन cybercrime.gov.in वर तक्रार नोंदवा."
+      },
+      "resources": [
+        "portal_cybercrime"
+      ]
+    },
+    {
+      "when": "three_days",
+      "text": {
+        "en": "Give your bank a written complaint about the unauthorised transaction.",
+        "hi": "अनधिकृत लेन-देन के बारे में बैंक को लिखित शिकायत दें।",
+        "mr": "अनधिकृत व्यवहाराबद्दल बँकेला लेखी तक्रार द्या."
+      },
+      "resources": [
+        "rbi_three_days"
+      ]
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Do not pay anyone who offers to \"recover\" your money; that is a second scam.",
+        "hi": "पैसा \"वापस दिलाने\" वाले किसी को भी भुगतान न करें; यह दूसरा स्कैम है।",
+        "mr": "पैसे \"परत मिळवून देणाऱ्या\" कोणालाही पैसे देऊ नका; तो दुसरा स्कॅम आहे."
+      },
+      "resources": []
+    }
+  ]
+}

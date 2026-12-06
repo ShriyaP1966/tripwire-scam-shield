@@ -1,0 +1,171 @@
+{
+  "id": "tech_support",
+  "anchors": [
+    "ra.app",
+    "ra.screen_share"
+  ],
+  "name": {
+    "en": "Remote-access \"support\"",
+    "hi": "रिमोट-एक्सेस \"सपोर्ट\"",
+    "mr": "रिमोट-ॲक्सेस \"सपोर्ट\""
+  },
+  "summary": {
+    "en": "Fake customer care or \"refund team\" asks you to install AnyDesk, TeamViewer or a screen-sharing app, then operates your banking apps while you watch.",
+    "hi": "नकली कस्टमर केयर या \"रिफंड टीम\" AnyDesk, TeamViewer या स्क्रीन-शेयर ऐप इंस्टॉल करवाती है, फिर आपके सामने आपके बैंकिंग ऐप चलाती है।",
+    "mr": "बनावट कस्टमर केअर किंवा \"रिफंड टीम\" AnyDesk, TeamViewer किंवा स्क्रीन-शेअर ॲप इन्स्टॉल करायला लावते, मग तुमच्या डोळ्यांसमोर तुमची बँकिंग ॲप चालवते."
+  },
+  "red_flags": [
+    {
+      "en": "Support asking you to install a remote app",
+      "hi": "सपोर्ट द्वारा रिमोट ऐप इंस्टॉल करवाना",
+      "mr": "सपोर्टकडून रिमोट ॲप इन्स्टॉल करायला लावणे"
+    },
+    {
+      "en": "Customer-care numbers found through search ads or messages",
+      "hi": "सर्च विज्ञापन या संदेशों से मिले कस्टमर-केयर नंबर",
+      "mr": "सर्च जाहिराती किंवा संदेशांमधून मिळालेले कस्टमर-केअर नंबर"
+    },
+    {
+      "en": "Being asked to read out a code shown on your screen",
+      "hi": "स्क्रीन पर दिखा कोड पढ़कर बताने को कहना",
+      "mr": "स्क्रीनवर दिसणारा कोड वाचून सांगायला लावणे"
+    }
+  ],
+  "stages": [
+    {
+      "id": "contact",
+      "signals": [
+        "pre.refund",
+        "con.move_channel"
+      ],
+      "title": {
+        "en": "Support contact",
+        "hi": "सपोर्ट संपर्क",
+        "mr": "सपोर्ट संपर्क"
+      },
+      "description": {
+        "en": "A refund, a failed order or a \"virus\" needs fixing.",
+        "hi": "रिफंड, फेल ऑर्डर या \"वायरस\" ठीक करना है।",
+        "mr": "परतावा, अयशस्वी ऑर्डर किंवा \"व्हायरस\" दुरुस्त करायचा आहे."
+      },
+      "next_demand": {
+        "en": "They will ask you to install a support app.",
+        "hi": "वे एक सपोर्ट ऐप इंस्टॉल करवाएँगे।",
+        "mr": "ते एक सपोर्ट ॲप इन्स्टॉल करायला लावतील."
+      }
+    },
+    {
+      "id": "remote",
+      "signals": [
+        "ra.app",
+        "ra.screen_share",
+        "ra.install_app",
+        "ra.apk"
+      ],
+      "title": {
+        "en": "Remote access",
+        "hi": "रिमोट एक्सेस",
+        "mr": "रिमोट ॲक्सेस"
+      },
+      "description": {
+        "en": "AnyDesk, TeamViewer, QuickSupport or screen sharing.",
+        "hi": "AnyDesk, TeamViewer, QuickSupport या स्क्रीन शेयर।",
+        "mr": "AnyDesk, TeamViewer, QuickSupport किंवा स्क्रीन शेअर."
+      },
+      "next_demand": {
+        "en": "They will ask for the access code and tell you to open your bank app.",
+        "hi": "वे एक्सेस कोड माँगेंगे और बैंक ऐप खुलवाएँगे।",
+        "mr": "ते ॲक्सेस कोड मागतील आणि बँक ॲप उघडायला लावतील."
+      }
+    },
+    {
+      "id": "banking",
+      "signals": [
+        "cred.otp",
+        "cred.pin_card"
+      ],
+      "title": {
+        "en": "Banking under their eyes",
+        "hi": "उनकी नज़र में बैंकिंग",
+        "mr": "त्यांच्या नजरेखाली बँकिंग"
+      },
+      "description": {
+        "en": "They see your PIN, OTPs and balance.",
+        "hi": "वे आपका PIN, OTP और बैलेंस देखते हैं।",
+        "mr": "ते तुमचा PIN, OTP आणि शिल्लक पाहतात."
+      },
+      "next_demand": {
+        "en": "They will claim an \"excess refund\" and ask you to send money back.",
+        "hi": "वे \"ज़्यादा रिफंड\" का दावा कर पैसे लौटाने को कहेंगे।",
+        "mr": "ते \"जास्त परतावा\" झाल्याचा दावा करून पैसे परत पाठवायला सांगतील."
+      }
+    },
+    {
+      "id": "payout",
+      "signals": [
+        "pay.transfer_demand",
+        "pay.giftcard_crypto"
+      ],
+      "title": {
+        "en": "Money taken",
+        "hi": "पैसा गया",
+        "mr": "पैसे गेले"
+      },
+      "description": {
+        "en": "Transfers made from your device.",
+        "hi": "आपके डिवाइस से ट्रांसफर।",
+        "mr": "तुमच्या डिव्हाइसवरून ट्रान्सफर."
+      },
+      "next_demand": {
+        "en": "Disconnect the internet and call your bank from another phone.",
+        "hi": "इंटरनेट बंद करें और दूसरे फ़ोन से बैंक को कॉल करें।",
+        "mr": "इंटरनेट बंद करा आणि दुसऱ्या फोनवरून बँकेला कॉल करा."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "I will contact the company through the help section of its official app. What is my ticket number?",
+      "hi": "मैं कंपनी के आधिकारिक ऐप के हेल्प सेक्शन से संपर्क करूँगा/करूँगी। मेरा टिकट नंबर क्या है?",
+      "mr": "मी कंपनीच्या अधिकृत ॲपच्या हेल्प विभागातून संपर्क करेन. माझा तिकीट क्रमांक काय?"
+    },
+    "why": {
+      "en": "Real support never needs to control your phone to give a refund.",
+      "hi": "असली सपोर्ट को रिफंड देने के लिए आपका फ़ोन नियंत्रित करने की ज़रूरत नहीं होती।",
+      "mr": "खऱ्या सपोर्टला परतावा देण्यासाठी तुमचा फोन नियंत्रित करण्याची गरज नसते."
+    }
+  },
+  "safe_response": {
+    "en": "Do not install anything. Uninstall any remote app you were asked to install.",
+    "hi": "कुछ भी इंस्टॉल न करें। कहने पर इंस्टॉल किया कोई भी रिमोट ऐप हटा दें।",
+    "mr": "काहीही इन्स्टॉल करू नका. सांगितल्यावरून इन्स्टॉल केलेले कोणतेही रिमोट ॲप काढून टाका."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What is my complaint or ticket number?",
+        "hi": "मेरी शिकायत या टिकट नंबर क्या है?",
+        "mr": "माझा तक्रार किंवा तिकीट क्रमांक काय?"
+      },
+      {
+        "en": "Can the refund go back to the original payment method without any app?",
+        "hi": "क्या रिफंड बिना ऐप के मूल भुगतान माध्यम में जा सकता है?",
+        "mr": "परतावा कोणत्याही ॲपशिवाय मूळ पेमेंट पद्धतीत जाऊ शकतो का?"
+      },
+      {
+        "en": "Which official {brand} number can I call back?",
+        "hi": "मैं {brand} के किस आधिकारिक नंबर पर वापस कॉल कर सकता/सकती हूँ?",
+        "mr": "मी {brand} च्या कोणत्या अधिकृत नंबरवर परत कॉल करू?"
+      }
+    ],
+    "reply": {
+      "en": "I don't install remote apps. Please process the refund to my original payment method.",
+      "hi": "मैं रिमोट ऐप इंस्टॉल नहीं करता/करती। कृपया रिफंड मूल भुगतान माध्यम में करें।",
+      "mr": "मी रिमोट ॲप इन्स्टॉल करत नाही. कृपया परतावा मूळ पेमेंट पद्धतीत करा."
+    }
+  },
+  "resources": [
+    "bank_official",
+    "helpline_1930"
+  ]
+}

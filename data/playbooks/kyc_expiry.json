@@ -1,0 +1,193 @@
+{
+  "id": "kyc_expiry",
+  "anchors": [
+    "pre.kyc"
+  ],
+  "name": {
+    "en": "KYC / PAN expiry",
+    "hi": "KYC / PAN खत्म होना",
+    "mr": "KYC / PAN संपणे"
+  },
+  "summary": {
+    "en": "A message says your bank KYC or PAN link has expired and your account will be blocked today, with a link or app to \"update\". The page steals your login, OTP or card details.",
+    "hi": "संदेश कहता है कि बैंक KYC या PAN लिंक खत्म हो गया है और आज खाता बंद होगा, \"अपडेट\" के लिए लिंक या ऐप दिया जाता है। वह पेज आपका लॉगिन, OTP या कार्ड विवरण चुरा लेता है।",
+    "mr": "संदेश सांगतो की बँक KYC किंवा PAN लिंक संपले आहे आणि आज खाते बंद होईल, \"अपडेट\"साठी लिंक किंवा ॲप दिले जाते. ते पेज तुमचे लॉगिन, OTP किंवा कार्ड तपशील चोरते."
+  },
+  "red_flags": [
+    {
+      "en": "KYC deadlines sent by SMS with a link",
+      "hi": "लिंक के साथ SMS से KYC की समय-सीमा",
+      "mr": "लिंकसह SMS ने KYC ची मुदत"
+    },
+    {
+      "en": "A link that is not the bank's real website",
+      "hi": "बैंक की असली वेबसाइट न होने वाला लिंक",
+      "mr": "बँकेची खरी वेबसाइट नसलेली लिंक"
+    },
+    {
+      "en": "Any request for OTP, PIN or card number",
+      "hi": "OTP, PIN या कार्ड नंबर की कोई भी माँग",
+      "mr": "OTP, PIN किंवा कार्ड नंबरची कोणतीही मागणी"
+    }
+  ],
+  "stages": [
+    {
+      "id": "warning",
+      "signals": [
+        "pre.kyc"
+      ],
+      "title": {
+        "en": "KYC warning",
+        "hi": "KYC चेतावनी",
+        "mr": "KYC इशारा"
+      },
+      "description": {
+        "en": "Your KYC or PAN is \"expired\" or \"not linked\".",
+        "hi": "आपका KYC या PAN \"खत्म\" या \"लिंक नहीं\" है।",
+        "mr": "तुमचे KYC किंवा PAN \"संपले\" किंवा \"लिंक नाही\"."
+      },
+      "next_demand": {
+        "en": "They will threaten to block your account within hours.",
+        "hi": "वे घंटों में खाता बंद करने की धमकी देंगे।",
+        "mr": "ते काही तासांत खाते बंद करण्याची धमकी देतील."
+      }
+    },
+    {
+      "id": "threat",
+      "signals": [
+        "thr.account_block",
+        "urg.deadline",
+        "urg.immediate"
+      ],
+      "title": {
+        "en": "Block threat",
+        "hi": "बंद करने की धमकी",
+        "mr": "बंद करण्याची धमकी"
+      },
+      "description": {
+        "en": "\"Account will be blocked today.\"",
+        "hi": "\"आज खाता बंद हो जाएगा।\"",
+        "mr": "\"आज खाते बंद होईल.\""
+      },
+      "next_demand": {
+        "en": "They will send a link or ask you to install an app.",
+        "hi": "वे लिंक भेजेंगे या ऐप इंस्टॉल करवाएँगे।",
+        "mr": "ते लिंक पाठवतील किंवा ॲप इन्स्टॉल करायला लावतील."
+      }
+    },
+    {
+      "id": "link",
+      "signals": [
+        "con.click_link",
+        "url:*",
+        "ra.install_app",
+        "ra.apk"
+      ],
+      "title": {
+        "en": "Link or app",
+        "hi": "लिंक या ऐप",
+        "mr": "लिंक किंवा ॲप"
+      },
+      "description": {
+        "en": "A fake bank page or an APK.",
+        "hi": "नकली बैंक पेज या APK।",
+        "mr": "बनावट बँक पेज किंवा APK."
+      },
+      "next_demand": {
+        "en": "The page will ask for your login, card number and then the OTP.",
+        "hi": "पेज आपका लॉगिन, कार्ड नंबर और फिर OTP माँगेगा।",
+        "mr": "पेज तुमचे लॉगिन, कार्ड नंबर आणि मग OTP मागेल."
+      }
+    },
+    {
+      "id": "credentials",
+      "signals": [
+        "cred.otp",
+        "cred.pin_card",
+        "cred.id_docs"
+      ],
+      "title": {
+        "en": "Credentials",
+        "hi": "गोपनीय जानकारी",
+        "mr": "गोपनीय माहिती"
+      },
+      "description": {
+        "en": "OTP, PIN, CVV or net-banking password requested.",
+        "hi": "OTP, PIN, CVV या नेट-बैंकिंग पासवर्ड माँगा जाता है।",
+        "mr": "OTP, PIN, CVV किंवा नेट-बँकिंग पासवर्ड मागितला जातो."
+      },
+      "next_demand": {
+        "en": "Money will leave your account within minutes, often in several small amounts.",
+        "hi": "मिनटों में पैसा खाते से निकलेगा, अक्सर कई छोटी रकमों में।",
+        "mr": "काही मिनिटांत खात्यातून पैसे जातील, अनेकदा छोट्या रकमांत."
+      }
+    },
+    {
+      "id": "drain",
+      "signals": [
+        "pay.transfer_demand"
+      ],
+      "title": {
+        "en": "Account drained",
+        "hi": "खाता खाली",
+        "mr": "खाते रिकामे"
+      },
+      "description": {
+        "en": "Transactions you did not make.",
+        "hi": "ऐसे लेन-देन जो आपने नहीं किए।",
+        "mr": "तुम्ही न केलेले व्यवहार."
+      },
+      "next_demand": {
+        "en": "They may call again as \"bank support\" to take more.",
+        "hi": "वे \"बैंक सहायता\" बनकर फिर कॉल करके और ले सकते हैं।",
+        "mr": "ते \"बँक सहाय्य\" म्हणून पुन्हा कॉल करून आणखी घेऊ शकतात."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "I will update KYC at my branch. What is your employee ID and branch?",
+      "hi": "मैं KYC अपनी शाखा में अपडेट करूँगा/करूँगी। आपकी कर्मचारी ID और शाखा क्या है?",
+      "mr": "मी KYC माझ्या शाखेत अपडेट करेन. तुमचा कर्मचारी ID आणि शाखा कोणती?"
+    },
+    "why": {
+      "en": "Banks never block accounts by SMS deadline and always accept KYC at the branch.",
+      "hi": "बैंक SMS की समय-सीमा से खाता बंद नहीं करते और KYC हमेशा शाखा में लेते हैं।",
+      "mr": "बँका SMS मुदतीने खाते बंद करत नाहीत आणि KYC नेहमी शाखेत स्वीकारतात."
+    }
+  },
+  "safe_response": {
+    "en": "Do not tap the link. Open your bank's own app or visit the branch to check your KYC status.",
+    "hi": "लिंक पर टैप न करें। KYC स्थिति देखने के लिए बैंक का अपना ऐप खोलें या शाखा जाएँ।",
+    "mr": "लिंकवर टॅप करू नका. KYC स्थिती पाहण्यासाठी बँकेचे स्वतःचे ॲप उघडा किंवा शाखेत जा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "Which branch holds my account, and what is the reference number?",
+        "hi": "मेरा खाता किस शाखा में है, और संदर्भ नंबर क्या है?",
+        "mr": "माझे खाते कोणत्या शाखेत आहे, आणि संदर्भ क्रमांक काय?"
+      },
+      {
+        "en": "Can I complete KYC by visiting the branch instead?",
+        "hi": "क्या मैं शाखा जाकर KYC पूरा कर सकता/सकती हूँ?",
+        "mr": "मी शाखेत जाऊन KYC पूर्ण करू शकतो/शकते का?"
+      },
+      {
+        "en": "Why does the link not open on {brand}'s official website?",
+        "hi": "लिंक {brand} की आधिकारिक वेबसाइट पर क्यों नहीं खुलता?",
+        "mr": "लिंक {brand} च्या अधिकृत वेबसाइटवर का उघडत नाही?"
+      }
+    ],
+    "reply": {
+      "en": "I will update my KYC in person at my branch. Please do not contact me on this number again.",
+      "hi": "मैं अपना KYC शाखा में जाकर अपडेट करूँगा/करूँगी। कृपया इस नंबर पर दोबारा संपर्क न करें।",
+      "mr": "मी माझे KYC शाखेत जाऊन अपडेट करेन. कृपया या नंबरवर पुन्हा संपर्क करू नका."
+    }
+  },
+  "resources": [
+    "bank_official",
+    "chakshu",
+    "helpline_1930"
+  ]
+}

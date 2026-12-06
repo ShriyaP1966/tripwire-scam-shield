@@ -1,0 +1,66 @@
+{
+  "id": "installed_app",
+  "title": {
+    "en": "You installed an app they sent",
+    "hi": "आपने उनका भेजा ऐप इंस्टॉल किया",
+    "mr": "तुम्ही त्यांनी पाठवलेले ॲप इन्स्टॉल केले"
+  },
+  "time_box": {
+    "en": "Treat the phone as compromised until cleaned.",
+    "hi": "साफ़ होने तक फ़ोन को असुरक्षित मानें।",
+    "mr": "साफ होईपर्यंत फोन असुरक्षित समजा."
+  },
+  "steps": [
+    {
+      "when": "now",
+      "text": {
+        "en": "Disconnect from the internet.",
+        "hi": "इंटरनेट बंद करें।",
+        "mr": "इंटरनेट बंद करा."
+      },
+      "resources": []
+    },
+    {
+      "when": "now",
+      "text": {
+        "en": "Uninstall the app (Settings > Apps) and remove any device-admin or accessibility access it has.",
+        "hi": "ऐप हटाएँ (सेटिंग्स > ऐप्स) और उसकी डिवाइस-एडमिन या एक्सेसिबिलिटी अनुमति हटाएँ।",
+        "mr": "ॲप काढा (सेटिंग्ज > ॲप्स) आणि त्याची डिव्हाइस-ॲडमिन किंवा ॲक्सेसिबिलिटी परवानगी काढा."
+      },
+      "resources": []
+    },
+    {
+      "when": "hour",
+      "text": {
+        "en": "Call your bank's official helpline from another phone to block cards and UPI.",
+        "hi": "दूसरे फ़ोन से बैंक की आधिकारिक हेल्पलाइन पर कॉल करके कार्ड और UPI ब्लॉक करें।",
+        "mr": "दुसऱ्या फोनवरून बँकेच्या अधिकृत हेल्पलाइनवर कॉल करून कार्ड आणि UPI ब्लॉक करा."
+      },
+      "resources": [
+        "bank_official"
+      ]
+    },
+    {
+      "when": "hour",
+      "text": {
+        "en": "If money moved, call 1930.",
+        "hi": "पैसा गया हो तो 1930 पर कॉल करें।",
+        "mr": "पैसे गेले असतील तर 1930 वर कॉल करा."
+      },
+      "resources": [
+        "helpline_1930"
+      ]
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Change passwords from a clean device and check that no new SIM is in your name.",
+        "hi": "सुरक्षित डिवाइस से पासवर्ड बदलें और देखें कि आपके नाम पर नया सिम नहीं है।",
+        "mr": "सुरक्षित डिव्हाइसवरून पासवर्ड बदला आणि तुमच्या नावावर नवीन सिम नाही ना ते पाहा."
+      },
+      "resources": [
+        "sanchar_saathi"
+      ]
+    }
+  ]
+}

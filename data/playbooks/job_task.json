@@ -1,0 +1,189 @@
+{
+  "id": "job_task",
+  "anchors": [
+    "rew.easy_job",
+    "pre.job_offer"
+  ],
+  "name": {
+    "en": "Part-time job / task scam",
+    "hi": "पार्ट-टाइम नौकरी / टास्क स्कैम",
+    "mr": "पार्ट-टाइम नोकरी / टास्क स्कॅम"
+  },
+  "summary": {
+    "en": "Easy money for liking videos or reviewing hotels. First tasks pay small amounts to build trust, then \"prepaid tasks\" need deposits that grow until withdrawal is blocked for a \"fee\".",
+    "hi": "वीडियो लाइक या होटल रिव्यू करके आसान कमाई। पहले छोटे भुगतान से भरोसा बनाते हैं, फिर \"प्रीपेड टास्क\" के लिए जमा माँगते हैं जो बढ़ता जाता है, और निकासी \"फीस\" के नाम पर रुक जाती है।",
+    "mr": "व्हिडिओ लाईक किंवा हॉटेल रिव्ह्यू करून सोपी कमाई. आधी छोटे पैसे देऊन विश्वास मिळवतात, मग \"प्रीपेड टास्क\"साठी डिपॉझिट मागतात जे वाढत जाते, आणि पैसे काढणे \"फी\"च्या नावाखाली अडते."
+  },
+  "red_flags": [
+    {
+      "en": "Pay to earn",
+      "hi": "कमाने के लिए भुगतान",
+      "mr": "कमावण्यासाठी पैसे भरणे"
+    },
+    {
+      "en": "Recruitment over WhatsApp or Telegram only",
+      "hi": "केवल WhatsApp या Telegram पर भर्ती",
+      "mr": "फक्त WhatsApp किंवा Telegram वर भरती"
+    },
+    {
+      "en": "Withdrawals blocked until you pay a \"tax\"",
+      "hi": "\"टैक्स\" भरे बिना निकासी बंद",
+      "mr": "\"कर\" भरल्याशिवाय पैसे काढणे बंद"
+    }
+  ],
+  "stages": [
+    {
+      "id": "offer",
+      "signals": [
+        "rew.easy_job",
+        "pre.job_offer"
+      ],
+      "title": {
+        "en": "Easy job offer",
+        "hi": "आसान नौकरी का ऑफ़र",
+        "mr": "सोप्या नोकरीची ऑफर"
+      },
+      "description": {
+        "en": "Daily pay for simple online tasks.",
+        "hi": "आसान ऑनलाइन काम के लिए रोज़ का भुगतान।",
+        "mr": "सोप्या ऑनलाइन कामासाठी रोजचे पैसे."
+      },
+      "next_demand": {
+        "en": "They will move you to a Telegram group with a \"mentor\".",
+        "hi": "वे आपको \"मेंटर\" वाले Telegram ग्रुप में ले जाएँगे।",
+        "mr": "ते तुम्हाला \"मेंटॉर\" असलेल्या Telegram ग्रुपमध्ये नेतील."
+      }
+    },
+    {
+      "id": "group",
+      "signals": [
+        "con.move_channel",
+        "con.click_link"
+      ],
+      "title": {
+        "en": "Telegram group",
+        "hi": "Telegram ग्रुप",
+        "mr": "Telegram ग्रुप"
+      },
+      "description": {
+        "en": "Others in the group post \"earnings\" screenshots.",
+        "hi": "ग्रुप में अन्य लोग \"कमाई\" के स्क्रीनशॉट डालते हैं।",
+        "mr": "ग्रुपमधील इतर \"कमाई\"चे स्क्रीनशॉट टाकतात."
+      },
+      "next_demand": {
+        "en": "You will get a small payout to build trust.",
+        "hi": "भरोसा बनाने के लिए आपको छोटा भुगतान मिलेगा।",
+        "mr": "विश्वास बसवण्यासाठी तुम्हाला छोटे पैसे मिळतील."
+      }
+    },
+    {
+      "id": "trust",
+      "signals": [
+        "rew.cashback"
+      ],
+      "title": {
+        "en": "Small payouts",
+        "hi": "छोटे भुगतान",
+        "mr": "छोटे पैसे"
+      },
+      "description": {
+        "en": "Rs 150 to Rs 500 credited for the first tasks.",
+        "hi": "पहले कामों के लिए ₹150 से ₹500 मिलते हैं।",
+        "mr": "पहिल्या कामांसाठी ₹150 ते ₹500 मिळतात."
+      },
+      "next_demand": {
+        "en": "They will ask you to deposit money for \"prepaid\" or \"merchant\" tasks.",
+        "hi": "वे \"प्रीपेड\" या \"मर्चेंट\" टास्क के लिए पैसे जमा करवाएँगे।",
+        "mr": "ते \"प्रीपेड\" किंवा \"मर्चंट\" टास्कसाठी पैसे भरायला लावतील."
+      }
+    },
+    {
+      "id": "deposit",
+      "signals": [
+        "pay.transfer_demand",
+        "pay.giftcard_crypto"
+      ],
+      "title": {
+        "en": "Deposits",
+        "hi": "जमा राशि",
+        "mr": "डिपॉझिट"
+      },
+      "description": {
+        "en": "Bigger deposits with bigger \"commission\" on a website balance.",
+        "hi": "वेबसाइट बैलेंस पर बड़े \"कमीशन\" के लिए बड़ी जमा राशि।",
+        "mr": "वेबसाइट शिलकीवर मोठ्या \"कमिशन\"साठी मोठे डिपॉझिट."
+      },
+      "next_demand": {
+        "en": "Withdrawal will be blocked until you pay a \"tax\" or \"unlock fee\".",
+        "hi": "\"टैक्स\" या \"अनलॉक फीस\" भरने तक निकासी रोकी जाएगी।",
+        "mr": "\"कर\" किंवा \"अनलॉक फी\" भरेपर्यंत पैसे काढणे थांबवले जाईल."
+      }
+    },
+    {
+      "id": "locked",
+      "signals": [
+        "pay.fee"
+      ],
+      "title": {
+        "en": "Withdrawal locked",
+        "hi": "निकासी बंद",
+        "mr": "पैसे काढणे बंद"
+      },
+      "description": {
+        "en": "Fees to release your own money.",
+        "hi": "अपना ही पैसा छुड़ाने के लिए फीस।",
+        "mr": "स्वतःचेच पैसे सोडवण्यासाठी फी."
+      },
+      "next_demand": {
+        "en": "Every fee leads to another; the money is already gone.",
+        "hi": "हर फीस के बाद नई फीस; पैसा पहले ही जा चुका है।",
+        "mr": "प्रत्येक फीनंतर नवी फी; पैसे आधीच गेले आहेत."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "Please send the company's registered name, GST number and an offer letter from its official email domain.",
+      "hi": "कृपया कंपनी का पंजीकृत नाम, GST नंबर और उसके आधिकारिक ईमेल डोमेन से ऑफ़र लेटर भेजें।",
+      "mr": "कृपया कंपनीचे नोंदणीकृत नाव, GST क्रमांक आणि अधिकृत ईमेल डोमेनवरून ऑफर लेटर पाठवा."
+    },
+    "why": {
+      "en": "Real employers pay you; they never ask you to pay or deposit.",
+      "hi": "असली नियोक्ता आपको भुगतान करते हैं; वे कभी आपसे पैसे नहीं माँगते।",
+      "mr": "खरे नियोक्ते तुम्हाला पैसे देतात; ते कधीही तुमच्याकडे पैसे मागत नाहीत."
+    }
+  },
+  "safe_response": {
+    "en": "Leave the group. Never deposit money to earn money.",
+    "hi": "ग्रुप छोड़ दें। कमाने के लिए कभी पैसा जमा न करें।",
+    "mr": "ग्रुप सोडा. कमावण्यासाठी कधीही पैसे भरू नका."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What is the company's registered name and website?",
+        "hi": "कंपनी का पंजीकृत नाम और वेबसाइट क्या है?",
+        "mr": "कंपनीचे नोंदणीकृत नाव आणि वेबसाइट कोणती?"
+      },
+      {
+        "en": "Can you send the offer from an official company email address?",
+        "hi": "क्या आप ऑफ़र आधिकारिक कंपनी ईमेल से भेज सकते हैं?",
+        "mr": "तुम्ही ऑफर अधिकृत कंपनी ईमेलवरून पाठवू शकता का?"
+      },
+      {
+        "en": "Why do I need to pay anything to start working?",
+        "hi": "काम शुरू करने के लिए मुझे पैसे क्यों देने होंगे?",
+        "mr": "काम सुरू करण्यासाठी मला पैसे का भरावे लागतील?"
+      }
+    ],
+    "reply": {
+      "en": "I do not pay or deposit money for any job. Please share an official offer letter if this is genuine.",
+      "hi": "मैं किसी नौकरी के लिए पैसे नहीं देता/देती। अगर यह असली है तो आधिकारिक ऑफ़र लेटर भेजें।",
+      "mr": "मी कोणत्याही नोकरीसाठी पैसे भरत नाही. हे खरे असेल तर अधिकृत ऑफर लेटर पाठवा."
+    }
+  },
+  "resources": [
+    "helpline_1930",
+    "portal_cybercrime"
+  ]
+}

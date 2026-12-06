@@ -1,0 +1,64 @@
+{
+  "id": "remote_access",
+  "title": {
+    "en": "You gave someone remote access",
+    "hi": "आपने किसी को रिमोट एक्सेस दे दिया",
+    "mr": "तुम्ही कोणाला रिमोट ॲक्सेस दिला"
+  },
+  "time_box": {
+    "en": "Cut the connection first, then block.",
+    "hi": "पहले कनेक्शन काटें, फिर ब्लॉक करें।",
+    "mr": "आधी कनेक्शन तोडा, मग ब्लॉक करा."
+  },
+  "steps": [
+    {
+      "when": "now",
+      "text": {
+        "en": "Turn on airplane mode or switch off Wi-Fi and data to end the session.",
+        "hi": "सत्र खत्म करने के लिए एयरप्लेन मोड चालू करें या वाई-फ़ाई और डेटा बंद करें।",
+        "mr": "सत्र संपवण्यासाठी एअरप्लेन मोड सुरू करा किंवा वाय-फाय आणि डेटा बंद करा."
+      },
+      "resources": []
+    },
+    {
+      "when": "now",
+      "text": {
+        "en": "From another phone, call your bank's official helpline and block all channels.",
+        "hi": "दूसरे फ़ोन से बैंक की आधिकारिक हेल्पलाइन पर कॉल करके सारे चैनल ब्लॉक करें।",
+        "mr": "दुसऱ्या फोनवरून बँकेच्या अधिकृत हेल्पलाइनवर कॉल करून सर्व मार्ग ब्लॉक करा."
+      },
+      "resources": [
+        "bank_official"
+      ]
+    },
+    {
+      "when": "hour",
+      "text": {
+        "en": "Uninstall AnyDesk, TeamViewer or any app they asked for, and remove its accessibility permissions.",
+        "hi": "AnyDesk, TeamViewer या कहे गए किसी भी ऐप को हटाएँ और उसकी एक्सेसिबिलिटी अनुमति वापस लें।",
+        "mr": "AnyDesk, TeamViewer किंवा सांगितलेले कोणतेही ॲप काढा आणि त्याची ॲक्सेसिबिलिटी परवानगी काढून घ्या."
+      },
+      "resources": []
+    },
+    {
+      "when": "hour",
+      "text": {
+        "en": "If any money moved, call 1930.",
+        "hi": "अगर कोई पैसा गया हो तो 1930 पर कॉल करें।",
+        "mr": "कोणतेही पैसे गेले असतील तर 1930 वर कॉल करा."
+      },
+      "resources": [
+        "helpline_1930"
+      ]
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Change banking and email passwords from a different, clean device.",
+        "hi": "किसी दूसरे, सुरक्षित डिवाइस से बैंकिंग और ईमेल पासवर्ड बदलें।",
+        "mr": "दुसऱ्या, सुरक्षित डिव्हाइसवरून बँकिंग आणि ईमेल पासवर्ड बदला."
+      },
+      "resources": []
+    }
+  ]
+}

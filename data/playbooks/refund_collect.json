@@ -1,0 +1,147 @@
+{
+  "id": "refund_collect",
+  "anchors": [
+    "pre.refund",
+    "pay.collect"
+  ],
+  "name": {
+    "en": "Refund / \"sent by mistake\" / collect request",
+    "hi": "रिफंड / \"गलती से भेजा\" / कलेक्ट रिक्वेस्ट",
+    "mr": "परतावा / \"चुकून पाठवले\" / कलेक्ट रिक्वेस्ट"
+  },
+  "summary": {
+    "en": "Someone offers a refund or says they sent you money by mistake, then sends a UPI collect request or QR code. Entering your PIN sends money out; you never need a PIN to receive.",
+    "hi": "कोई रिफंड देने या गलती से पैसे भेजने की बात कहकर UPI कलेक्ट रिक्वेस्ट या QR कोड भेजता है। PIN डालते ही पैसा जाता है; पैसे पाने के लिए PIN कभी नहीं लगता।",
+    "mr": "कोणी परतावा देण्याचे किंवा चुकून पैसे पाठवल्याचे सांगून UPI कलेक्ट रिक्वेस्ट किंवा QR कोड पाठवतो. PIN टाकताच पैसे जातात; पैसे मिळवण्यासाठी PIN कधीच लागत नाही."
+  },
+  "red_flags": [
+    {
+      "en": "Any request to enter a PIN to receive money",
+      "hi": "पैसे पाने के लिए PIN डालने की कोई भी माँग",
+      "mr": "पैसे मिळवण्यासाठी PIN टाकण्याची कोणतीही मागणी"
+    },
+    {
+      "en": "A stranger's \"wrong transfer\" story",
+      "hi": "अनजान व्यक्ति की \"गलत ट्रांसफर\" कहानी",
+      "mr": "अनोळखी व्यक्तीची \"चुकीचे ट्रान्सफर\" कथा"
+    },
+    {
+      "en": "QR codes sent to you for a refund",
+      "hi": "रिफंड के लिए भेजे गए QR कोड",
+      "mr": "परताव्यासाठी पाठवलेले QR कोड"
+    }
+  ],
+  "stages": [
+    {
+      "id": "story",
+      "signals": [
+        "pre.refund"
+      ],
+      "title": {
+        "en": "Refund story",
+        "hi": "रिफंड की कहानी",
+        "mr": "परताव्याची कथा"
+      },
+      "description": {
+        "en": "A refund is due, or money was \"sent by mistake\".",
+        "hi": "रिफंड बाकी है, या पैसा \"गलती से भेजा\" गया।",
+        "mr": "परतावा बाकी आहे, किंवा पैसे \"चुकून पाठवले\"."
+      },
+      "next_demand": {
+        "en": "They will send a collect request, payment link or QR code.",
+        "hi": "वे कलेक्ट रिक्वेस्ट, पेमेंट लिंक या QR कोड भेजेंगे।",
+        "mr": "ते कलेक्ट रिक्वेस्ट, पेमेंट लिंक किंवा QR कोड पाठवतील."
+      }
+    },
+    {
+      "id": "request",
+      "signals": [
+        "pay.collect",
+        "url:upi_pay",
+        "con.click_link"
+      ],
+      "title": {
+        "en": "Collect request or QR",
+        "hi": "कलेक्ट रिक्वेस्ट या QR",
+        "mr": "कलेक्ट रिक्वेस्ट किंवा QR"
+      },
+      "description": {
+        "en": "\"Approve to receive\", \"scan to get refund\".",
+        "hi": "\"पाने के लिए अप्रूव करें\", \"रिफंड के लिए स्कैन करें\"।",
+        "mr": "\"मिळवण्यासाठी मंजूर करा\", \"परताव्यासाठी स्कॅन करा\"."
+      },
+      "next_demand": {
+        "en": "They will ask you to enter your UPI PIN.",
+        "hi": "वे आपसे UPI PIN डलवाएँगे।",
+        "mr": "ते तुम्हाला UPI PIN टाकायला सांगतील."
+      }
+    },
+    {
+      "id": "pin",
+      "signals": [
+        "cred.pin_card",
+        "cred.otp"
+      ],
+      "title": {
+        "en": "PIN entered",
+        "hi": "PIN डाला",
+        "mr": "PIN टाकला"
+      },
+      "description": {
+        "en": "The PIN authorises a payment out of your account.",
+        "hi": "PIN आपके खाते से भुगतान को मंज़ूरी देता है।",
+        "mr": "PIN तुमच्या खात्यातून पेमेंटला मंजुरी देतो."
+      },
+      "next_demand": {
+        "en": "They will claim it \"failed\" and ask you to try again with a bigger amount.",
+        "hi": "वे कहेंगे कि यह \"फेल\" हुआ और बड़ी रकम से फिर कोशिश करवाएँगे।",
+        "mr": "ते \"अयशस्वी\" झाले असे सांगून मोठ्या रकमेने पुन्हा प्रयत्न करायला लावतील."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "Please return it through your own bank by raising a dispute; I will not approve any request.",
+      "hi": "कृपया अपने बैंक में डिस्प्यूट उठाकर वापस लें; मैं कोई रिक्वेस्ट अप्रूव नहीं करूँगा/करूँगी।",
+      "mr": "कृपया तुमच्या बँकेत तक्रार करून परत घ्या; मी कोणतीही रिक्वेस्ट मंजूर करणार नाही."
+    },
+    "why": {
+      "en": "Genuine mistaken transfers are reversed by banks. Scammers need you to press approve.",
+      "hi": "असली गलत ट्रांसफर बैंक वापस करते हैं। स्कैमर को आपकी मंज़ूरी चाहिए।",
+      "mr": "खरी चुकीची ट्रान्सफर बँका परत करतात. स्कॅमरला तुमची मंजुरी लागते."
+    }
+  },
+  "safe_response": {
+    "en": "Decline the request. Check your balance only in your bank's own app.",
+    "hi": "रिक्वेस्ट अस्वीकार करें। बैलेंस केवल अपने बैंक के ऐप में देखें।",
+    "mr": "रिक्वेस्ट नाकारा. शिल्लक फक्त तुमच्या बँकेच्या ॲपमध्ये पाहा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What is the transaction reference (UTR) of the payment you sent?",
+        "hi": "आपके भेजे भुगतान का संदर्भ (UTR) क्या है?",
+        "mr": "तुम्ही पाठवलेल्या पेमेंटचा संदर्भ (UTR) काय आहे?"
+      },
+      {
+        "en": "Can you raise a reversal request with your bank instead?",
+        "hi": "क्या आप अपने बैंक से रिवर्सल रिक्वेस्ट करेंगे?",
+        "mr": "तुम्ही तुमच्या बँकेकडे रिव्हर्सल रिक्वेस्ट कराल का?"
+      },
+      {
+        "en": "Why do I need to enter my PIN to receive money?",
+        "hi": "पैसे पाने के लिए मुझे PIN क्यों डालना होगा?",
+        "mr": "पैसे मिळवण्यासाठी मला PIN का टाकावा लागेल?"
+      }
+    ],
+    "reply": {
+      "en": "I don't see any credit in my bank app. Please contact your bank to reverse the transaction.",
+      "hi": "मेरे बैंक ऐप में कोई क्रेडिट नहीं दिख रहा। लेन-देन वापस लेने के लिए अपने बैंक से संपर्क करें।",
+      "mr": "माझ्या बँक ॲपमध्ये कोणतेही क्रेडिट दिसत नाही. व्यवहार परत घेण्यासाठी तुमच्या बँकेशी संपर्क करा."
+    }
+  },
+  "resources": [
+    "bank_official",
+    "helpline_1930"
+  ]
+}

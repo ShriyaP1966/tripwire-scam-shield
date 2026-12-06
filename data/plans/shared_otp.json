@@ -1,0 +1,68 @@
+{
+  "id": "shared_otp",
+  "title": {
+    "en": "You shared an OTP, PIN or card details",
+    "hi": "आपने OTP, PIN या कार्ड विवरण बता दिया",
+    "mr": "तुम्ही OTP, PIN किंवा कार्ड तपशील सांगितले"
+  },
+  "time_box": {
+    "en": "Lock things down in the next 15 minutes.",
+    "hi": "अगले 15 मिनट में सब बंद करें।",
+    "mr": "पुढील 15 मिनिटांत सर्व बंद करा."
+  },
+  "steps": [
+    {
+      "when": "now",
+      "text": {
+        "en": "Block the card, UPI and net banking through your bank's own app or official helpline.",
+        "hi": "बैंक के अपने ऐप या आधिकारिक हेल्पलाइन से कार्ड, UPI और नेट बैंकिंग ब्लॉक करें।",
+        "mr": "बँकेच्या स्वतःच्या ॲप किंवा अधिकृत हेल्पलाइनद्वारे कार्ड, UPI आणि नेट बँकिंग ब्लॉक करा."
+      },
+      "resources": [
+        "bank_official"
+      ]
+    },
+    {
+      "when": "now",
+      "text": {
+        "en": "Change your UPI PIN and net-banking password from the official app.",
+        "hi": "आधिकारिक ऐप से UPI PIN और नेट-बैंकिंग पासवर्ड बदलें।",
+        "mr": "अधिकृत ॲपमधून UPI PIN आणि नेट-बँकिंग पासवर्ड बदला."
+      },
+      "resources": []
+    },
+    {
+      "when": "hour",
+      "text": {
+        "en": "Check recent transactions. If money moved, call 1930 immediately.",
+        "hi": "हाल के लेन-देन देखें। पैसा गया हो तो तुरंत 1930 पर कॉल करें।",
+        "mr": "अलीकडील व्यवहार तपासा. पैसे गेले असतील तर लगेच 1930 वर कॉल करा."
+      },
+      "resources": [
+        "helpline_1930"
+      ]
+    },
+    {
+      "when": "today",
+      "text": {
+        "en": "Check on Sanchar Saathi that no new SIM was issued in your name.",
+        "hi": "संचार साथी पर देखें कि आपके नाम पर कोई नया सिम तो जारी नहीं हुआ।",
+        "mr": "संचार साथीवर तपासा की तुमच्या नावावर नवीन सिम दिले गेले नाही."
+      },
+      "resources": [
+        "sanchar_saathi"
+      ]
+    },
+    {
+      "when": "three_days",
+      "text": {
+        "en": "Report any unauthorised transaction to the bank in writing.",
+        "hi": "किसी भी अनधिकृत लेन-देन की बैंक को लिखित रिपोर्ट करें।",
+        "mr": "कोणत्याही अनधिकृत व्यवहाराची बँकेला लेखी तक्रार करा."
+      },
+      "resources": [
+        "rbi_three_days"
+      ]
+    }
+  ]
+}

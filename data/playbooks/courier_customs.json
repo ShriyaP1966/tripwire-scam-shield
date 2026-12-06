@@ -1,0 +1,171 @@
+{
+  "id": "courier_customs",
+  "anchors": [
+    "pre.parcel"
+  ],
+  "name": {
+    "en": "Courier / customs parcel",
+    "hi": "कूरियर / कस्टम पार्सल",
+    "mr": "कुरिअर / कस्टम पार्सल"
+  },
+  "summary": {
+    "en": "A parcel is \"on hold\" for a wrong address or customs duty. A small redelivery fee link steals card details, or the story escalates to \"illegal items\" and a fake police call.",
+    "hi": "पार्सल गलत पते या कस्टम ड्यूटी के लिए \"रुका\" है। छोटी री-डिलीवरी फीस का लिंक कार्ड विवरण चुराता है, या कहानी \"गैरकानूनी सामान\" और नकली पुलिस कॉल तक जाती है।",
+    "mr": "पार्सल चुकीच्या पत्त्यामुळे किंवा कस्टम ड्युटीसाठी \"अडकले\" आहे. छोट्या री-डिलिव्हरी फीची लिंक कार्ड तपशील चोरते, किंवा कथा \"बेकायदेशीर वस्तू\" आणि बनावट पोलीस कॉलपर्यंत जाते."
+  },
+  "red_flags": [
+    {
+      "en": "Tiny fees to release a parcel",
+      "hi": "पार्सल छुड़ाने के लिए छोटी फीस",
+      "mr": "पार्सल सोडवण्यासाठी छोटी फी"
+    },
+    {
+      "en": "Tracking links that are not the courier's site",
+      "hi": "कूरियर की साइट न होने वाले ट्रैकिंग लिंक",
+      "mr": "कुरिअरची साइट नसलेल्या ट्रॅकिंग लिंक"
+    },
+    {
+      "en": "\"Drugs found in your parcel\" calls",
+      "hi": "\"आपके पार्सल में ड्रग्स\" वाले कॉल",
+      "mr": "\"तुमच्या पार्सलमध्ये ड्रग्ज\" असे कॉल"
+    }
+  ],
+  "stages": [
+    {
+      "id": "held",
+      "signals": [
+        "pre.parcel"
+      ],
+      "title": {
+        "en": "Parcel \"held\"",
+        "hi": "पार्सल \"रुका\"",
+        "mr": "पार्सल \"अडकले\""
+      },
+      "description": {
+        "en": "Delivery failed or address incomplete.",
+        "hi": "डिलीवरी फेल या पता अधूरा।",
+        "mr": "डिलिव्हरी अयशस्वी किंवा पत्ता अपूर्ण."
+      },
+      "next_demand": {
+        "en": "They will ask for a small fee through a link.",
+        "hi": "वे लिंक से छोटी फीस माँगेंगे।",
+        "mr": "ते लिंकद्वारे छोटी फी मागतील."
+      }
+    },
+    {
+      "id": "fee",
+      "signals": [
+        "pay.fee",
+        "con.click_link",
+        "url:*"
+      ],
+      "title": {
+        "en": "Small fee link",
+        "hi": "छोटी फीस का लिंक",
+        "mr": "छोट्या फीची लिंक"
+      },
+      "description": {
+        "en": "Rs 25 to Rs 50 \"redelivery\" or \"customs\" charge.",
+        "hi": "₹25 से ₹50 का \"री-डिलीवरी\" या \"कस्टम\" शुल्क।",
+        "mr": "₹25 ते ₹50 \"री-डिलिव्हरी\" किंवा \"कस्टम\" शुल्क."
+      },
+      "next_demand": {
+        "en": "The payment page will ask for full card details and an OTP, then charge much more.",
+        "hi": "भुगतान पेज पूरा कार्ड विवरण और OTP माँगेगा, फिर कहीं ज़्यादा काटेगा।",
+        "mr": "पेमेंट पेज संपूर्ण कार्ड तपशील आणि OTP मागेल, मग खूप जास्त कापेल."
+      }
+    },
+    {
+      "id": "escalation",
+      "signals": [
+        "thr.legal",
+        "auth.agency",
+        "auth.police"
+      ],
+      "title": {
+        "en": "\"Illegal items\"",
+        "hi": "\"गैरकानूनी सामान\"",
+        "mr": "\"बेकायदेशीर वस्तू\""
+      },
+      "description": {
+        "en": "Customs or police claim drugs or passports were found.",
+        "hi": "कस्टम या पुलिस कहती है कि ड्रग्स या पासपोर्ट मिले।",
+        "mr": "कस्टम किंवा पोलीस म्हणतात ड्रग्ज किंवा पासपोर्ट सापडले."
+      },
+      "next_demand": {
+        "en": "They will transfer you to a fake officer and a \"digital arrest\".",
+        "hi": "वे आपको नकली अधिकारी और \"डिजिटल अरेस्ट\" तक ले जाएँगे।",
+        "mr": "ते तुम्हाला बनावट अधिकारी आणि \"डिजिटल अरेस्ट\"कडे नेतील."
+      }
+    },
+    {
+      "id": "payment",
+      "signals": [
+        "pay.transfer_demand",
+        "pay.safe_account",
+        "cred.otp",
+        "cred.pin_card"
+      ],
+      "title": {
+        "en": "Money demanded",
+        "hi": "पैसे की माँग",
+        "mr": "पैशांची मागणी"
+      },
+      "description": {
+        "en": "Fines, \"clearance\" or card details.",
+        "hi": "जुर्माना, \"क्लियरेंस\" या कार्ड विवरण।",
+        "mr": "दंड, \"क्लिअरन्स\" किंवा कार्ड तपशील."
+      },
+      "next_demand": {
+        "en": "Demands will keep growing.",
+        "hi": "माँगें बढ़ती रहेंगी।",
+        "mr": "मागण्या वाढत राहतील."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "What is the tracking number? I will check it myself on the courier's official app.",
+      "hi": "ट्रैकिंग नंबर क्या है? मैं कूरियर के आधिकारिक ऐप पर खुद देखूँगा/देखूँगी।",
+      "mr": "ट्रॅकिंग नंबर काय आहे? मी कुरिअरच्या अधिकृत ॲपवर स्वतः तपासेन."
+    },
+    "why": {
+      "en": "A real courier's tracking number works on its official site. Scam links only work on their own page.",
+      "hi": "असली कूरियर का ट्रैकिंग नंबर उसकी आधिकारिक साइट पर चलता है। स्कैम लिंक सिर्फ़ अपने पेज पर चलते हैं।",
+      "mr": "खऱ्या कुरिअरचा ट्रॅकिंग नंबर त्याच्या अधिकृत साइटवर चालतो. स्कॅम लिंक फक्त त्यांच्या स्वतःच्या पेजवर चालतात."
+    }
+  },
+  "safe_response": {
+    "en": "Do not pay through the link. Track the parcel by typing the courier's official website yourself.",
+    "hi": "लिंक से भुगतान न करें। कूरियर की आधिकारिक वेबसाइट खुद टाइप करके पार्सल ट्रैक करें।",
+    "mr": "लिंकद्वारे पैसे भरू नका. कुरिअरची अधिकृत वेबसाइट स्वतः टाइप करून पार्सल ट्रॅक करा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What is the consignment number and sender's name?",
+        "hi": "कंसाइनमेंट नंबर और भेजने वाले का नाम क्या है?",
+        "mr": "कन्साइनमेंट नंबर आणि पाठवणाऱ्याचे नाव काय?"
+      },
+      {
+        "en": "Can I collect it from the nearest {brand} office?",
+        "hi": "क्या मैं इसे नज़दीकी {brand} कार्यालय से ले सकता/सकती हूँ?",
+        "mr": "मी ते जवळच्या {brand} कार्यालयातून घेऊ शकतो/शकते का?"
+      },
+      {
+        "en": "Why is the fee not shown on the official tracking page?",
+        "hi": "फीस आधिकारिक ट्रैकिंग पेज पर क्यों नहीं दिखती?",
+        "mr": "फी अधिकृत ट्रॅकिंग पेजवर का दिसत नाही?"
+      }
+    ],
+    "reply": {
+      "en": "I will check the parcel on the official courier website and pay only there if needed.",
+      "hi": "मैं पार्सल आधिकारिक कूरियर वेबसाइट पर देखूँगा/देखूँगी और ज़रूरत हो तो वहीं भुगतान करूँगा/करूँगी।",
+      "mr": "मी पार्सल अधिकृत कुरिअर वेबसाइटवर तपासेन आणि गरज असल्यास तिथेच पैसे भरेन."
+    }
+  },
+  "resources": [
+    "chakshu",
+    "helpline_1930"
+  ]
+}

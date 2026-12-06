@@ -1,0 +1,145 @@
+{
+  "id": "family_emergency",
+  "anchors": [
+    "con.new_number"
+  ],
+  "name": {
+    "en": "\"New number\" family emergency",
+    "hi": "\"नया नंबर\" पारिवारिक आपात",
+    "mr": "\"नवीन नंबर\" कौटुंबिक आणीबाणी"
+  },
+  "summary": {
+    "en": "A message or call from a \"son\", \"daughter\" or friend on a new number, sometimes with an AI-cloned voice, says they are in trouble and need money right now.",
+    "hi": "नए नंबर से \"बेटा\", \"बेटी\" या दोस्त का संदेश या कॉल, कभी-कभी AI से बनी नकली आवाज़ में, कहता है कि वे मुसीबत में हैं और अभी पैसे चाहिए।",
+    "mr": "नवीन नंबरवरून \"मुलगा\", \"मुलगी\" किंवा मित्राचा संदेश किंवा कॉल, कधी कधी AI ने बनवलेल्या आवाजात, सांगतो की ते अडचणीत आहेत आणि आत्ता पैसे हवे आहेत."
+  },
+  "red_flags": [
+    {
+      "en": "A family member on an unknown number",
+      "hi": "अनजान नंबर से परिवार का सदस्य",
+      "mr": "अनोळखी नंबरवरून कुटुंबातील सदस्य"
+    },
+    {
+      "en": "Urgent money to someone else's UPI or account",
+      "hi": "किसी और के UPI या खाते में तुरंत पैसे",
+      "mr": "दुसऱ्याच्या UPI किंवा खात्यात तातडीने पैसे"
+    },
+    {
+      "en": "Asked not to call their old number",
+      "hi": "पुराने नंबर पर कॉल न करने को कहना",
+      "mr": "जुन्या नंबरवर कॉल न करण्यास सांगणे"
+    }
+  ],
+  "stages": [
+    {
+      "id": "contact",
+      "signals": [
+        "con.new_number"
+      ],
+      "title": {
+        "en": "\"New number\"",
+        "hi": "\"नया नंबर\"",
+        "mr": "\"नवीन नंबर\""
+      },
+      "description": {
+        "en": "\"My phone broke, this is my new number.\"",
+        "hi": "\"मेरा फ़ोन टूट गया, यह मेरा नया नंबर है।\"",
+        "mr": "\"माझा फोन तुटला, हा माझा नवीन नंबर आहे.\""
+      },
+      "next_demand": {
+        "en": "They will describe an emergency.",
+        "hi": "वे किसी आपात स्थिति का ज़िक्र करेंगे।",
+        "mr": "ते एखाद्या आणीबाणीचे वर्णन करतील."
+      }
+    },
+    {
+      "id": "emergency",
+      "signals": [
+        "urg.immediate",
+        "urg.deadline",
+        "sec.dont_tell"
+      ],
+      "title": {
+        "en": "Emergency",
+        "hi": "आपात स्थिति",
+        "mr": "आणीबाणी"
+      },
+      "description": {
+        "en": "Accident, hospital, police station, stuck abroad.",
+        "hi": "दुर्घटना, अस्पताल, थाना, विदेश में फँसे।",
+        "mr": "अपघात, हॉस्पिटल, पोलीस ठाणे, परदेशात अडकले."
+      },
+      "next_demand": {
+        "en": "They will ask for money to a friend's UPI or account.",
+        "hi": "वे किसी दोस्त के UPI या खाते में पैसे माँगेंगे।",
+        "mr": "ते एखाद्या मित्राच्या UPI किंवा खात्यात पैसे मागतील."
+      }
+    },
+    {
+      "id": "payment",
+      "signals": [
+        "pay.transfer_demand",
+        "pay.collect"
+      ],
+      "title": {
+        "en": "Send money",
+        "hi": "पैसे भेजो",
+        "mr": "पैसे पाठवा"
+      },
+      "description": {
+        "en": "An amount \"just for now\".",
+        "hi": "\"अभी के लिए\" एक रकम।",
+        "mr": "\"आत्तापुरती\" एक रक्कम."
+      },
+      "next_demand": {
+        "en": "They will ask for more.",
+        "hi": "वे और माँगेंगे।",
+        "mr": "ते आणखी मागतील."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "Tell me the nickname only family uses, or I will call you back on your old number now.",
+      "hi": "वह घर का नाम बताओ जो सिर्फ़ परिवार जानता है, वरना मैं अभी तुम्हारे पुराने नंबर पर कॉल करता/करती हूँ।",
+      "mr": "फक्त कुटुंबाला माहीत असलेले टोपणनाव सांग, नाहीतर मी आत्ता तुझ्या जुन्या नंबरवर कॉल करतो/करते."
+    },
+    "why": {
+      "en": "Only the real person knows family details and answers on their usual number.",
+      "hi": "सिर्फ़ असली व्यक्ति परिवार की बातें जानता है और अपने पुराने नंबर पर जवाब देता है।",
+      "mr": "फक्त खरी व्यक्ती कौटुंबिक गोष्टी जाणते आणि नेहमीच्या नंबरवर उत्तर देते."
+    }
+  },
+  "safe_response": {
+    "en": "Call the person on the number you already have, or another family member, before sending anything.",
+    "hi": "कुछ भी भेजने से पहले उस व्यक्ति को पुराने नंबर पर या परिवार के किसी और सदस्य को कॉल करें।",
+    "mr": "काहीही पाठवण्याआधी त्या व्यक्तीला जुन्या नंबरवर किंवा कुटुंबातील दुसऱ्या सदस्याला कॉल करा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "What did we have for dinner the last time we met?",
+        "hi": "पिछली बार मिलने पर हमने रात में क्या खाया था?",
+        "mr": "मागच्या वेळी भेटलो तेव्हा रात्री काय जेवलो होतो?"
+      },
+      {
+        "en": "What is the family nickname you call me?",
+        "hi": "तुम मुझे घर में किस नाम से बुलाते हो?",
+        "mr": "तू मला घरी कोणत्या नावाने हाक मारतोस/मारतेस?"
+      },
+      {
+        "en": "Can you send a voice note saying today's date and my name?",
+        "hi": "क्या तुम आज की तारीख और मेरा नाम बोलकर वॉइस नोट भेज सकते हो?",
+        "mr": "तू आजची तारीख आणि माझे नाव बोलून व्हॉइस नोट पाठवू शकतोस/शकतेस का?"
+      }
+    ],
+    "reply": {
+      "en": "I'll call you on your usual number right now before sending anything.",
+      "hi": "कुछ भेजने से पहले मैं अभी तुम्हारे पुराने नंबर पर कॉल करता/करती हूँ।",
+      "mr": "काही पाठवण्याआधी मी आत्ता तुझ्या नेहमीच्या नंबरवर कॉल करतो/करते."
+    }
+  },
+  "resources": [
+    "helpline_1930"
+  ]
+}

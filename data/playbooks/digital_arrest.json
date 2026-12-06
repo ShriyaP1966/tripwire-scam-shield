@@ -1,0 +1,218 @@
+{
+  "id": "digital_arrest",
+  "anchors": [
+    "thr.digital_arrest",
+    "pay.safe_account"
+  ],
+  "name": {
+    "en": "\"Digital arrest\" / fake police",
+    "hi": "\"डिजिटल अरेस्ट\" / नकली पुलिस",
+    "mr": "\"डिजिटल अरेस्ट\" / बनावट पोलीस"
+  },
+  "summary": {
+    "en": "Callers pose as police, CBI, customs or TRAI, accuse you of a crime (a parcel with drugs, a SIM used in fraud), keep you on a video call for hours, and make you move your savings to a \"safe account\" for \"verification\".",
+    "hi": "कॉल करने वाले पुलिस, CBI, कस्टम या TRAI बनकर आप पर अपराध का आरोप लगाते हैं (ड्रग्स वाला पार्सल, धोखाधड़ी में इस्तेमाल सिम), घंटों वीडियो कॉल पर रखते हैं, और \"जाँच\" के नाम पर बचत \"सुरक्षित खाते\" में डलवाते हैं।",
+    "mr": "कॉल करणारे पोलीस, CBI, कस्टम किंवा TRAI असल्याचे भासवून तुमच्यावर गुन्ह्याचा आरोप करतात (ड्रग्ज असलेले पार्सल, फसवणुकीत वापरलेले सिम), तासन्‌तास व्हिडिओ कॉलवर ठेवतात आणि \"पडताळणी\"च्या नावाखाली बचत \"सुरक्षित खात्यात\" टाकायला लावतात."
+  },
+  "red_flags": [
+    {
+      "en": "Police or agencies \"arresting\" you over a call",
+      "hi": "कॉल पर पुलिस या एजेंसी की \"गिरफ्तारी\"",
+      "mr": "कॉलवर पोलीस किंवा यंत्रणेकडून \"अटक\""
+    },
+    {
+      "en": "Being told to stay on video and tell no one",
+      "hi": "वीडियो पर बने रहने और किसी को न बताने का दबाव",
+      "mr": "व्हिडिओवर राहण्याचा आणि कोणालाही न सांगण्याचा दबाव"
+    },
+    {
+      "en": "Any request to move money to a \"safe\" or \"RBI\" account",
+      "hi": "पैसे \"सुरक्षित\" या \"RBI\" खाते में भेजने की माँग",
+      "mr": "पैसे \"सुरक्षित\" किंवा \"RBI\" खात्यात पाठवण्याची मागणी"
+    }
+  ],
+  "stages": [
+    {
+      "id": "contact",
+      "signals": [
+        "auth.police",
+        "auth.agency",
+        "pre.sim_block",
+        "pre.parcel"
+      ],
+      "title": {
+        "en": "Official-sounding contact",
+        "hi": "अधिकारी जैसा संपर्क",
+        "mr": "अधिकाऱ्यासारखा संपर्क"
+      },
+      "description": {
+        "en": "A call or message claiming to be police, CBI, customs, TRAI or a courier.",
+        "hi": "पुलिस, CBI, कस्टम, TRAI या कूरियर होने का दावा करता कॉल या संदेश।",
+        "mr": "पोलीस, CBI, कस्टम, TRAI किंवा कुरिअर असल्याचा दावा करणारा कॉल किंवा संदेश."
+      },
+      "next_demand": {
+        "en": "They will accuse you of a crime linked to your Aadhaar, SIM or a parcel.",
+        "hi": "वे आपके आधार, सिम या पार्सल से जुड़े अपराध का आरोप लगाएँगे।",
+        "mr": "ते तुमच्या आधार, सिम किंवा पार्सलशी संबंधित गुन्ह्याचा आरोप करतील."
+      }
+    },
+    {
+      "id": "accusation",
+      "signals": [
+        "thr.legal"
+      ],
+      "title": {
+        "en": "Accusation and fear",
+        "hi": "आरोप और डर",
+        "mr": "आरोप आणि भीती"
+      },
+      "description": {
+        "en": "Money laundering, drugs or a case \"registered against you\".",
+        "hi": "मनी लॉन्ड्रिंग, ड्रग्स या आपके \"खिलाफ दर्ज केस\"।",
+        "mr": "मनी लाँड्रिंग, ड्रग्ज किंवा तुमच्या \"विरुद्ध दाखल गुन्हा\"."
+      },
+      "next_demand": {
+        "en": "They will move you to a video call with a fake \"officer\" or \"court\".",
+        "hi": "वे नकली \"अधिकारी\" या \"अदालत\" के साथ वीडियो कॉल पर ले जाएँगे।",
+        "mr": "ते बनावट \"अधिकारी\" किंवा \"न्यायालया\"सोबत व्हिडिओ कॉलवर नेतील."
+      }
+    },
+    {
+      "id": "video_custody",
+      "signals": [
+        "thr.digital_arrest",
+        "sec.stay_on_call"
+      ],
+      "title": {
+        "en": "Video-call \"custody\"",
+        "hi": "वीडियो-कॉल \"हिरासत\"",
+        "mr": "व्हिडिओ-कॉल \"कोठडी\""
+      },
+      "description": {
+        "en": "You are told you are under \"digital arrest\" and must stay on camera.",
+        "hi": "कहा जाता है कि आप \"डिजिटल अरेस्ट\" में हैं और कैमरे पर रहना होगा।",
+        "mr": "तुम्ही \"डिजिटल अरेस्ट\"मध्ये आहात आणि कॅमेऱ्यावर राहावे लागेल असे सांगितले जाते."
+      },
+      "next_demand": {
+        "en": "They will order you not to tell family or the bank.",
+        "hi": "वे परिवार या बैंक को न बताने का आदेश देंगे।",
+        "mr": "ते कुटुंबाला किंवा बँकेला न सांगण्याचा आदेश देतील."
+      }
+    },
+    {
+      "id": "isolation",
+      "signals": [
+        "sec.dont_tell"
+      ],
+      "title": {
+        "en": "Isolation",
+        "hi": "अकेला करना",
+        "mr": "एकटे पाडणे"
+      },
+      "description": {
+        "en": "\"National secret\", \"do not tell anyone\".",
+        "hi": "\"राष्ट्रीय गोपनीयता\", \"किसी को मत बताना\"।",
+        "mr": "\"राष्ट्रीय गुपित\", \"कोणालाही सांगू नका\"."
+      },
+      "next_demand": {
+        "en": "They will ask for your bank details and balances to \"verify\" your funds.",
+        "hi": "वे \"जाँच\" के लिए बैंक विवरण और बैलेंस माँगेंगे।",
+        "mr": "ते \"पडताळणी\"साठी बँक तपशील आणि शिल्लक विचारतील."
+      }
+    },
+    {
+      "id": "verification",
+      "signals": [
+        "cred.id_docs",
+        "cred.pin_card",
+        "cred.otp",
+        "ra.app",
+        "ra.screen_share"
+      ],
+      "title": {
+        "en": "\"Verification\" of your money",
+        "hi": "आपके पैसे की \"जाँच\"",
+        "mr": "तुमच्या पैशांची \"पडताळणी\""
+      },
+      "description": {
+        "en": "Requests for Aadhaar, account details, screen sharing or an app.",
+        "hi": "आधार, खाते की जानकारी, स्क्रीन शेयर या ऐप की माँग।",
+        "mr": "आधार, खाते तपशील, स्क्रीन शेअर किंवा ॲपची मागणी."
+      },
+      "next_demand": {
+        "en": "They will tell you to transfer your money to a \"safe\" or \"RBI\" account.",
+        "hi": "वे पैसे \"सुरक्षित\" या \"RBI\" खाते में भेजने को कहेंगे।",
+        "mr": "ते पैसे \"सुरक्षित\" किंवा \"RBI\" खात्यात पाठवायला सांगतील."
+      }
+    },
+    {
+      "id": "transfer",
+      "signals": [
+        "pay.safe_account",
+        "pay.transfer_demand",
+        "pay.fee"
+      ],
+      "title": {
+        "en": "Transfer to a \"safe account\"",
+        "hi": "\"सुरक्षित खाते\" में ट्रांसफर",
+        "mr": "\"सुरक्षित खात्यात\" ट्रान्सफर"
+      },
+      "description": {
+        "en": "Your savings go to a mule account and disappear.",
+        "hi": "आपकी बचत किसी म्यूल खाते में जाकर गायब हो जाती है।",
+        "mr": "तुमची बचत एका म्यूल खात्यात जाऊन गायब होते."
+      },
+      "next_demand": {
+        "en": "They will ask for more \"fees\" or \"bail\" and stay in contact until you run out.",
+        "hi": "वे और \"फीस\" या \"जमानत\" माँगेंगे और पैसे खत्म होने तक संपर्क में रहेंगे।",
+        "mr": "ते आणखी \"फी\" किंवा \"जामीन\" मागतील आणि पैसे संपेपर्यंत संपर्कात राहतील."
+      }
+    }
+  ],
+  "breaker": {
+    "question": {
+      "en": "Which police station and case number is this? I will hang up and call that station myself on the number from its official website.",
+      "hi": "यह कौन-सा थाना और केस नंबर है? मैं फ़ोन रखकर उस थाने को उसकी आधिकारिक वेबसाइट वाले नंबर पर खुद कॉल करूँगा/करूँगी।",
+      "mr": "हे कोणते पोलीस ठाणे आणि गुन्हा क्रमांक आहे? मी फोन ठेवून त्या ठाण्याला त्यांच्या अधिकृत वेबसाइटवरील नंबरवर स्वतः कॉल करेन."
+    },
+    "why": {
+      "en": "A real officer will give details and let you call back. A scammer will refuse, get angry or say you cannot disconnect.",
+      "hi": "असली अधिकारी जानकारी देगा और वापस कॉल करने देगा। स्कैमर मना करेगा, गुस्सा करेगा या कहेगा कि आप कॉल नहीं काट सकते।",
+      "mr": "खरा अधिकारी माहिती देईल आणि परत कॉल करू देईल. स्कॅमर नकार देईल, रागावेल किंवा कॉल कट करू शकत नाही असे म्हणेल."
+    }
+  },
+  "safe_response": {
+    "en": "Hang up. There is no such thing as a digital arrest. Tell a family member, then call 1930 if you were asked for money.",
+    "hi": "फ़ोन काट दें। डिजिटल अरेस्ट जैसी कोई चीज़ नहीं होती। परिवार को बताएँ, और पैसे माँगे गए हों तो 1930 पर कॉल करें।",
+    "mr": "फोन कट करा. डिजिटल अरेस्ट असे काहीही नसते. कुटुंबाला सांगा, आणि पैसे मागितले असतील तर 1930 वर कॉल करा."
+  },
+  "verifier": {
+    "questions": [
+      {
+        "en": "Please send the case number and the name of your police station so I can visit in person.",
+        "hi": "कृपया केस नंबर और अपने थाने का नाम भेजें ताकि मैं खुद आ सकूँ।",
+        "mr": "कृपया गुन्हा क्रमांक आणि तुमच्या पोलीस ठाण्याचे नाव पाठवा म्हणजे मी स्वतः येईन."
+      },
+      {
+        "en": "Which official number can I call back to confirm you are an officer?",
+        "hi": "किस आधिकारिक नंबर पर वापस कॉल करके मैं पुष्टि कर सकता/सकती हूँ कि आप अधिकारी हैं?",
+        "mr": "तुम्ही अधिकारी आहात याची खात्री करण्यासाठी मी कोणत्या अधिकृत नंबरवर परत कॉल करू?"
+      },
+      {
+        "en": "Can I come to the station with my lawyer instead of staying on video?",
+        "hi": "क्या मैं वीडियो पर रहने की बजाय अपने वकील के साथ थाने आ सकता/सकती हूँ?",
+        "mr": "व्हिडिओवर राहण्याऐवजी मी माझ्या वकिलासोबत ठाण्यात येऊ शकतो/शकते का?"
+      }
+    ],
+    "reply": {
+      "en": "I will only deal with this in person at the police station, with my family present. I am ending this call now.",
+      "hi": "मैं यह मामला केवल थाने में, परिवार की मौजूदगी में ही देखूँगा/देखूँगी। मैं यह कॉल अब काट रहा/रही हूँ।",
+      "mr": "मी हे प्रकरण फक्त पोलीस ठाण्यात, कुटुंबाच्या उपस्थितीतच हाताळेन. मी हा कॉल आता कट करत आहे."
+    }
+  },
+  "resources": [
+    "no_video_arrest",
+    "helpline_1930",
+    "chakshu"
+  ]
+}

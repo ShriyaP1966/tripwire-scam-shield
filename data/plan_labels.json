@@ -1,0 +1,24 @@
+{
+  "labels": {
+    "now": {
+      "en": "Right now",
+      "hi": "अभी",
+      "mr": "आत्ता"
+    },
+    "hour": {
+      "en": "Within the first hour",
+      "hi": "पहले एक घंटे में",
+      "mr": "पहिल्या तासात"
+    },
+    "today": {
+      "en": "Today",
+      "hi": "आज",
+      "mr": "आज"
+    },
+    "three_days": {
+      "en": "Within 3 working days",
+      "hi": "3 कार्य दिवसों में",
+      "mr": "3 कामकाजी दिवसांत"
+    }
+  }
+}
