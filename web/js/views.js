@@ -108,11 +108,12 @@ export async function renderPractice(root) {
 export async function renderAbout(metaEl, evalEl) {
   try {
     const m = await api.meta();
-    clear(metaEl).append(h("dl", {},
-      h("dt", {}, t("ui.about.engine")), h("dd", { class: "mono" }, m.engine_version),
-      h("dt", {}, t("ui.about.data")), h("dd", { class: "mono" }, m.data_version),
-      h("dt", {}, t("ui.about.coverage")), h("dd", {}, t("ui.about.coverage_v", { signals: m.counts.signals, url: m.counts.url_rules, brands: m.counts.brands, playbooks: m.playbooks })),
-      h("dt", {}, t("ui.about.verified")), h("dd", {}, m.resources_last_verified)));
+    const stat = (label, value, cls = "") => h("div", {}, h("dt", {}, label), h("dd", { class: cls }, value));
+    clear(metaEl).append(h("dl", { class: "stats" },
+      stat(t("ui.about.coverage"), t("ui.about.coverage_v", { signals: m.counts.signals, url: m.counts.url_rules, brands: m.counts.brands, playbooks: m.playbooks })),
+      stat(t("ui.about.verified"), m.resources_last_verified),
+      stat(t("ui.about.engine"), m.engine_version, "mono"),
+      stat(t("ui.about.data"), m.data_version, "mono")));
     clear(evalEl);
     const ev = m.evaluation;
     evalEl.append(h("h2", {}, t("ui.about.eval_h")));
@@ -127,7 +128,7 @@ export async function renderAbout(metaEl, evalEl) {
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("ui.about.eval_set")), h("th", { scope: "col", class: "num" }, "n"), h("th", { scope: "col", class: "num" }, t("ui.about.precision")), h("th", { scope: "col", class: "num" }, t("ui.about.recall")), h("th", { scope: "col", class: "num" }, t("ui.about.false_alarm")))),
         h("tbody", {}, ["heldout", "tuning"].filter((k) => ev[k]).map((k) => h("tr", {},
           h("th", { scope: "row" }, t(`ui.about.set_${k}`)), h("td", { class: "num" }, ev[k].n), h("td", { class: "num" }, pct(ev[k].precision)), h("td", { class: "num" }, pct(ev[k].recall)), h("td", { class: "num" }, pct(ev[k].false_alarm_rate))))))),
-      ev.p95_ms !== undefined ? h("p", { class: "small muted" }, t("ui.about.latency", { ms: ev.p95_ms })) : null);
+      ev.p95_ms !== undefined ? h("p", { class: "small muted" }, t("ui.about.latency", { ms: Math.round(ev.p95_ms) })) : null);
   } catch {
     clear(metaEl).append(failed());
   }

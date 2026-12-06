@@ -245,7 +245,8 @@ details.ctx > div { padding-bottom: 12px; }
 .waterfall .total { fill: var(--navy); }
 table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#xray-body td.num, #xray-body th.num { font-family: var(--font-mono); }
 .table-wrap { overflow-x: auto; }
 .empty { text-align: center; padding: 32px 16px; color: var(--ink-muted); }
 
@@ -288,3 +289,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-fam
 .logo .logo-shield { fill: var(--navy); }
 .logo .logo-wire { stroke: var(--amber); fill: none; }
 .logo .logo-knot { fill: var(--amber); }
+#view-about > .card, #view-about > .two-col { margin-bottom: 16px; }
+.method-cols { display: grid; gap: 4px 28px; }
+.method-cols p { margin: 0 0 10px; }
+@media (min-width: 900px) { .method-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stats { display: grid; gap: 12px; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.stats > div { background: var(--sunk); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.stats dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); font-weight: 600; }
+.stats dd { margin: 4px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+#about-eval table th:first-child { width: 40%; }

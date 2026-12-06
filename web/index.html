@@ -152,13 +152,15 @@
       <section id="view-about" data-view="about" aria-labelledby="about-title" hidden>
         <p class="eyebrow" data-i18n="ui.about.eyebrow">Method and promises</p>
         <h1 id="about-title" data-i18n="ui.about.title">How Tripwire works</h1>
-        <div class="two-col">
-          <div class="card">
+        <div class="card about-method">
             <h2 data-i18n="ui.about.method_h">Method</h2>
+            <div class="method-cols">
             <p data-i18n="ui.about.method_p1">Tripwire is a deterministic, explainable rule engine. It normalises the text (Unicode, hidden characters, Devanagari digits), blocks instructions aimed at the checker, then matches multilingual scam signals, checks every link offline and looks for reasons the message may be genuine.</p>
             <p data-i18n="ui.about.method_p2">Each signal adds a published weight in log-odds, with diminishing returns per tactic. The total becomes a 1–99 score. The X-Ray tab shows every line of that sum.</p>
             <p data-i18n="ui.about.method_p3">The same signals advance scam playbooks, which predict the scammer's next move and choose the advice, adjusted to who you are and what already happened.</p>
-          </div>
+            </div>
+        </div>
+        <div class="two-col">
           <div class="card">
             <h2 data-i18n="ui.about.privacy_h">Privacy promise</h2>
             <ul>
@@ -177,10 +179,10 @@
               <li data-i18n="ui.about.limit4">This is not legal or banking advice. Use official channels to decide.</li>
             </ul>
           </div>
-          <div class="card">
-            <h2 data-i18n="ui.about.data_h">Data and versions</h2>
-            <div id="about-meta" class="small"></div>
-          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="ui.about.data_h">Data and versions</h2>
+          <div id="about-meta"></div>
         </div>
         <div class="card" id="about-eval"></div>
       </section>
