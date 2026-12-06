@@ -18,7 +18,8 @@ export function h(tag, attrs = {}, ...children) {
 /** Create an SVG element, like h(). @returns {SVGElement} */
 export function s(tag, attrs = {}, ...children) {
   const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) el.setAttribute(k, String(v));
+  for (const [k, v] of Object.entries(attrs))
+    if (v !== null && v !== undefined) el.setAttribute(k, String(v));
   append(el, children);
   return el;
 }
@@ -61,7 +62,9 @@ export function toast(message) {
   el.textContent = message;
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 3500);
+  toastTimer = setTimeout(() => {
+    el.hidden = true;
+  }, 3500);
 }
 
 /** Copy text to the clipboard, with a fallback for older browsers. @param {string} text */

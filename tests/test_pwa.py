@@ -40,7 +40,7 @@ def test_manifest_icons_exist_with_declared_size():
 
 def test_index_links_manifest():
     html = client.get("/").text
-    assert '<link rel="manifest" href="/manifest.webmanifest">' in html
+    assert re.search(r'<link rel="manifest" href="/manifest.webmanifest"\s?/?>', html)
 
 
 def test_csp_allows_same_origin_worker_and_manifest_only():

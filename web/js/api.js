@@ -27,22 +27,32 @@ async function request(path, options = {}) {
   } finally {
     clearTimeout(timer);
   }
-  let body = null;
-  try { body = await res.json(); } catch { body = null; }
+  let body;
+  try {
+    body = await res.json();
+  } catch {
+    body = null;
+  }
   if (!res.ok) {
     const err = (body && body.error) || {};
-    throw new ApiError(res.status, err.code || "http_error", err.message || res.statusText, res.headers.get("Retry-After"));
+    throw new ApiError(
+      res.status,
+      err.code || "http_error",
+      err.message || res.statusText,
+      res.headers.get("Retry-After"),
+    );
   }
   return body;
 }
 
 /** Typed wrappers for every endpoint the UI calls. */
 export const api = {
-  analyse: (payload) => request("/api/analyze", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  }),
+  analyse: (payload) =>
+    request("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
   strings: (lang) => request(`/api/i18n/${lang}`),
   meta: () => request("/api/meta"),
   examples: (lang) => request(`/api/examples?lang=${lang}`),

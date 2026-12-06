@@ -21,11 +21,19 @@ function applyTheme(theme) {
 
 /** Read a saved preference, or the fallback when storage is unavailable. */
 function savedPref(key, fallback) {
-  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
 }
 /** Save a preference (theme or language only, never message text). */
 function savePref(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* private mode */ }
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* private mode */
+  }
 }
 
 // ---- context selects ----------------------------------------------------------------------------
@@ -36,7 +44,8 @@ function fillContext() {
     const field = sel.dataset.ctx;
     const keep = sel.value;
     clear(sel);
-    for (const value of state.meta.context[field]) sel.append(h("option", { value }, t(`ui.ctx.${field}.${value}`)));
+    for (const value of state.meta.context[field])
+      sel.append(h("option", { value }, t(`ui.ctx.${field}.${value}`)));
     if (keep) sel.value = keep;
   }
 }
@@ -55,8 +64,13 @@ async function loadExamples() {
     const data = await api.examples(lang());
     clear(list);
     for (const ex of data.examples) {
-      const b = h("button", { class: "chip", type: "button", "data-label": ex.label, title: t(`ui.practice.${ex.label}`) },
-        h("span", { class: "dot", "aria-hidden": "true" }), ex.title, h("span", { class: "sr-only" }, ` (${t(`ui.practice.${ex.label}`)})`));
+      const b = h(
+        "button",
+        { class: "chip", type: "button", "data-label": ex.label, title: t(`ui.practice.${ex.label}`) },
+        h("span", { class: "dot", "aria-hidden": "true" }),
+        ex.title,
+        h("span", { class: "sr-only" }, ` (${t(`ui.practice.${ex.label}`)})`),
+      );
       b.addEventListener("click", () => {
         $("#msg").value = ex.text;
         $("#kind").value = "auto";
@@ -135,7 +149,7 @@ async function analyse({ focus = true } = {}) {
 // ---- router --------------------------------------------------------------------------------------
 /** Show the view named in the URL hash and render it. */
 async function route() {
-  const name = (location.hash.replace(/^#\/?/, "").split("?")[0] || "check");
+  const name = location.hash.replace(/^#\/?/, "").split("?")[0] || "check";
   const view = ROUTES.includes(name) ? name : "check";
   for (const sec of $$("[data-view]")) sec.hidden = sec.dataset.view !== view;
   for (const a of $$("[data-route]")) {
@@ -147,7 +161,12 @@ async function route() {
   document.title = `${t(`ui.tab.${view}`)} · Tripwire`;
   if (view === "xray") renderXray($("#xray-body"), state.result);
   if (view === "playbooks") await renderPlaybooks($("#pb-body"));
-  if (view === "help") await renderHelp($("#help-options"), $("#help-body"), state.result?.context?.already !== "nothing" ? state.result?.context?.already : null);
+  if (view === "help")
+    await renderHelp(
+      $("#help-options"),
+      $("#help-body"),
+      state.result?.context?.already !== "nothing" ? state.result?.context?.already : null,
+    );
   if (view === "practice") await renderPractice($("#practice-body"));
   if (view === "about") await renderAbout($("#about-meta"), $("#about-eval"));
 }
@@ -195,14 +214,23 @@ async function boot() {
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   applyTheme(savedPref("tripwire.theme", prefersDark ? "dark" : "light"));
 
-  try { state.meta = await api.meta(); } catch { state.meta = null; }
+  try {
+    state.meta = await api.meta();
+  } catch {
+    state.meta = null;
+  }
   fillContext();
   loadExamples();
   renderSide($("#side"));
 
-  $("#check-form").addEventListener("submit", (e) => { e.preventDefault(); analyse(); });
+  $("#check-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    analyse();
+  });
   $("#msg").addEventListener("input", updateCount);
-  $("#msg").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyse(); });
+  $("#msg").addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyse();
+  });
   $("#clear-btn").addEventListener("click", () => {
     $("#msg").value = "";
     updateCount();

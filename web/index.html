@@ -1,220 +1,348 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tripwire: catch the scam before its next move</title>
-  <meta name="description" content="Paste a suspicious message, link or chat. Tripwire shows how risky it is, the exact words behind the verdict, which scam script is running, what comes next and what to do. English, Hindi and Marathi.">
-  <meta name="theme-color" content="#2b2b29">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/assets/icon-192.png?v=__V__">
-  <link rel="icon" href="/assets/icon.svg?v=__V__" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/app.css?v=__V__">
-  <script type="module" src="/js/app.js?v=__V__"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tripwire: catch the scam before its next move</title>
+    <meta
+      name="description"
+      content="Paste a suspicious message, link or chat. Tripwire shows how risky it is, the exact words behind the verdict, which scam script is running, what comes next and what to do. English, Hindi and Marathi."
+    />
+    <meta name="theme-color" content="#2b2b29" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/assets/icon-192.png?v=__V__" />
+    <link rel="icon" href="/assets/icon.svg?v=__V__" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/app.css?v=__V__" />
+    <script type="module" src="/js/app.js?v=__V__"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="#/check">
-        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <path class="logo-shield" d="M32 5 10 13v16c0 14.5 9.4 24.3 22 28.5C44.6 53.3 54 43.5 54 29V13L32 5Z"/>
-          <path class="logo-wire" d="M4 33h56" stroke-width="3" stroke-linecap="round"/>
-          <circle class="logo-knot" cx="32" cy="33" r="6"/>
-        </svg>
-        <span>Tripwire<small data-i18n="ui.tagline">Catch the scam before its next move</small></span>
-      </a>
-      <button class="btn btn-quiet menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="ui.menu">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <a href="#/check" data-route="check" data-i18n="ui.tab.check">Check</a>
-        <a href="#/xray" data-route="xray" data-i18n="ui.tab.xray">X-Ray</a>
-        <a href="#/playbooks" data-route="playbooks" data-i18n="ui.tab.playbooks">Scam playbooks</a>
-        <a href="#/help" data-route="help" data-i18n="ui.tab.help">Already happened?</a>
-        <a href="#/practice" data-route="practice" data-i18n="ui.tab.practice">Practice</a>
-        <a href="#/about" data-route="about" data-i18n="ui.tab.about">About</a>
-      </nav>
-      <div class="controls">
-        <label class="sr-only" for="lang-select" data-i18n="ui.language">Language</label>
-        <select id="lang-select">
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="mr">मराठी</option>
-        </select>
-        <button id="theme-btn" class="btn btn-quiet" type="button" aria-pressed="false" data-i18n="ui.theme.dark">Dark theme</button>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#/check">
+          <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path
+              class="logo-shield"
+              d="M32 5 10 13v16c0 14.5 9.4 24.3 22 28.5C44.6 53.3 54 43.5 54 29V13L32 5Z"
+            />
+            <path class="logo-wire" d="M4 33h56" stroke-width="3" stroke-linecap="round" />
+            <circle class="logo-knot" cx="32" cy="33" r="6" />
+          </svg>
+          <span>Tripwire<small data-i18n="ui.tagline">Catch the scam before its next move</small></span>
+        </a>
+        <button
+          class="btn btn-quiet menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-i18n="ui.menu"
+        >
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <a href="#/check" data-route="check" data-i18n="ui.tab.check">Check</a>
+          <a href="#/xray" data-route="xray" data-i18n="ui.tab.xray">X-Ray</a>
+          <a href="#/playbooks" data-route="playbooks" data-i18n="ui.tab.playbooks">Scam playbooks</a>
+          <a href="#/help" data-route="help" data-i18n="ui.tab.help">Already happened?</a>
+          <a href="#/practice" data-route="practice" data-i18n="ui.tab.practice">Practice</a>
+          <a href="#/about" data-route="about" data-i18n="ui.tab.about">About</a>
+        </nav>
+        <div class="controls">
+          <label class="sr-only" for="lang-select" data-i18n="ui.language">Language</label>
+          <select id="lang-select">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+          <button
+            id="theme-btn"
+            class="btn btn-quiet"
+            type="button"
+            aria-pressed="false"
+            data-i18n="ui.theme.dark"
+          >
+            Dark theme
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main" tabindex="-1">
-    <div class="wrap">
-
-      <!-- CHECK -->
-      <section id="view-check" data-view="check" aria-labelledby="check-title">
-        <div class="hero">
-          <div>
-            <p class="eyebrow" data-i18n="ui.check.eyebrow">Second opinion, with reasons</p>
-            <h1 id="check-title" data-i18n="ui.check.title">Is this message a scam?</h1>
-            <p class="lede" data-i18n="ui.check.lede">Paste any SMS, email, WhatsApp chat or link. Tripwire shows the exact words that raised the alarm, which scam script is running, what they will ask for next, and what to do.</p>
+    <main id="main" tabindex="-1">
+      <div class="wrap">
+        <!-- CHECK -->
+        <section id="view-check" data-view="check" aria-labelledby="check-title">
+          <div class="hero">
+            <div>
+              <p class="eyebrow" data-i18n="ui.check.eyebrow">Second opinion, with reasons</p>
+              <h1 id="check-title" data-i18n="ui.check.title">Is this message a scam?</h1>
+              <p class="lede" data-i18n="ui.check.lede">
+                Paste any SMS, email, WhatsApp chat or link. Tripwire shows the exact words that raised the
+                alarm, which scam script is running, what they will ask for next, and what to do.
+              </p>
+            </div>
+            <ol class="hero-points card">
+              <li>
+                <span class="num">1</span
+                ><span data-i18n="ui.check.point1"
+                  >Nothing you paste is stored or logged. Links are never opened.</span
+                >
+              </li>
+              <li>
+                <span class="num">2</span
+                ><span data-i18n="ui.check.point2"
+                  >Every flag is shown in your text, with how much it counted.</span
+                >
+              </li>
+              <li>
+                <span class="num">3</span
+                ><span data-i18n="ui.check.point3"
+                  >It is a second opinion, not a guarantee. When unsure, verify through an official
+                  channel.</span
+                >
+              </li>
+            </ol>
           </div>
-          <ol class="hero-points card">
-            <li><span class="num">1</span><span data-i18n="ui.check.point1">Nothing you paste is stored or logged. Links are never opened.</span></li>
-            <li><span class="num">2</span><span data-i18n="ui.check.point2">Every flag is shown in your text, with how much it counted.</span></li>
-            <li><span class="num">3</span><span data-i18n="ui.check.point3">It is a second opinion, not a guarantee. When unsure, verify through an official channel.</span></li>
-          </ol>
-        </div>
 
-        <div class="grid-main">
-          <div class="stack">
-            <form id="check-form" class="card" novalidate>
-              <div class="field">
-                <label for="msg" data-i18n="ui.check.input_label">Suspicious message, email, chat or link</label>
-                <textarea id="msg" name="text" maxlength="8000" required aria-describedby="msg-hint msg-count" data-i18n-placeholder="ui.check.placeholder" placeholder="Paste the message here…"></textarea>
-                <div class="row">
-                  <p id="msg-hint" class="hint" data-i18n="ui.check.hint">For a chat, paste several lines; Tripwire follows the script across turns.</p>
-                </div>
-                <p id="msg-count" class="counter" aria-live="off">0 / 8000</p>
-              </div>
-              <div class="field-row">
+          <div class="grid-main">
+            <div class="stack">
+              <form id="check-form" class="card" novalidate>
                 <div class="field">
-                  <label for="kind" data-i18n="ui.check.kind">Type</label>
-                  <select id="kind" name="kind">
-                    <option value="auto" data-i18n="ui.kind.auto">Detect automatically</option>
-                    <option value="sms" data-i18n="ui.kind.sms">SMS / message</option>
-                    <option value="chat" data-i18n="ui.kind.chat">Chat (several turns)</option>
-                    <option value="email" data-i18n="ui.kind.email">Email (with headers)</option>
-                    <option value="url" data-i18n="ui.kind.url">Just a link</option>
-                  </select>
+                  <label for="msg" data-i18n="ui.check.input_label"
+                    >Suspicious message, email, chat or link</label
+                  >
+                  <textarea
+                    id="msg"
+                    name="text"
+                    maxlength="8000"
+                    required
+                    aria-describedby="msg-hint msg-count"
+                    data-i18n-placeholder="ui.check.placeholder"
+                    placeholder="Paste the message here…"
+                  ></textarea>
+                  <div class="row">
+                    <p id="msg-hint" class="hint" data-i18n="ui.check.hint">
+                      For a chat, paste several lines; Tripwire follows the script across turns.
+                    </p>
+                  </div>
+                  <p id="msg-count" class="counter" aria-live="off">0 / 8000</p>
                 </div>
-              </div>
-              <p class="small muted" id="examples-label" data-i18n="ui.check.examples">Try an example (synthetic, for demonstration):</p>
-              <ul id="examples" class="chips" aria-labelledby="examples-label"></ul>
-
-              <details class="ctx" id="ctx">
-                <summary data-i18n="ui.ctx.summary">Tell us a little more (optional): better advice</summary>
                 <div class="field-row">
-                  <div class="field"><label for="ctx-already" data-i18n="ui.ctx.already">Have you already…</label><select id="ctx-already" data-ctx="already"></select></div>
-                  <div class="field"><label for="ctx-known" data-i18n="ui.ctx.known_sender">Do you know the sender?</label><select id="ctx-known" data-ctx="known_sender"></select></div>
-                  <div class="field"><label for="ctx-expecting" data-i18n="ui.ctx.expecting">Are you expecting…</label><select id="ctx-expecting" data-ctx="expecting"></select></div>
-                  <div class="field"><label for="ctx-persona" data-i18n="ui.ctx.persona">Who is this for?</label><select id="ctx-persona" data-ctx="persona"></select></div>
+                  <div class="field">
+                    <label for="kind" data-i18n="ui.check.kind">Type</label>
+                    <select id="kind" name="kind">
+                      <option value="auto" data-i18n="ui.kind.auto">Detect automatically</option>
+                      <option value="sms" data-i18n="ui.kind.sms">SMS / message</option>
+                      <option value="chat" data-i18n="ui.kind.chat">Chat (several turns)</option>
+                      <option value="email" data-i18n="ui.kind.email">Email (with headers)</option>
+                      <option value="url" data-i18n="ui.kind.url">Just a link</option>
+                    </select>
+                  </div>
                 </div>
-              </details>
+                <p class="small muted" id="examples-label" data-i18n="ui.check.examples">
+                  Try an example (synthetic, for demonstration):
+                </p>
+                <ul id="examples" class="chips" aria-labelledby="examples-label"></ul>
 
-              <div class="row">
-                <button id="analyse-btn" class="btn btn-primary" type="submit"><span data-i18n="ui.check.analyse">Analyse</span></button>
-                <button id="clear-btn" class="btn btn-quiet" type="button" data-i18n="ui.check.clear">Clear</button>
-              </div>
-              <p id="form-status" class="status" role="status" hidden></p>
-            </form>
+                <details class="ctx" id="ctx">
+                  <summary data-i18n="ui.ctx.summary">
+                    Tell us a little more (optional): better advice
+                  </summary>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ctx-already" data-i18n="ui.ctx.already">Have you already…</label
+                      ><select id="ctx-already" data-ctx="already"></select>
+                    </div>
+                    <div class="field">
+                      <label for="ctx-known" data-i18n="ui.ctx.known_sender">Do you know the sender?</label
+                      ><select id="ctx-known" data-ctx="known_sender"></select>
+                    </div>
+                    <div class="field">
+                      <label for="ctx-expecting" data-i18n="ui.ctx.expecting">Are you expecting…</label
+                      ><select id="ctx-expecting" data-ctx="expecting"></select>
+                    </div>
+                    <div class="field">
+                      <label for="ctx-persona" data-i18n="ui.ctx.persona">Who is this for?</label
+                      ><select id="ctx-persona" data-ctx="persona"></select>
+                    </div>
+                  </div>
+                </details>
 
-            <div id="result" aria-live="polite" aria-busy="false"></div>
+                <div class="row">
+                  <button id="analyse-btn" class="btn btn-primary" type="submit">
+                    <span data-i18n="ui.check.analyse">Analyse</span>
+                  </button>
+                  <button id="clear-btn" class="btn btn-quiet" type="button" data-i18n="ui.check.clear">
+                    Clear
+                  </button>
+                </div>
+                <p id="form-status" class="status" role="status" hidden></p>
+              </form>
+
+              <div id="result" aria-live="polite" aria-busy="false"></div>
+            </div>
+
+            <aside class="stack" aria-label="Context" id="side"></aside>
           </div>
+        </section>
 
-          <aside class="stack" aria-label="Context" id="side"></aside>
-        </div>
-      </section>
+        <!-- X-RAY -->
+        <section id="view-xray" data-view="xray" aria-labelledby="xray-title" hidden>
+          <p class="eyebrow" data-i18n="ui.xray.eyebrow">Explainability</p>
+          <h1 id="xray-title" data-i18n="ui.xray.title">Evidence X-Ray</h1>
+          <p class="lede" data-i18n="ui.xray.lede">
+            How the score was built: it starts from a base rate, each signal adds its weight, reasons it may
+            be genuine subtract, and the total becomes the score. The bars add up exactly.
+          </p>
+          <div id="xray-body"></div>
+        </section>
 
-      <!-- X-RAY -->
-      <section id="view-xray" data-view="xray" aria-labelledby="xray-title" hidden>
-        <p class="eyebrow" data-i18n="ui.xray.eyebrow">Explainability</p>
-        <h1 id="xray-title" data-i18n="ui.xray.title">Evidence X-Ray</h1>
-        <p class="lede" data-i18n="ui.xray.lede">How the score was built: it starts from a base rate, each signal adds its weight, reasons it may be genuine subtract, and the total becomes the score. The bars add up exactly.</p>
-        <div id="xray-body"></div>
-      </section>
+        <!-- PLAYBOOKS -->
+        <section id="view-playbooks" data-view="playbooks" aria-labelledby="pb-title" hidden>
+          <p class="eyebrow" data-i18n="ui.pb.eyebrow">Know the script</p>
+          <h1 id="pb-title" data-i18n="ui.pb.title">Scam playbooks</h1>
+          <p class="lede" data-i18n="ui.pb.lede">
+            Scams follow scripts. Knowing the next step is how you break them. Each playbook shows the stages,
+            the red flags and one question that stops the scammer.
+          </p>
+          <div id="pb-body" class="cards"></div>
+        </section>
 
-      <!-- PLAYBOOKS -->
-      <section id="view-playbooks" data-view="playbooks" aria-labelledby="pb-title" hidden>
-        <p class="eyebrow" data-i18n="ui.pb.eyebrow">Know the script</p>
-        <h1 id="pb-title" data-i18n="ui.pb.title">Scam playbooks</h1>
-        <p class="lede" data-i18n="ui.pb.lede">Scams follow scripts. Knowing the next step is how you break them. Each playbook shows the stages, the red flags and one question that stops the scammer.</p>
-        <div id="pb-body" class="cards"></div>
-      </section>
+        <!-- HELP -->
+        <section id="view-help" data-view="help" aria-labelledby="help-title" hidden>
+          <p class="eyebrow" data-i18n="ui.help.eyebrow">Golden-hour damage control</p>
+          <h1 id="help-title" data-i18n="ui.help.title">Already clicked, paid or shared a code?</h1>
+          <p class="lede" data-i18n="ui.help.lede">
+            Act fast and in this order. If money left your account, call 1930 first: the first hour gives the
+            best chance of stopping it.
+          </p>
+          <div class="card">
+            <p id="help-pick-label" class="h3" data-i18n="ui.help.pick">What happened?</p>
+            <div id="help-options" class="chips" role="group" aria-labelledby="help-pick-label"></div>
+          </div>
+          <div id="help-body" class="stack" aria-live="polite"></div>
+        </section>
 
-      <!-- HELP -->
-      <section id="view-help" data-view="help" aria-labelledby="help-title" hidden>
-        <p class="eyebrow" data-i18n="ui.help.eyebrow">Golden-hour damage control</p>
-        <h1 id="help-title" data-i18n="ui.help.title">Already clicked, paid or shared a code?</h1>
-        <p class="lede" data-i18n="ui.help.lede">Act fast and in this order. If money left your account, call 1930 first: the first hour gives the best chance of stopping it.</p>
-        <div class="card">
-          <p id="help-pick-label" class="h3" data-i18n="ui.help.pick">What happened?</p>
-          <div id="help-options" class="chips" role="group" aria-labelledby="help-pick-label"></div>
-        </div>
-        <div id="help-body" class="stack" aria-live="polite"></div>
-      </section>
+        <!-- PRACTICE -->
+        <section id="view-practice" data-view="practice" aria-labelledby="practice-title" hidden>
+          <p class="eyebrow" data-i18n="ui.practice.eyebrow">Train your eye</p>
+          <h1 id="practice-title" data-i18n="ui.practice.title">Spot the scam</h1>
+          <p class="lede" data-i18n="ui.practice.lede">
+            Decide whether each synthetic message is a scam, then see what the real engine found and why.
+          </p>
+          <div id="practice-body"></div>
+        </section>
 
-      <!-- PRACTICE -->
-      <section id="view-practice" data-view="practice" aria-labelledby="practice-title" hidden>
-        <p class="eyebrow" data-i18n="ui.practice.eyebrow">Train your eye</p>
-        <h1 id="practice-title" data-i18n="ui.practice.title">Spot the scam</h1>
-        <p class="lede" data-i18n="ui.practice.lede">Decide whether each synthetic message is a scam, then see what the real engine found and why.</p>
-        <div id="practice-body"></div>
-      </section>
-
-      <!-- ABOUT -->
-      <section id="view-about" data-view="about" aria-labelledby="about-title" hidden>
-        <p class="eyebrow" data-i18n="ui.about.eyebrow">Method and promises</p>
-        <h1 id="about-title" data-i18n="ui.about.title">How Tripwire works</h1>
-        <div class="card about-method">
+        <!-- ABOUT -->
+        <section id="view-about" data-view="about" aria-labelledby="about-title" hidden>
+          <p class="eyebrow" data-i18n="ui.about.eyebrow">Method and promises</p>
+          <h1 id="about-title" data-i18n="ui.about.title">How Tripwire works</h1>
+          <div class="card about-method">
             <h2 data-i18n="ui.about.method_h">Method</h2>
             <div class="method-cols">
-            <p data-i18n="ui.about.method_p1">Tripwire is a deterministic, explainable rule engine. It normalises the text (Unicode, hidden characters, Devanagari digits), blocks instructions aimed at the checker, then matches multilingual scam signals, checks every link offline and looks for reasons the message may be genuine.</p>
-            <p data-i18n="ui.about.method_p2">Each signal adds a published weight in log-odds, with diminishing returns per tactic. The total becomes a 1–99 score. The X-Ray tab shows every line of that sum.</p>
-            <p data-i18n="ui.about.method_p3">The same signals advance scam playbooks, which predict the scammer's next move and choose the advice, adjusted to who you are and what already happened.</p>
+              <p data-i18n="ui.about.method_p1">
+                Tripwire is a deterministic, explainable rule engine. It normalises the text (Unicode, hidden
+                characters, Devanagari digits), blocks instructions aimed at the checker, then matches
+                multilingual scam signals, checks every link offline and looks for reasons the message may be
+                genuine.
+              </p>
+              <p data-i18n="ui.about.method_p2">
+                Each signal adds a published weight in log-odds, with diminishing returns per tactic. The
+                total becomes a 1–99 score. The X-Ray tab shows every line of that sum.
+              </p>
+              <p data-i18n="ui.about.method_p3">
+                The same signals advance scam playbooks, which predict the scammer's next move and choose the
+                advice, adjusted to who you are and what already happened.
+              </p>
             </div>
-        </div>
-        <div class="two-col">
-          <div class="card">
-            <h2 data-i18n="ui.about.privacy_h">Privacy promise</h2>
-            <ul>
-              <li data-i18n="ui.about.privacy1">Your message is analysed in memory and never stored or logged.</li>
-              <li data-i18n="ui.about.privacy2">Links are never opened or fetched; they are checked by their spelling alone.</li>
-              <li data-i18n="ui.about.privacy3">Phone numbers, UPI IDs and emails are masked in results.</li>
-              <li data-i18n="ui.about.privacy4">No accounts, cookies, trackers or third-party scripts.</li>
-            </ul>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h2 data-i18n="ui.about.privacy_h">Privacy promise</h2>
+              <ul>
+                <li data-i18n="ui.about.privacy1">
+                  Your message is analysed in memory and never stored or logged.
+                </li>
+                <li data-i18n="ui.about.privacy2">
+                  Links are never opened or fetched; they are checked by their spelling alone.
+                </li>
+                <li data-i18n="ui.about.privacy3">
+                  Phone numbers, UPI IDs and emails are masked in results.
+                </li>
+                <li data-i18n="ui.about.privacy4">No accounts, cookies, trackers or third-party scripts.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h2 data-i18n="ui.about.limits_h">Limitations</h2>
+              <ul>
+                <li data-i18n="ui.about.limit1">
+                  Rules can miss new or cleverly worded scams. A low score is not a guarantee.
+                </li>
+                <li data-i18n="ui.about.limit2">
+                  Weights were tuned on synthetic examples, not real complaint data.
+                </li>
+                <li data-i18n="ui.about.limit3">
+                  It cannot see who really sent a message or listen to calls.
+                </li>
+                <li data-i18n="ui.about.limit4">
+                  This is not legal or banking advice. Use official channels to decide.
+                </li>
+              </ul>
+            </div>
           </div>
           <div class="card">
-            <h2 data-i18n="ui.about.limits_h">Limitations</h2>
-            <ul>
-              <li data-i18n="ui.about.limit1">Rules can miss new or cleverly worded scams. A low score is not a guarantee.</li>
-              <li data-i18n="ui.about.limit2">Weights were tuned on synthetic examples, not real complaint data.</li>
-              <li data-i18n="ui.about.limit3">It cannot see who really sent a message or listen to calls.</li>
-              <li data-i18n="ui.about.limit4">This is not legal or banking advice. Use official channels to decide.</li>
-            </ul>
+            <h2 data-i18n="ui.about.data_h">Data and versions</h2>
+            <div id="about-meta"></div>
           </div>
-        </div>
-        <div class="card">
-          <h2 data-i18n="ui.about.data_h">Data and versions</h2>
-          <div id="about-meta"></div>
-        </div>
-        <div class="card" id="about-eval"></div>
-      </section>
+          <div class="card" id="about-eval"></div>
+        </section>
+      </div>
+    </main>
 
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-cols">
-      <div>
-        <h2>Tripwire</h2>
-        <p class="muted" data-i18n="ui.footer.about">An explainable scam shield. A second opinion with reasons, never a guarantee.</p>
+    <footer class="site-footer">
+      <div class="wrap footer-cols">
+        <div>
+          <h2>Tripwire</h2>
+          <p class="muted" data-i18n="ui.footer.about">
+            An explainable scam shield. A second opinion with reasons, never a guarantee.
+          </p>
+        </div>
+        <div>
+          <h2 data-i18n="ui.footer.help_h">If you lost money</h2>
+          <ul>
+            <li>
+              <a href="tel:1930">1930</a>
+              <span data-i18n="ui.footer.1930">National Cyber Crime Helpline</span>
+            </li>
+            <li>
+              <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank"
+                >cybercrime.gov.in</a
+              >
+            </li>
+            <li>
+              <a href="https://sancharsaathi.gov.in/sfc/" rel="noopener noreferrer" target="_blank"
+                >Chakshu (Sanchar Saathi)</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-i18n="ui.footer.project_h">Project</h2>
+          <ul>
+            <li>
+              <a
+                href="https://github.com/ShriyaP1966/tripwire-scam-shield"
+                rel="noopener noreferrer"
+                target="_blank"
+                data-i18n="ui.footer.source"
+                >Source code (MIT)</a
+              >
+            </li>
+            <li><a href="#/about" data-i18n="ui.tab.about">About</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2 data-i18n="ui.footer.help_h">If you lost money</h2>
-        <ul>
-          <li><a href="tel:1930">1930</a> <span data-i18n="ui.footer.1930">National Cyber Crime Helpline</span></li>
-          <li><a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a></li>
-          <li><a href="https://sancharsaathi.gov.in/sfc/" rel="noopener noreferrer" target="_blank">Chakshu (Sanchar Saathi)</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 data-i18n="ui.footer.project_h">Project</h2>
-        <ul>
-          <li><a href="https://github.com/ShriyaP1966/tripwire-scam-shield" rel="noopener noreferrer" target="_blank" data-i18n="ui.footer.source">Source code (MIT)</a></li>
-          <li><a href="#/about" data-i18n="ui.tab.about">About</a></li>
-        </ul>
-      </div>
-    </div>
-  </footer>
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-</body>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
 </html>

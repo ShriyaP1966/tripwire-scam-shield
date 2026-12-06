@@ -1,7 +1,7 @@
 # Common tasks. On Windows without make, run the commands after each target directly.
 PY ?= python
 
-.PHONY: install run test test-fast lint format typecheck audit eval bench i18n preflight check
+.PHONY: install run test test-fast lint lint-js format format-js typecheck audit eval bench i18n preflight check
 
 install:  ## install runtime and development dependencies, plus Chromium for browser tests
 	$(PY) -m pip install -r requirements-dev.txt
@@ -19,6 +19,13 @@ test-fast:  ## unit and API tests only
 lint:  ## ruff lint and format check
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
+
+lint-js:  ## ESLint and Prettier on the front end (needs Node; run `npm ci` once)
+	npx eslint web
+	npx prettier --check web
+
+format-js:  ## apply Prettier to the front end
+	npx prettier --write web
 
 format:  ## apply ruff formatting and safe fixes
 	$(PY) -m ruff format .
@@ -42,4 +49,4 @@ i18n:  ## every language has every key and the same placeholders
 preflight:  ## release gate: repo hygiene, authorship, ruff, mypy, tests
 	$(PY) scripts/preflight.py
 
-check: lint typecheck test i18n audit  ## everything CI runs before preflight
+check: lint lint-js typecheck test i18n audit  ## everything CI runs before preflight

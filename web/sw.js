@@ -17,12 +17,14 @@ const STATIC_PATH = /^\/(css|js|assets)\//;
 self.addEventListener("install", () => self.skipWaiting());
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil((async () => {
-    for (const key of await caches.keys()) {
-      if (key !== CACHE) await caches.delete(key);
-    }
-    await self.clients.claim();
-  })());
+  event.waitUntil(
+    (async () => {
+      for (const key of await caches.keys()) {
+        if (key !== CACHE) await caches.delete(key);
+      }
+      await self.clients.claim();
+    })(),
+  );
 });
 
 self.addEventListener("fetch", (event) => {
@@ -32,7 +34,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(openShared(event.request));
     return;
   }
-  const cacheable = event.request.method === "GET" && STATIC_PATH.test(url.pathname) && url.searchParams.has("v");
+  const cacheable =
+    event.request.method === "GET" && STATIC_PATH.test(url.pathname) && url.searchParams.has("v");
   if (cacheable) event.respondWith(cacheFirst(event.request));
 });
 
@@ -48,14 +51,16 @@ async function cacheFirst(request) {
 
 /** Turn an Android share (POST /share) into a redirect to the Check tab. Nothing is stored. */
 async function openShared(request) {
-  let text = "";
+  let text;
   try {
     const form = await request.formData();
     const field = (name) => String(form.get(name) || "").trim();
     const parts = [field("text"), field("url")].filter(Boolean);
     // Apps often repeat the link inside the text; keep each piece once. The title is used only
     // when nothing else was shared, because it is usually the app's name, not the message.
-    const unique = parts.filter((p, i) => !parts.some((q, j) => j !== i && q.includes(p) && (q !== p || j < i)));
+    const unique = parts.filter(
+      (p, i) => !parts.some((q, j) => j !== i && q.includes(p) && (q !== p || j < i)),
+    );
     text = (unique.length ? unique : [field("title")]).join("\n");
   } catch {
     text = "";
