@@ -172,6 +172,10 @@ def analyse_url(kb: Knowledge, raw: str, start: int, end: int, mentioned: list[C
         _text_brand_mismatch(report, mentioned)
         return report
 
+    if any(_is_under(host, d) for d in rules.group_invite_domains):
+        add(UrlFinding("group_invite", {"host": host}))
+        return report
+
     brand = official_brand(kb, host)
     if brand:
         report.official_brand = brand.name

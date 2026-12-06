@@ -20,7 +20,8 @@
     "keyword_domain": 0.8,
     "free_hosting": 0.8,
     "nonstandard_port": 0.5,
-    "text_brand_mismatch": 1.2
+    "text_brand_mismatch": 1.2,
+    "group_invite": 0.9
   },
   "keywords": [
     "kyc",
@@ -70,5 +71,11 @@
     "akamaihd.net",
     "azureedge.net",
     "windows.net"
+  ],
+  "group_invite_domains": [
+    "t.me",
+    "telegram.me",
+    "telegram.dog",
+    "chat.whatsapp.com"
   ]
 }

@@ -106,7 +106,8 @@
           "part[-\\s]time\\s+(?:job|work)[^.\\n]{0,40}(?:earn|daily|per\\s+day|salary|whatsapp|telegram)",
           "(?:like|rate|review|subscribe)\\s+(?:youtube\\s+)?(?:videos?|hotels?|products?|reviews?|channels?)\\s+(?:and|&|to)\\s+earn",
           "simple\\s+(?:online\\s+)?tasks?\\s+(?:and|&|to)\\s+earn",
-          "no\\s+(?:experience|interview|qualification)\\s+(?:needed|required)"
+          "no\\s+(?:experience|interview|qualification)\\s+(?:needed|required)",
+          "(?:earn|income\\s+of|salary\\s+of)\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}\\s?(?:per|a|/)\\s?(?:day|daily)"
         ],
         "hi": [
           "घर\\s+बैठे\\s+(?:कमाएं|कमाई)",
@@ -118,7 +119,8 @@
         ],
         "hinglish": [
           "ghar\\s+baithe\\s+(?:kamaye|kamao|kamai)",
-          "roz\\s+(?:ka\\s+)?[\\d,]{1,6}\\s+(?:kamaye|kamao)"
+          "roz\\s+(?:ka\\s+)?[\\d,]{1,6}\\s+(?:kamaye|kamao)",
+          "(?:kamaye|kamao|kamaiye|kamayein)\\s+(?:rs\\.?|inr|₹)\\s?[\\d,]{1,9}"
         ]
       }
     }

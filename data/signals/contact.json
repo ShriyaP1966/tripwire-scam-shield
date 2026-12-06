@@ -37,7 +37,8 @@
         "en": [
           "(?:whatsapp|telegram|message|contact|call)\\s+(?:me|us)\\s+(?:on|at|via)",
           "(?:join|add)\\s+(?:our\\s+|the\\s+|this\\s+)?(?:telegram|whatsapp)\\s+(?:group|channel)",
-          "call\\s+(?:this|the\\s+below|our|the\\s+given)\\s+(?:number|helpline)\\s+(?:immediately|now|urgently)"
+          "call\\s+(?:this|the\\s+below|our|the\\s+given)\\s+(?:number|helpline)\\s+(?:immediately|now|urgently)",
+          "(?:telegram|whatsapp)\\s+(?:group|channel)\\s+link"
         ],
         "hi": [
           "व्हाट्सएप\\s+(?:करें|पर\\s+संपर्क)",
@@ -48,7 +49,8 @@
           "टेलिग्राम\\s+(?:ग्रुप|चॅनेल)"
         ],
         "hinglish": [
-          "whatsapp\\s+(?:karo|kijiye)"
+          "whatsapp\\s+(?:karo|kijiye)",
+          "(?:telegram|whatsapp)\\s+(?:group|channel)\\s+(?:join|add)\\s+(?:karo|kare|kijiye|karein|kar\\s+lo)"
         ]
       }
     },

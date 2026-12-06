@@ -231,6 +231,7 @@ class UrlRules(Strict):
     lookalike_min_len_d2: int
     brand_token_min_len: int
     known_safe_domains: list[str] = []
+    group_invite_domains: list[str] = []
 
 
 class Tlds(Strict):
