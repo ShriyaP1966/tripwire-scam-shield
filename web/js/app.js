@@ -10,6 +10,7 @@ const ROUTES = ["check", "xray", "playbooks", "help", "practice", "about"];
 const state = { result: null, text: "", meta: null, busy: false };
 
 // ---- theme & language (preferences only; never message content) --------------------------------
+/** Apply a theme ("light" | "dark") and relabel the toggle button. @param {string} theme */
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const btn = $("#theme-btn");
@@ -18,14 +19,17 @@ function applyTheme(theme) {
   btn.textContent = t(btn.dataset.i18n);
 }
 
+/** Read a saved preference, or the fallback when storage is unavailable. */
 function savedPref(key, fallback) {
   try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
 }
+/** Save a preference (theme or language only, never message text). */
 function savePref(key, value) {
   try { localStorage.setItem(key, value); } catch { /* private mode */ }
 }
 
 // ---- context selects ----------------------------------------------------------------------------
+/** Fill the context selects from /api/meta in the current language. */
 function fillContext() {
   if (!state.meta) return;
   for (const sel of $$("select[data-ctx]")) {
@@ -37,12 +41,14 @@ function fillContext() {
   }
 }
 
+/** The user's context answers, with empty answers left out. @returns {Record<string,string>} */
 function readContext() {
   const ctx = {};
   for (const sel of $$("select[data-ctx]")) ctx[sel.dataset.ctx] = sel.value;
   return ctx;
 }
 
+/** Render the labelled synthetic example chips. */
 async function loadExamples() {
   const list = $("#examples");
   try {
@@ -65,10 +71,12 @@ async function loadExamples() {
 }
 
 // ---- analysis ------------------------------------------------------------------------------------
+/** Update the character counter under the message box. */
 function updateCount() {
   $("#msg-count").textContent = `${$("#msg").value.length} / 8000`;
 }
 
+/** Show a status line; errors are announced assertively. */
 function setStatus(message, isError = false) {
   const el = $("#form-status");
   el.hidden = !message;
@@ -78,6 +86,7 @@ function setStatus(message, isError = false) {
   else el.setAttribute("role", "status");
 }
 
+/** A friendly, translated message for an API error. @param {unknown} err */
 function errorMessage(err) {
   if (!(err instanceof ApiError)) return t("ui.error.generic");
   if (err.status === 429) return t("ui.error.rate", { s: err.retryAfter || "30" });
@@ -87,6 +96,10 @@ function errorMessage(err) {
   return t("ui.error.generic");
 }
 
+/**
+ * Analyse the message box, render the result and move focus to its heading.
+ * @param {{focus?: boolean}} [opts] Set focus to false when re-rendering after a language switch.
+ */
 async function analyse({ focus = true } = {}) {
   const text = $("#msg").value;
   if (!text.trim()) {
@@ -120,6 +133,7 @@ async function analyse({ focus = true } = {}) {
 }
 
 // ---- router --------------------------------------------------------------------------------------
+/** Show the view named in the URL hash and render it. */
 async function route() {
   const name = (location.hash.replace(/^#\/?/, "").split("?")[0] || "check");
   const view = ROUTES.includes(name) ? name : "check";
@@ -138,6 +152,7 @@ async function route() {
   if (view === "about") await renderAbout($("#about-meta"), $("#about-eval"));
 }
 
+/** Route, then move focus to the new view's heading for keyboard and screen-reader users. */
 function routeAndFocus() {
   route().then(() => {
     const view = $("[data-view]:not([hidden]) h1");
@@ -171,6 +186,7 @@ function registerWorker() {
 }
 
 // ---- boot ----------------------------------------------------------------------------------------
+/** Start the app: language, theme, metadata, event handlers and the first route. */
 async function boot() {
   const initialLang = savedPref("tripwire.lang", (navigator.language || "en").slice(0, 2));
   const langCode = ["en", "hi", "mr"].includes(initialLang) ? initialLang : "en";

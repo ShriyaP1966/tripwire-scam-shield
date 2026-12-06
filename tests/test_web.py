@@ -2,8 +2,11 @@
 
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import create_app
@@ -142,3 +145,15 @@ def test_text_colour_contrast_meets_wcag_aa():
     for name, tok in (("light", light), ("dark", dark)):
         for fg, bg in PAIRS:
             assert _ratio(tok[fg], tok[bg]) >= 4.5, (name, fg, bg, round(_ratio(tok[fg], tok[bg]), 2))
+
+
+def test_every_script_parses_as_javascript():
+    """No build step means no bundler to catch syntax errors; Node checks every file instead."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    files = sorted((ROOT / "web").rglob("*.js"))
+    assert files
+    for path in files:
+        result = subprocess.run([node, "--check", str(path)], capture_output=True, text=True, timeout=30)
+        assert result.returncode == 0, f"{path.name}: {result.stderr}"

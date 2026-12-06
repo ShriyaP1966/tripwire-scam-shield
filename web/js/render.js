@@ -6,6 +6,7 @@ import { buildFamilyCard } from "./share.js";
 const ARC = Math.PI * 80;
 const RISKY = new Set(["likely_scam", "suspicious"]);
 
+/** Icon for a verdict band, so the verdict is never shown by colour alone. @param {string} band */
 export function bandIcon(band) {
   const common = { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round" };
   if (band === "likely_scam") return s("svg", common, s("path", { d: "M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z" }), s("path", { d: "M12 7v6M12 17h.01" }));
@@ -14,6 +15,12 @@ export function bandIcon(band) {
   return s("svg", common, s("circle", { cx: 12, cy: 12, r: 10 }), s("path", { d: "M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" }));
 }
 
+/**
+ * The risk gauge, with an aria-label giving the score and band in words.
+ * @param {number} score 1-99
+ * @param {string} band
+ * @returns {SVGElement}
+ */
 export function gauge(score, band) {
   const arc = s("path", { class: "arc", d: "M20 100 A80 80 0 0 1 180 100", "stroke-width": 18, fill: "none", stroke: "currentColor", "stroke-linecap": "round", "stroke-dasharray": ARC, "stroke-dashoffset": ARC });
   const svg = s("svg", { class: `gauge g-${band}`, viewBox: "0 0 200 118", role: "img", "aria-label": t("ui.result.gauge_aria", { score, band: t(`band.${band}`) }) },
@@ -28,6 +35,13 @@ export function gauge(score, band) {
 // ---- highlighted message -------------------------------------------------------------------------
 const KIND_RANK = { guard: 4, url: 3, email: 3, signal: 2, context: 1, counter: 0 };
 
+/**
+ * The user's own message with each flagged span wrapped in a focusable mark.
+ * @param {string} text Original message.
+ * @param {Array<{start:number,end:number,kind:string,ref:string,label:string}>} evidence
+ * @param {HTMLElement} detailEl Where the reason for the focused flag is shown.
+ * @returns {{box: HTMLElement, count: number}}
+ */
 export function highlighted(text, evidence, detailEl) {
   const cuts = new Set([0, text.length]);
   const spans = evidence.filter((e) => e.end > e.start && e.start >= 0 && e.end <= text.length);
@@ -60,6 +74,7 @@ export function highlighted(text, evidence, detailEl) {
 }
 
 // ---- sections ------------------------------------------------------------------------------------
+/** One helpline or portal line with its link and verification date. */
 export function resourceLine(r) {
   const parts = [h("strong", {}, r.name), " "];
   if (r.kind === "phone") parts.push(h("a", { href: `tel:${r.value}` }, r.value));
@@ -68,6 +83,11 @@ export function resourceLine(r) {
   return h("span", { class: "res" }, parts);
 }
 
+/**
+ * A damage-control plan card.
+ * @param {any} plan Plan from the API.
+ * @param {{lead?: boolean, checklist?: boolean}} [opts] lead: shown first and styled as an alert.
+ */
 export function planCard(plan, { lead = false, checklist = false } = {}) {
   const items = plan.steps.map((st, i) => {
     const body = [h("span", { class: "when" }, st.when_label), h("div", {}, st.text), st.resources.map(resourceLine)];
@@ -94,6 +114,7 @@ export function planCard(plan, { lead = false, checklist = false } = {}) {
   return card;
 }
 
+/** The scam-script stepper: current stage lit, next stage marked. */
 function stepper(stages, current, matched) {
   return h("ol", { class: "stepper", "aria-label": t("ui.pb.stages_aria") }, stages.map((st, i) => {
     const n = i + 1;
@@ -105,6 +126,7 @@ function stepper(stages, current, matched) {
   }));
 }
 
+/** The detected scam script, its stage and the predicted next move. */
 function playbookCard(pb, fc) {
   return h("section", { class: "card", "aria-labelledby": "pb-match" },
     h("div", { class: "card-head" },
@@ -121,6 +143,7 @@ function playbookCard(pb, fc) {
     pb.alternatives.length ? h("p", { class: "small muted" }, t("ui.pb.also_like", { names: pb.alternatives.map((a) => a.name).join(", ") })) : null);
 }
 
+/** The tactics and counter-evidence behind the verdict. */
 function whyCards(r) {
   const items = [];
   if (r.guard.flagged) items.push(h("li", { class: "why-item guard" }, h("h3", {}, t("guard.label")), h("p", {}, r.guard.label)));
@@ -145,6 +168,7 @@ function whyCards(r) {
   return h("section", { class: "card", "aria-labelledby": "why-h" }, h("h2", { id: "why-h" }, t("ui.result.why")), h("ul", { class: "why-list" }, items));
 }
 
+/** The ordered action plan. */
 function actionCard(r) {
   if (!r.advice.length) return null;
   return h("section", { class: "card", "aria-labelledby": "act-h" },
@@ -154,6 +178,7 @@ function actionCard(r) {
     r.playbook ? h("div", {}, r.playbook.resources.map(resourceLine)) : null);
 }
 
+/** Ask-back questions and a safe reply. */
 function verifierCard(v) {
   const reply = h("p", { class: "quote" }, v.reply);
   return h("section", { class: "card", "aria-labelledby": "ver-h" },
@@ -165,6 +190,7 @@ function verifierCard(v) {
     h("button", { class: "btn btn-quiet btn-small", type: "button", onclick: async () => toast((await copyText(v.reply)) ? t("ui.copied") : t("ui.copy_failed")) }, t("ui.ver.copy")));
 }
 
+/** The family alert card: an image made on this device plus share text. */
 function familyCard(r, text) {
   const preview = h("div");
   const include = h("input", { type: "checkbox", id: "fam-include" });
@@ -204,6 +230,12 @@ function familyCard(r, text) {
 }
 
 // ---- entry ---------------------------------------------------------------------------------------
+/**
+ * Render a full analysis result.
+ * @param {HTMLElement} root
+ * @param {any} r Response from POST /api/analyze.
+ * @param {string} text The message as the user typed it (for highlighting only).
+ */
 export function renderResult(root, r, text) {
   clear(root);
   const band = r.verdict.band;

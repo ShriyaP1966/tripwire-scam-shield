@@ -4,9 +4,12 @@ import { h, clear } from "./dom.js";
 import { t, lang } from "./i18n.js";
 import { planCard, bandIcon, highlighted } from "./render.js";
 
+/** Loading placeholder. */
 const loading = () => h("p", { class: "status" }, t("ui.loading"));
+/** Load-failure message. */
 const failed = () => h("p", { class: "status error", role: "alert" }, t("ui.error.load"));
 
+/** Render the scam playbook library. @param {HTMLElement} root */
 export async function renderPlaybooks(root) {
   clear(root).append(loading());
   try {
@@ -28,6 +31,7 @@ export async function renderPlaybooks(root) {
   }
 }
 
+/** Render the "Already happened?" options and the chosen plan with a live checklist. */
 export async function renderHelp(options, body, selected) {
   clear(options).append(loading());
   try {
@@ -51,6 +55,7 @@ export async function renderHelp(options, body, selected) {
   }
 }
 
+/** Render the spot-the-scam quiz, scored by the real engine. @param {HTMLElement} root */
 export async function renderPractice(root) {
   clear(root).append(loading());
   let data;
@@ -123,6 +128,7 @@ export async function renderPractice(root) {
   next(false);
 }
 
+/** Render data versions and the published evaluation. */
 export async function renderAbout(metaEl, evalEl) {
   try {
     const m = await api.meta();
@@ -152,6 +158,7 @@ export async function renderAbout(metaEl, evalEl) {
   }
 }
 
+/** Render the compact verified-helplines panel. @param {HTMLElement} root */
 export async function renderSide(root) {
   try {
     const list = await api.resources(lang());

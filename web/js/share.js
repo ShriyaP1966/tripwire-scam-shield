@@ -5,6 +5,7 @@ import { t } from "./i18n.js";
 const W = 1080;
 const H = 1350;
 
+/** Break text into lines that fit maxWidth on the canvas. */
 function wrap(ctx, text, maxWidth) {
   const words = text.split(/\s+/);
   const lines = [];
@@ -20,6 +21,7 @@ function wrap(ctx, text, maxWidth) {
   return lines;
 }
 
+/** Draw up to max lines, returning the y after the last one. */
 function drawLines(ctx, lines, x, y, lh, max) {
   const shown = lines.slice(0, max);
   if (lines.length > max) shown[max - 1] = `${shown[max - 1]}…`;
@@ -27,6 +29,7 @@ function drawLines(ctx, lines, x, y, lh, max) {
   return y + shown.length * lh;
 }
 
+/** Draw the Tripwire mark. */
 function shield(ctx, x, y, size) {
   const k = size / 64;
   ctx.save();
@@ -45,6 +48,12 @@ function shield(ctx, x, y, size) {
   ctx.restore();
 }
 
+/**
+ * Draw the family alert card on a canvas, entirely on this device.
+ * @param {any} result Response from POST /api/analyze.
+ * @param {string|null} message Included only when the user ticks the box.
+ * @returns {Promise<Blob>} PNG image.
+ */
 export async function buildFamilyCard(result, message) {
   const canvas = document.createElement("canvas");
   canvas.width = W;

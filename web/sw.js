@@ -36,6 +36,7 @@ self.addEventListener("fetch", (event) => {
   if (cacheable) event.respondWith(cacheFirst(event.request));
 });
 
+/** Serve a versioned static file from the cache, fetching and storing it on first use. */
 async function cacheFirst(request) {
   const cache = await caches.open(CACHE);
   const hit = await cache.match(request);
@@ -45,6 +46,7 @@ async function cacheFirst(request) {
   return response;
 }
 
+/** Turn an Android share (POST /share) into a redirect to the Check tab. Nothing is stored. */
 async function openShared(request) {
   let text = "";
   try {

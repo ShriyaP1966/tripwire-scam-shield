@@ -1,4 +1,5 @@
 // Thin client for the Tripwire API.
+/** An API failure with the server's structured error code. */
 export class ApiError extends Error {
   constructor(status, code, message, retryAfter) {
     super(message);
@@ -8,6 +9,13 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Fetch JSON from the same-origin API with a timeout.
+ * @param {string} path API path, e.g. "/api/meta".
+ * @param {RequestInit} [options]
+ * @returns {Promise<any>} Parsed JSON body.
+ * @throws {ApiError} On a non-2xx status, a timeout or a network error.
+ */
 async function request(path, options = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
@@ -28,6 +36,7 @@ async function request(path, options = {}) {
   return body;
 }
 
+/** Typed wrappers for every endpoint the UI calls. */
 export const api = {
   analyse: (payload) => request("/api/analyze", {
     method: "POST",

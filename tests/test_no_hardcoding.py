@@ -66,3 +66,22 @@ def test_signal_ids_only_referenced_from_data():
         ids |= {s["id"] for s in json.loads(path.read_text(encoding="utf-8"))["signals"]}
     bad = [f"{f}:{ln} {s!r}" for f, ln, s in strings if s in ids]
     assert not bad, f"code must not special-case individual signals: {bad}"
+
+
+def test_engine_has_no_network_client():
+    """Pasted links are analysed as text and never fetched: no HTTP or socket client in app/."""
+    banned = {"requests", "httpx", "urllib.request", "http.client", "socket", "aiohttp"}
+    found = []
+    for path in sorted(APP.rglob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                names = [node.module]
+            found += [
+                f"{path.name}: {n}"
+                for n in names
+                if n in banned or n.split(".")[0] in banned - {"urllib", "http"}
+            ]
+    assert not found, found

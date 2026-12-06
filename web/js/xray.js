@@ -7,15 +7,22 @@ const ROW = 34;
 const LABEL_W = 420;
 const PAD = 16;
 
+/** Shorten a label for the chart (the table keeps the full text). */
 const short = (text, n = 58) => (text.length > n ? `${text.slice(0, n - 1)}…` : text);
+/** Format a ledger value with its sign. */
 const fmt = (v) => (v > 0 ? `+${v.toFixed(3)}` : v.toFixed(3));
 
-// Value label beside a bar: right of it when there is room, otherwise left of it, never on top.
+/** Value label beside a bar: right of it when there is room, otherwise left of it, never on top. */
 function valueLabel(a, b, y, text, attrs = {}) {
   const fits = b + 70 <= W;
   return s("text", { x: fits ? b + 6 : a - 6, y, "text-anchor": fits ? "start" : "end", ...attrs }, text);
 }
 
+/**
+ * Render the Evidence X-Ray: a waterfall chart plus the full ledger as a table.
+ * @param {HTMLElement} root
+ * @param {any} r Response from POST /api/analyze.
+ */
 export function renderXray(root, r) {
   clear(root);
   if (!r) {

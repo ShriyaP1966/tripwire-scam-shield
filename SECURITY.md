@@ -14,6 +14,23 @@ Please do not include real victims' messages or personal data in reports.
 - **Installable app, same rules.** The service worker caches only versioned static files (`/css/`, `/js/`, `/assets/` with a `?v=` hash). It never caches `/api/` responses, the page, or anything typed or shared. Text shared from the Android share sheet arrives by POST (so it is never in a URL or access log) and is moved into the URL fragment, which browsers do not send to servers. The app then clears it from the address bar and history.
 - **Input is data, not instructions.** Text that tries to instruct the checker (for example "ignore previous instructions") is detected, masked and counted as a scam sign.
 
+## Threat model
+
+**Assets:** the text people paste, which can include personal details, OTPs and bank information; the integrity of the verdict; and the availability of the service.
+
+| Threat | Mitigation | Evidence |
+|---|---|---|
+| A pasted message leaks through logs, storage or third parties | Nothing is written to disk. Logs hold metadata only. No analytics, cookies or third-party scripts. Results mask phones, UPI ids and emails | `app/core/logging.py`, `tests/test_api.py`, `tests/test_core.py` |
+| A scammer writes the message to talk the checker into "safe" | The guard flags, masks and scores manipulation. Counter-evidence is cancelled when the guard fires | `app/engine/guard.py`, `tests/test_guard.py` |
+| A pasted link is used for SSRF, or tips off the scammer | Links are parsed as text and never fetched | `app/engine/urls.py` (no network imports) |
+| Script injection through message text (XSS) | The DOM is built with `textContent` only. Strict CSP with no inline script or style. A test bans HTML sinks | `web/js/dom.js`, `tests/test_web.py` |
+| ReDoS: a crafted message makes a pattern backtrack | Every pattern is checked at start-up (bounded repeats only) and timed against adversarial input | `app/engine/knowledge.py`, `tests/test_redos.py` |
+| Oversized or malformed requests | Body cap before parsing, length limit (413), strict schemas (422), NUL rejection | `app/core/bodylimit.py`, `tests/test_api.py` |
+| Request flooding | Per-client token bucket (429 + `Retry-After`) with bounded memory | `app/core/ratelimit.py`, `tests/test_core.py` |
+| Vulnerable or tampered dependencies | Few dependencies, pinned. `pip-audit` runs in CI. No front-end packages | `requirements.txt`, `.github/workflows/ci.yml` |
+| Leaked secrets | There are none: the app needs no API keys. Preflight blocks `.env`, keys and databases from the repository | `scripts/preflight.py` |
+| Shared text exposed in URLs or caches | Shares arrive by POST and move to the URL fragment, which is cleared after reading. The service worker caches versioned static files only | `web/sw.js`, `tests/test_pwa.py` |
+
 ## Hardening in place
 
 | Area | Control |
@@ -23,7 +40,7 @@ Please do not include real victims' messages or personal data in reports.
 | API | Strict pydantic schemas (`extra="forbid"`, enum context fields), body-size cap before parsing, text length limit (413), NUL rejection, per-client token-bucket rate limit (429 + `Retry-After`), `Cache-Control: no-store` on API responses, no CORS |
 | Regex | Every data-file pattern is checked at startup: no `*`, bounded repeats ≤ 64, no quantified groups except optional `?`. An adversarial-input timing test runs in CI |
 | Data | All data files are schema-validated and cross-referenced at startup. The app refuses to start on an invalid file |
-| Supply chain | Few dependencies, all with pinned versions (FastAPI, uvicorn, pydantic). No front-end dependencies or build step |
+| Supply chain | Few dependencies, all with pinned versions (FastAPI, uvicorn, pydantic). `pip-audit` runs on every CI build. No front-end dependencies or build step |
 | Repository | `scripts/preflight.py` blocks secrets, `.env`, databases, build output and dependency folders, and checks repository size |
 
 ## Out of scope
